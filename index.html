@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- Talha Shah personal website: one page, also the link-in-bio for every social profile.
+     Static HTML, no tracking, no form data stored: every call-to-action opens WhatsApp.
+     Market figures: DLD via DXB Interact, 1 Jan - 14 Dec 2026 (same numbers as the 2026 recap posts). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Talha | Talha Shah, Dubai Property Advisor</title>
+<link rel="icon" href="favicon.png">
+<link rel="canonical" href="https://asktalha.com/">
+<meta property="og:title" content="Ask Talha | Talha Shah, Dubai Property Advisor">
+<meta property="og:description" content="Villas first, apartments too. Every price backed by registered DLD deals. WhatsApp +971 55 612 3307.">
+<meta property="og:url" content="https://asktalha.com/">
+<meta name="description" content="Talha Shah, Dubai property advisor at Barika Real Estate. Villas first, apartments too. Every price backed by registered DLD deals.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0b1424;--navy2:#13213a;--gold:#c9a24b;--gold2:#e6c877;--cream:#f4f1ea;--ink:#0b1424;--mute:#9fb0c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--gold)}
+.btn.solid{background:var(--gold);color:var(--navy)}
+.btn:hover{background:var(--gold2);border-color:var(--gold2);color:var(--navy)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,20,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid #1f2f4d}
+nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Manrope,sans-serif;margin-right:auto}
+.logo svg{width:34px;height:34px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
+nav .links a:hover{color:var(--cream)}
+@media(max-width:640px){nav .links{display:none}}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:#d7deea}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.creds{color:var(--mute);font-size:14px}
+.art{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.art{order:-1}}
+
+/* market (cream band) */
+.market{background:var(--cream);color:var(--ink)}
+.market .kicker{color:#7a5d1f;font-weight:600;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#d9d2c2;border-radius:16px;overflow:hidden;margin:28px 0}
+.fig{background:var(--cream);padding:22px}
+.fig b{display:block;font:800 clamp(28px,3.2vw,40px)/1.05 Manrope,sans-serif}
+.fig span{color:#4a5568;font-size:15px}
+.fig.hot b{color:#9a6b12}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.bars{grid-template-columns:1fr}}
+.row{margin:10px 0}
+.row .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.row .track{height:14px;background:#e4ddcd;border-radius:7px;overflow:hidden}
+.row .fill{height:100%;background:var(--navy);border-radius:7px}
+.row .fill.g{background:var(--gold)}
+.src{font-size:13px;color:#5b6473;margin-top:22px}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+.card{background:var(--navy2);border:1px solid #22355a;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.card p{color:#c9d3e3;font-size:15px;flex:1}
+.card a{color:var(--gold2);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.card a:hover{text-decoration:underline}
+.card svg{width:40px;height:40px;margin-bottom:14px}
+
+/* about */
+.about{background:var(--cream);color:var(--ink)}
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:860px){.about .in{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:#fff;border-radius:14px;padding:16px}
+.steps i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font:800 18px Manrope,sans-serif}
+.steps b{display:block;font-family:Manrope,sans-serif}
+.steps span{color:#4a5568;font-size:15px}
+
+/* contact */
+.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.contact .in{grid-template-columns:1fr}}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.socials a{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #2b416a;border-radius:999px;text-decoration:none;color:#d7deea}
+.socials a:hover{border-color:var(--gold);color:var(--cream)}
+.info{background:var(--navy2);border-radius:18px;padding:26px;border:1px solid #22355a}
+.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.info dt{color:var(--mute)}
+.info dd{margin:0}
+footer{border-top:1px solid #1f2f4d;color:var(--mute);font-size:13px}
+footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="logo" href="#top" aria-label="Talha Shah, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13213a" stroke="#c9a24b" stroke-width="2"/><path d="M20 6l1 10h-2zM18.5 16h3v5h-3zM17.5 21h5v5h-5zM16 26h8v6h-8z" fill="#c9a24b"/></svg>
+    Talha Shah
+  </a>
+  <div class="links"><a href="#market">Market</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">Ask Talha</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="in">
+  <div>
+    <h1>Dubai property, priced on real deals.</h1>
+    <p class="lede">I'm Talha Shah, a property advisor at Barika Real Estate. Villas first, apartments too. Before I name a price, I check what really sold, from registered Dubai Land Department transactions.</p>
+    <div class="ctas">
+      <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20what%20is%20my%20villa%20worth%3F%20Community%3A%20" target="_blank" rel="noopener">What is my villa worth?</a>
+      <a class="btn" href="#market">See the 2026 market</a>
+    </div>
+    <p class="creds">Barika Real Estate Broker L.L.C · ORN 21387 · BRN 87646</p>
+  </div>
+
+  <!-- Dubai at dusk: Burj Khalifa, towers, villa community in front -->
+  <div class="art"><svg viewBox="0 0 800 560" role="img" aria-label="Illustration of the Dubai skyline at dusk with the Burj Khalifa behind a row of villas and palm trees">
+    <defs>
+      <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a33"/><stop offset=".62" stop-color="#2b3f66"/><stop offset="1" stop-color="#d9a85a"/></linearGradient>
+      <linearGradient id="bk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9cf86"/><stop offset="1" stop-color="#a8812f"/></linearGradient>
+      <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5f88"/><stop offset="1" stop-color="#7d86a0"/></linearGradient>
+      <linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26385c"/><stop offset="1" stop-color="#3a4b70"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe6d2"/><stop offset="1" stop-color="#d8c8a6"/></linearGradient>
+      <linearGradient id="pool" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5fb4c9"/><stop offset="1" stop-color="#2d7f99"/></linearGradient>
+    </defs>
+    <rect width="800" height="560" fill="url(#sk)"/>
+    <circle cx="610" cy="330" r="60" fill="#f2c56b" opacity=".55"/>
+    <circle cx="610" cy="330" r="34" fill="#f7d98f" opacity=".9"/>
+    <g fill="#fff" opacity=".7"><circle cx="90" cy="60" r="1.6"/><circle cx="220" cy="40" r="1.2"/><circle cx="330" cy="90" r="1.4"/><circle cx="520" cy="50" r="1.2"/><circle cx="700" cy="80" r="1.6"/><circle cx="160" cy="130" r="1"/></g>
+    <!-- far towers -->
+    <g fill="url(#far)" opacity=".75">
+      <rect x="20" y="250" width="44" height="190"/><rect x="70" y="220" width="36" height="220"/><path d="M118 230h40v210h-40z M138 196l12 34h-24z"/>
+      <rect x="500" y="240" width="40" height="200"/><rect x="548" y="270" width="52" height="170"/><rect x="690" y="230" width="44" height="210"/><rect x="740" y="260" width="50" height="180"/>
+    </g>
+    <!-- mid towers with lit windows -->
+    <g fill="url(#mid)">
+      <rect x="180" y="270" width="58" height="170"/><path d="M246 300q30-40 60 0v140h-60z"/><rect x="430" y="280" width="56" height="160"/><rect x="626" y="300" width="58" height="140"/>
+    </g>
+    <g fill="#f2c56b" opacity=".75">
+      <rect x="190" y="285" width="6" height="8"/><rect x="206" y="300" width="6" height="8"/><rect x="222" y="285" width="6" height="8"/><rect x="190" y="330" width="6" height="8"/><rect x="222" y="345" width="6" height="8"/>
+      <rect x="440" y="300" width="6" height="8"/><rect x="458" y="320" width="6" height="8"/><rect x="472" y="295" width="6" height="8"/><rect x="636" y="315" width="6" height="8"/><rect x="660" y="335" width="6" height="8"/>
+    </g>
+    <!-- Burj Khalifa -->
+    <g>
+      <path d="M352 30l5 120h-10z" fill="url(#bk)"/>
+      <path d="M344 150h16v70h-16z" fill="url(#bk)"/>
+      <path d="M338 220h28v70h-28z" fill="url(#bk)"/>
+      <path d="M330 290h44v70h-44z" fill="url(#bk)"/>
+      <path d="M320 360h64v80h-64z" fill="url(#bk)"/>
+      <path d="M352 150h8v290h-8z" fill="#8a6a26" opacity=".35"/>
+    </g>
+    <!-- ground and villas -->
+    <rect y="438" width="800" height="122" fill="#1a2a47"/>
+    <path d="M0 438h800v6H0z" fill="#c9a24b" opacity=".6"/>
+    <g>
+      <!-- villa 1 -->
+      <path d="M40 470l90-48 90 48z" fill="#7d5a2a"/><path d="M130 422l90 48h-14l-76-40z" fill="#5c4120"/>
+      <rect x="54" y="468" width="152" height="70" fill="url(#wall)"/><rect x="154" y="468" width="52" height="70" fill="#000" opacity=".1"/>
+      <rect x="70" y="484" width="28" height="22" fill="#f7d98f"/><rect x="112" y="484" width="28" height="22" fill="#f7d98f"/><rect x="160" y="496" width="26" height="42" fill="#3a2a14"/>
+      <!-- villa 2, modern -->
+      <rect x="300" y="452" width="200" height="22" fill="#eadfc8"/><rect x="312" y="474" width="176" height="64" fill="url(#wall)"/>
+      <rect x="326" y="486" width="64" height="34" fill="#f7d98f"/><rect x="404" y="486" width="34" height="52" fill="#2f2414"/><rect x="452" y="486" width="24" height="34" fill="#f7d98f"/>
+      <rect x="300" y="538" width="220" height="12" fill="url(#pool)"/>
+      <!-- villa 3 -->
+      <path d="M580 474l80-42 80 42z" fill="#7d5a2a"/><rect x="594" y="472" width="132" height="66" fill="url(#wall)"/><rect x="676" y="472" width="50" height="66" fill="#000" opacity=".1"/>
+      <rect x="608" y="488" width="26" height="22" fill="#f7d98f"/><rect x="648" y="488" width="26" height="22" fill="#f7d98f"/><rect x="690" y="500" width="22" height="38" fill="#3a2a14"/>
+    </g>
+    <!-- palms -->
+    <g fill="#0f2a22">
+      <path d="M255 538c4-40 2-70-4-96h6c6 26 8 56 4 96z"/><path d="M254 444c-30-10-46 2-54 14 20-8 36-8 54-12zM256 444c28-12 46-2 56 10-20-6-38-6-56-8zM255 442c-14-18-34-22-46-18 18 2 32 8 44 20zM257 442c12-20 30-24 44-20-18 2-32 10-42 22z"/>
+      <path d="M548 540c4-34 2-62-3-84h6c5 22 7 50 3 84z"/><path d="M547 458c-26-8-40 2-47 12 18-7 31-7 47-10zM549 458c24-10 40-2 49 9-18-5-33-5-49-7zM548 456c-12-16-30-19-40-15 16 1 28 7 38 17z"/>
+    </g>
+    <rect y="550" width="800" height="10" fill="#0f1b31"/>
+  </svg></div>
+</div></header>
+
+<section class="band market" id="market"><div class="in">
+  <p class="kicker">Dubai market, 1 Jan to 14 Dec 2026</p>
+  <h2>Fewer deals in 2026, but prices held.</h2>
+  <p>Sales value fell after the March shock, yet price per square foot ended the year slightly up. Villa buyers became more selective, which means a well-priced villa still sells and an overpriced one sits.</p>
+  <div class="figs">
+    <div class="fig"><b>150,004</b><span>sales deals, AED 458B in value (down 31% on 2025)</span></div>
+    <div class="fig"><b>AED 6.35M</b><span>median villa price</span></div>
+    <div class="fig hot"><b>−48%</b><span>fewer villa deals than 2025</span></div>
+    <div class="fig"><b>+2% / +3%</b><span>villa / resale apartment price per sq ft</span></div>
+  </div>
+  <div class="bars">
+    <div>
+      <h3>Most deals were off-plan</h3>
+      <div class="row"><div class="lab"><span>Off-plan / developer sales</span><b>70%</b></div><div class="track"><div class="fill g" style="width:70%"></div></div></div>
+      <div class="row"><div class="lab"><span>Ready / resale</span><b>30%</b></div><div class="track"><div class="fill" style="width:30%"></div></div></div>
+    </div>
+    <div>
+      <h3>Launches outpaced handovers</h3>
+      <div class="row"><div class="lab"><span>Units launched</span><b>84,383</b></div><div class="track"><div class="fill g" style="width:100%"></div></div></div>
+      <div class="row"><div class="lab"><span>Units delivered</span><b>44,791</b></div><div class="track"><div class="fill" style="width:53%"></div></div></div>
+    </div>
+  </div>
+  <p class="src">Source: Dubai Land Department registered transactions via DXB Interact, 1 Jan to 14 Dec 2026. Figures are market-wide; not financial advice.</p>
+</div></section>
+
+<section class="band" id="services"><div class="in">
+  <h2>How I can help</h2>
+  <p style="color:#c9d3e3">Villas in Dubai's established communities are my focus. I also handle apartments, rentals and investment questions.</p>
+  <div class="cards">
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 8l14 12v14H6z" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 34v-9h8v9" fill="none" stroke="#c9a24b" stroke-width="2.5"/></svg>
+      <h3>Sell your villa</h3><p>A price based on the sales next to yours, not on hopeful listings, and a plan to reach serious buyers.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27m%20thinking%20of%20selling%20my%20property%20in%20" target="_blank" rel="noopener">Get a valuation →</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="none" stroke="#c9a24b" stroke-width="2.5"/><path d="M25 25l9 9" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>Buy a home</h3><p>Shortlists checked against what really sold in the building or community, so you know a fair offer before you make it.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27m%20looking%20to%20buy%20in%20Dubai.%20Budget%3A%20" target="_blank" rel="noopener">Tell me what you need →</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="20" r="7" fill="none" stroke="#c9a24b" stroke-width="2.5"/><path d="M21 20h14M30 20v6M35 20v4" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>Rent or let</h3><p>Yearly rentals for owners and tenants, priced against current Ejari rents in the same community.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27d%20like%20help%20with%20a%20rental%20in%20" target="_blank" rel="noopener">Ask about rentals →</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32l9-10 7 6 12-14" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14h7v7" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>Invest</h3><p>Ready versus off-plan, rental yield and resale history, laid out with numbers so you can decide for yourself.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27d%20like%20to%20talk%20about%20investing%20in%20Dubai%20property." target="_blank" rel="noopener">Talk it through →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="in">
+  <div>
+    <h2>A property advisor who is also a software engineer</h2>
+    <p>Before real estate I worked as a software engineer and IT consultant, with a Master's in Computer Science. I now use that to build my own tools on Dubai Land Department data, so every advice starts from registered deals, rents and handovers rather than guesswork.</p>
+    <p>I post one market insight every day, with the source and the date on every number.</p>
+  </div>
+  <ol class="steps">
+    <li><i>1</i><div><b>Check the data</b><span>Recent sales and rents for your community, building and unit type.</span></div></li>
+    <li><i>2</i><div><b>Give an honest price</b><span>What it should really sell or rent for, even when that's not the highest number.</span></div></li>
+    <li><i>3</i><div><b>Close it properly</b><span>Viewings, offers and the DLD transfer handled through Barika, a RERA-registered brokerage.</span></div></li>
+  </ol>
+</div></section>
+
+<section class="band contact" id="contact"><div class="in">
+  <div>
+    <h2>Let's talk about your property</h2>
+    <p style="color:#c9d3e3">WhatsApp is the fastest way to reach me. Tell me the community and what you have in mind.</p>
+    <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0">
+      <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">WhatsApp +971 55 612 3307</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.instagram.com/talhashah.dxb/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@talhashah.dxb" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@talhashahdxb" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.linkedin.com/in/talhashahdxb/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.facebook.com/talhashah.dxb" target="_blank" rel="noopener">Facebook</a>
+    </div>
+  </div>
+  <div class="info">
+    <dl>
+      <dt>WhatsApp</dt><dd>+971 55 612 3307</dd>
+      <dt>Email</dt><dd>talha@barikaestate.com</dd>
+      <dt>Office</dt><dd>Barika Real Estate, Emirates Gardens 1, JVC, Dubai</dd>
+      <dt>Licences</dt><dd>ORN 21387 · BRN 87646</dd>
+    </dl>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <span>© 2026 Talha Shah · Barika Real Estate Broker L.L.C</span>
+  <span>Market figures are general information, not financial advice. No property on this page is advertised for sale.</span>
+</div></footer>
+
+</body>
+</html>
