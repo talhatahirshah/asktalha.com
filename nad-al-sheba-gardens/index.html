@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <!-- asktalha.com/nad-al-sheba-gardens: community page for Nad Al Sheba Gardens (Meraas), linked from owner emails and posts.
-     Figures: Dubai Land Department data via DXB Interact, pulled 14 Dec 2026 (12 months to that date). Layout sizes: Meraas floor plans.
+     Figures: Dubai Land Department data via DXB Interact, pulled 14 Dec 2026 (price/sq ft, since-March and neighbours sections added 14 Dec) (12 months to that date). Layout sizes: Meraas floor plans.
      No owner data, no listings. Refresh monthly. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nad Al Sheba Gardens: prices, rents and every phase | Talha Shah</title>
-<meta name="description" content="Nad Al Sheba Gardens in real numbers: all 12 phases, handover dates, 3-bed prices by phase, Phase 2 rents and yields, and every layout size. By Talha Shah, Dubai property advisor.">
+<meta name="description" content="Nad Al Sheba Gardens in real numbers: all 12 phases, handover dates, 3-bed prices by phase, Phase 2 rents and yields, price per sq ft, the 2026 market shock, nearby communities and every layout size. By Talha Shah, Dubai property advisor.">
 <link rel="canonical" href="https://asktalha.com/nad-al-sheba-gardens/">
 <meta property="og:title" content="Nad Al Sheba Gardens: all 12 phases in real numbers">
 <meta property="og:description" content="Handover dates, prices by phase, Phase 2 rents and yields, and every layout size.">
@@ -114,6 +114,37 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 .note{font-size:13px;color:var(--mute)}.market .note{color:#5b6473}
 .crumb{font-size:14px;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--gold2)}
+/* interactive charts (added 14 Dec 2026) */
+.seg{display:inline-flex;gap:4px;background:#e4ddcd;border-radius:999px;padding:4px;margin:6px 0 18px;flex-wrap:wrap}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--gold2)}
+.dark .seg{background:#1f2f4d}.dark .seg button{color:#d7deea}.dark .seg button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.chart{position:relative;width:100%}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart .lbl{font:500 12px Inter,sans-serif;fill:#4a5568}
+.dark .chart .lbl{fill:#9fb0c8}
+.chart .val{font:700 12px Inter,sans-serif;fill:var(--ink)}
+.dark .chart .val{fill:var(--cream)}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .grid{stroke:#d9d2c2;stroke-width:1}.dark .chart .grid{stroke:#22355a}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:var(--cream);font:500 13px/1.4 Inter,sans-serif;padding:8px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3}
+.tip b{color:var(--gold2)}
+.dark .tip{background:var(--cream);color:var(--ink)}.dark .tip b{color:#7a5d1f}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:16px;padding:20px}
+.dark .panel{background:var(--navy2);border:1px solid #22355a}
+.panel h3{margin-bottom:4px}.panel .sub{font-size:14px;color:#5b6473;margin:0 0 10px}.dark .panel .sub{color:var(--mute)}
+details.nums{margin-top:10px;font-size:14px}details.nums summary{cursor:pointer;color:#7a5d1f;font-weight:600;min-height:32px}
+.dark details.nums summary{color:var(--gold2)}
+details.nums .tbl{margin-top:8px;font-size:14px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-top:18px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.calc select,.calc input{width:100%;min-height:48px;border-radius:12px;border:1px solid #2b416a;background:var(--navy);color:var(--cream);font:500 16px Inter,sans-serif;padding:0 14px}
+.result{margin-top:18px;background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:22px}
+.result b{font:800 clamp(28px,3.4vw,40px)/1.1 Manrope,sans-serif;color:var(--gold2);display:block}
+.dark{background:var(--navy)}
 </style>
 </head>
 <body>
@@ -123,7 +154,7 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13213a" stroke="#c9a24b" stroke-width="2"/><path d="M20 6l1 10h-2zM18.5 16h3v5h-3zM17.5 21h5v5h-5zM16 26h8v6h-8z" fill="#c9a24b"/></svg>
     Talha Shah
   </a>
-  <div class="links"><a href="#phases">Phases</a><a href="#rent">Rents</a><a href="#layouts">Layouts</a><a href="#view">My view</a></div>
+  <div class="links"><a href="#psf">Price / sq ft</a><a href="#impact">Since March</a><a href="#nearby">Neighbours</a><a href="#calc">Value check</a><a href="#phases">Phases</a><a href="#rent">Rents</a><a href="#layouts">Layouts</a></div>
   <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20Nad%20Al%20Sheba%20Gardens.%20Phase%3A%20%20Layout%3A%20" target="_blank" rel="noopener">Ask Talha</a>
 </div></nav>
 
@@ -149,6 +180,50 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
     <div class="fig"><b>12.05M</b><span>4-bed resale median (24 deals)</span></div>
   </div>
   <p class="src">Source: Dubai Land Department data via DXB Interact, 15 Dec 2025 to 14 Dec 2026. General market information, not financial advice.</p>
+</div></section>
+
+<section class="band market" id="psf"><div class="in">
+  <p class="kicker">Price per square foot, phase by phase</p>
+  <h2>Same community, a AED 1,200 per sq ft spread.</h2>
+  <p>Phase 1, the oldest, trades at about AED 1,670 per sq ft. Phase 11, the newest, launched at about AED 2,890. Tap a measure, then hover or tap a bar.</p>
+  <div class="seg" role="group" aria-label="Measure">
+    <button type="button" aria-pressed="true" data-m="psf">Price per sq ft</button>
+    <button type="button" aria-pressed="false" data-m="price">Median price</button>
+    <button type="button" aria-pressed="false" data-m="deals">Deals in 12 months</button>
+  </div>
+  <div class="chart" id="phaseChart"></div>
+  <details class="nums"><summary>See the numbers</summary><div class="scroll"><table class="tbl" id="phaseTable"></table></div></details>
+  <p class="src">Dubai Land Department data via DXB Interact location statistics, fetched 14 Dec 2026 (12 months, all deal types). Phase 12 has no registered deals yet. Phase 10 (7 deals) and Phase 6 (5 deals) are small samples. Newer phases sell more off-plan, so a higher figure partly reflects newer designs and payment plans.</p>
+</div></section>
+
+<section class="band dark" id="impact"><div class="in">
+  <p class="kicker" style="color:var(--gold2);font-weight:600;margin-bottom:8px">Since March 2026</p>
+  <h2>The market shock, and what it did here.</h2>
+  <p style="color:#c9d3e3">In March 2026 Dubai's sales dropped sharply and have not fully come back. Renting did not drop: many families chose to rent and wait. Nad Al Sheba Gardens followed the same path, with fewer sales and more leases.</p>
+  <div class="figs" style="background:#22355a">
+    <div class="fig" style="background:var(--navy2)"><b>−34%</b><span style="color:#c9d3e3">Dubai sales a month: 18,700 before March, 12,300 since June</span></div>
+    <div class="fig" style="background:var(--navy2)"><b>93,500</b><span style="color:#c9d3e3">Dubai leases a month since June, up from 90,300</span></div>
+    <div class="fig" style="background:var(--navy2)"><b>−7%</b><span style="color:#c9d3e3">Dubai ready villas, price per sq ft</span></div>
+    <div class="fig hot" style="background:var(--navy2)"><b style="color:var(--gold2)">+55%</b><span style="color:#c9d3e3">Nad Al Sheba Gardens leases a month, Jun–Oct vs Jan–May</span></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><h3>Dubai: sales a month</h3><p class="sub">All property, Sep 2025 to Nov 2026. March marked.</p><div class="chart" id="dxbSales"></div></div>
+    <div class="panel"><h3>Dubai: leases a month</h3><p class="sub">Registered Ejari contracts, same months.</p><div class="chart" id="dxbLeases"></div></div>
+    <div class="panel"><h3>Nad Al Sheba Gardens: sales a month</h3><p class="sub">January and February include the Phase 11 launch.</p><div class="chart" id="nasSales"></div></div>
+    <div class="panel"><h3>Nad Al Sheba Gardens: leases a month</h3><p class="sub">Phase 2 handed over in Dec 2025 and filled up through the summer.</p><div class="chart" id="nasLeases"></div></div>
+  </div>
+  <details class="nums"><summary>See the numbers</summary><div class="scroll"><table class="tbl" id="impactTable"></table></div></details>
+  <div class="panel" style="margin-top:24px"><h3>Nine years of price per sq ft</h3><p class="sub">Median of all Nad Al Sheba Gardens deals each year. 2026 is the year to date.</p><div class="chart" id="nasYears"></div></div>
+  <p class="note" style="margin-top:18px">What it means: sellers face fewer buyers but less competition, and prices here have held better than the city average. Owners who rent are in a stronger spot than a year ago. Dubai figures: DXB Interact market history, monthly; "before March" = Sep 2025 to Feb 2026, "since June" = Jun to Nov 2026. December 2026 is left out because the month is not over.</p>
+</div></section>
+
+<section class="band market" id="nearby"><div class="in">
+  <p class="kicker">The neighbours</p>
+  <h2>Where Nad Al Sheba Gardens sits.</h2>
+  <p>Villas and townhouses within a few minutes' drive, around Meydan and Mohammed Bin Rashid City. Nad Al Sheba Gardens sits in the middle: about AED 250–400 per sq ft below the lagoon communities, and well above older Meydan homes.</p>
+  <div class="chart" id="nearChart"></div>
+  <details class="nums"><summary>See the numbers</summary><div class="scroll"><table class="tbl" id="nearTable"></table></div></details>
+  <p class="src">Villas and townhouses, 12 months, DXB Interact location statistics fetched 14 Dec 2026. Millennium Estates (4 deals), The Polo Townhouses (6) and Sobha Hartland 2 (7) are small samples. Not a valuation.</p>
 </div></section>
 
 <section class="band" id="phases"><div class="in">
@@ -218,6 +293,17 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
   <p class="src">Medians in AED. Resold = registered resales 15 Dec 2025–14 Dec 2026 (8 middle, 4 end, 4 corner, 3 large corner); launch = developer sales 2024. Dubai Land Department data via DXB Interact. Small samples, not a valuation. Phase 5: end +17%, middle +8%; Phase 6 end units +17% (no middle resales yet).</p>
 </div></section>
 
+<section class="band" id="calc"><div class="in">
+  <h2>Rough value check</h2>
+  <p style="color:#c9d3e3">Pick your phase and enter your home's built-up size. This multiplies it by the phase's price per sq ft from the last 12 months. It's a starting point; your layout, position (middle, end, corner) and plot change the real figure.</p>
+  <div class="calc">
+    <div><label for="cPhase">Phase</label><select id="cPhase"></select></div>
+    <div><label for="cSize">Built-up size (sq ft)</label><input id="cSize" type="number" inputmode="numeric" min="1500" max="15000" step="10" value="3780"></div>
+    <div><a class="btn solid" id="cWa" href="#" target="_blank" rel="noopener" style="width:100%;justify-content:center">Get my real figure</a></div>
+  </div>
+  <div class="result" aria-live="polite"><span class="note" id="cNote"></span><b id="cOut">–</b><span class="note" id="cRange"></span></div>
+</div></section>
+
 <section class="band about" id="view"><div class="in">
   <div>
     <h2>My view, by owner</h2>
@@ -260,5 +346,69 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
   <span>© 2026 Talha Shah · Barika Real Estate Broker L.L.C</span>
   <span>General market information, not financial advice. No property on this page is advertised for sale. Nad Al Sheba Gardens is a Meraas community; this page is independent.</span>
 </div></footer>
+<script>
+/* Interactive charts for the Nad Al Sheba Gardens page. Data: DXB Interact, fetched 14 Dec 2026 (see the source lines). */
+(function(){
+const PH=[['Phase 1',1670,12.8,36],['Phase 2',1800,6.25,45],['Phase 3',2290,6.55,23],['Phase 4',2360,5.95,27],['Phase 5',2550,5.4,19],['Phase 6',1940,5.95,5],['Phase 7',2580,5.35,12],['Phase 8 & 9',2570,14.54,34],['Phase 10',2780,17.74,7],['Phase 11',2890,7.04,211]];
+const MON=['Sep 25','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const DXS=[20319,19856,18997,18672,17261,17083,13515,14049,10285,14085,14221,11904,11232,11939,10641];
+const DXL=[88248,95322,83035,85414,102740,87203,67813,89045,67259,92138,88397,87507,98423,100255,94306];
+const NM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
+const NS=[123,76,36,28,17,17,22,14,26,15,9];
+const NL=[18,30,26,25,22,38,41,35,40,33,16];
+const YR=[[2018,355],[2019,320],[2020,320],[2021,342],[2022,1266],[2023,1625],[2024,2048],[2025,2196],[2026,2245]];
+const NB=[['Sobha Hartland 2',3150,7],['District One Villas',2980,54],['Nad Al Sheba Gardens',2730,234],['Sobha Hartland',2490,17],['Millennium Estates',2300,4],['The Polo Townhouses',1770,6],['Meydan villas',1760,17]];
+const NAVY='#0b1424',GOLD='#c9a24b',MUTE='#b9b2a3',LIGHT='#e6c877',GREY='#5a6b88';
+const f=n=>n.toLocaleString('en-US');
+const ns='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function tipFor(box){let t=box.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';box.appendChild(t)}return t}
+function show(box,html,x,y){const t=tipFor(box);t.innerHTML=html;t.style.opacity=1;const w=box.clientWidth;t.style.left=Math.min(Math.max(x-t.offsetWidth/2,0),w-t.offsetWidth)+'px';t.style.top=(y-t.offsetHeight-10)+'px'}
+function hide(box){const t=box.querySelector('.tip');if(t)t.style.opacity=0}
+/* vertical bars: data=[{l,v,c,tip,lab}] */
+function vbars(box,data,o){box.innerHTML='';const W=o.w||720,H=o.h||260,pl=8,pb=34,pt=24,n=data.length,gap=o.gap||8;const bw=(W-pl*2-gap*(n-1))/n;const max=o.max||Math.max(...data.map(d=>d.v))*1.08;
+ const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':o.aria},box);el('line',{x1:0,x2:W,y1:H-pb,y2:H-pb,class:'grid'},s);
+ if(o.mark!=null){const x=pl+o.mark*(bw+gap)-gap/2;el('line',{x1:x,x2:x,y1:pt-14,y2:H-pb,stroke:GOLD,'stroke-width':2,'stroke-dasharray':'4 4'},s);const tx=el('text',{x:x+6,y:pt-4,class:'lbl'},s);tx.textContent='March 2026';tx.style.fill=GOLD;tx.style.fontWeight=700}
+ data.forEach((d,i)=>{const h=Math.max(2,(H-pb-pt)*d.v/max),x=pl+i*(bw+gap),y=H-pb-h;const r=Math.min(4,bw/2);
+  el('path',{d:`M${x},${H-pb}V${y+r}Q${x},${y} ${x+r},${y}H${x+bw-r}Q${x+bw},${y} ${x+bw},${y+r}V${H-pb}Z`,fill:d.c},s);
+  if(d.lab){const t=el('text',{x:x+bw/2,y:y-6,'text-anchor':'middle',class:'val'},s);t.textContent=d.lab}
+  if(o.every==null||i%o.every===0||i===n-1){const t=el('text',{x:x+bw/2,y:H-pb+18,'text-anchor':'middle',class:'lbl'},s);t.textContent=d.l}
+  const hit=el('rect',{x:x-gap/2,y:pt-10,width:bw+gap,height:H-pt+10,class:'hit',tabindex:0,'aria-label':d.l+': '+d.tip.replace(/<[^>]+>/g,'')},s);
+  const go=()=>{const b=box.getBoundingClientRect(),sc=b.width/W;show(box,`<b>${d.l}</b><br>${d.tip}`,(x+bw/2)*sc,y*sc)};
+  hit.addEventListener('mouseenter',go);hit.addEventListener('focus',go);hit.addEventListener('click',go);hit.addEventListener('mouseleave',()=>hide(box));hit.addEventListener('blur',()=>hide(box))});}
+/* 1. phases */
+const pc=document.getElementById('phaseChart');let mode='psf';
+function drawPh(){const k={psf:1,price:2,deals:3}[mode];const top=Math.max(...PH.map(p=>p[k]));
+ vbars(pc,PH.map(p=>({l:p[0].replace('Phase ','P'),v:p[k],c:p[k]===top?GOLD:NAVY,lab:mode==='psf'?f(p[1]):mode==='price'?p[2]+'M':String(p[3]),tip:`AED ${f(p[1])} per sq ft<br>Median price AED ${p[2]}M<br>${p[3]} deals in 12 months`})),{aria:'Nad Al Sheba Gardens phases, '+mode,h:280})}
+document.querySelectorAll('#psf .seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#psf .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPh()}));
+document.getElementById('phaseTable').innerHTML='<tr><th>Phase</th><th>AED / sq ft</th><th>Median price</th><th>Deals (12 m)</th></tr>'+PH.map(p=>`<tr><td>${p[0]}</td><td>${f(p[1])}</td><td>${p[2]}M</td><td>${p[3]}</td></tr>`).join('');
+/* 2. impact */
+const pre=i=>i>=6?LIGHT:GREY;
+const mk=(id,arr,lab,unit,col)=>vbars(document.getElementById(id),arr.map((v,i)=>({l:lab[i],v,c:col(i),tip:`${f(v)} ${unit}`})),{aria:id,h:220,gap:4,every:id.startsWith('dxb')?2:1,mark:id.startsWith('dxb')?6:2});
+function drawImpact(){mk('dxbSales',DXS,MON,'sales',pre);mk('dxbLeases',DXL,MON,'leases',pre);mk('nasSales',NS,NM,'sales',i=>i>=2?LIGHT:GREY);mk('nasLeases',NL,NM,'leases',i=>i>=2?LIGHT:GREY);
+ vbars(document.getElementById('nasYears'),YR.map(y=>({l:String(y[0]),v:y[1],c:y[0]===2026?GOLD:LIGHT,lab:f(y[1]),tip:`AED ${f(y[1])} per sq ft`})),{aria:'Price per sq ft by year',h:220})}
+document.getElementById('impactTable').innerHTML='<tr><th>Month</th><th>Dubai sales</th><th>Dubai leases</th></tr>'+MON.map((m,i)=>`<tr><td>${m}</td><td>${f(DXS[i])}</td><td>${f(DXL[i])}</td></tr>`).join('')+'<tr><th>2026</th><th>NAS Gardens sales</th><th>NAS Gardens leases</th></tr>'+NM.map((m,i)=>`<tr><td>${m}</td><td>${NS[i]}</td><td>${NL[i]}</td></tr>`).join('');
+/* 3. neighbours: horizontal bars */
+function drawNear(){const box=document.getElementById('nearChart');box.innerHTML='';const W=720,rh=40,lw=190,H=NB.length*rh+8,max=3400;const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Price per sq ft, nearby communities'},box);
+ NB.forEach((d,i)=>{const y=i*rh+6,w=(W-lw-70)*d[1]/max,me=d[0]==='Nad Al Sheba Gardens';const t=el('text',{x:lw-10,y:y+20,'text-anchor':'end',class:'lbl'},s);t.textContent=d[0];if(me){t.style.fontWeight=700;t.style.fill=NAVY}
+  el('path',{d:`M${lw},${y+4}H${lw+w-4}Q${lw+w},${y+4} ${lw+w},${y+8}V${y+24}Q${lw+w},${y+28} ${lw+w-4},${y+28}H${lw}Z`,fill:me?GOLD:NAVY},s);
+  const v=el('text',{x:lw+w+8,y:y+21,class:'val'},s);v.textContent=f(d[1]);
+  const hit=el('rect',{x:0,y:y,width:W,height:rh,class:'hit',tabindex:0,'aria-label':`${d[0]}: AED ${d[1]} per sq ft, ${d[2]} deals`},s);
+  const go=()=>{const b=box.getBoundingClientRect(),sc=b.width/W;show(box,`<b>${d[0]}</b><br>AED ${f(d[1])} per sq ft<br>${d[2]} deals in 12 months`,(lw+w/2)*sc,y*sc)};
+  hit.addEventListener('mouseenter',go);hit.addEventListener('focus',go);hit.addEventListener('click',go);hit.addEventListener('mouseleave',()=>hide(box));hit.addEventListener('blur',()=>hide(box))})}
+document.getElementById('nearTable').innerHTML='<tr><th>Community</th><th>AED / sq ft</th><th>Deals (12 m)</th></tr>'+NB.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${d[2]}</td></tr>`).join('');
+/* 4. calculator */
+const sel=document.getElementById('cPhase'),inp=document.getElementById('cSize');
+PH.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p[0];if(i===1)o.selected=true;sel.appendChild(o)});
+function calc(){const p=PH[sel.value],sz=Math.round(+inp.value||0);const ok=sz>=1500&&sz<=15000;const v=p[1]*sz;
+ document.getElementById('cNote').textContent=`${p[0]} · ${f(sz)} sq ft × AED ${f(p[1])}`;
+ document.getElementById('cOut').textContent=ok?'≈ AED '+(v/1e6).toFixed(2)+'M':'Enter 1,500–15,000 sq ft';
+ document.getElementById('cRange').textContent=ok?`Most homes land within about 10% of this: AED ${(v*.9/1e6).toFixed(2)}M to ${(v*1.1/1e6).toFixed(2)}M. Rough guide, not a valuation.`:'';
+ document.getElementById('cWa').href='https://wa.me/971556123307?text='+encodeURIComponent(`Hi Talha, I own in Nad Al Sheba Gardens ${p[0]}, about ${f(sz)} sq ft. What is it really worth?`)}
+sel.addEventListener('change',calc);inp.addEventListener('input',calc);
+drawPh();drawImpact();drawNear();calc();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{document.querySelectorAll('.tip').forEach(t=>t.style.opacity=0)},100)});
+})();
+</script>
 </body>
 </html>
