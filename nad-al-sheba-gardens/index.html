@@ -453,7 +453,7 @@ const ago=(m)=>{const d=new Date(D.data_to+'T00:00:00');d.setMonth(d.getMonth()-
 const S=()=>D.sales.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],pl:r[4],p:r[5],ready:r[6],resale:r[7]}));
 const R=()=>D.rents.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],rent:r[4]}));
 function bedsFor(ph){const c={};S().filter(s=>s.ph===ph&&s.b).forEach(s=>c[s.b]=(c[s.b]||0)+1);return Object.keys(c).map(Number).filter(b=>c[b]>=2).sort((a,b)=>a-b)}
-function sizesFor(ph,b){const c={};S().filter(s=>s.ph===ph&&s.b===b&&s.sz).forEach(s=>{const k=Math.round(s.sz/10)*10;c[k]=(c[k]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>+e[0]).sort((a,b)=>a-b)}
+function sizesFor(ph,b){const c={};S().filter(s=>s.ph===ph&&s.b===b&&s.sz).forEach(s=>{const k=Math.round(s.sz/10)*10;c[k]=(c[k]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>+e[0]);const out=[...top].sort((a,b)=>a-b);out.common=top[0];return out}
 function chips(box,vals,cur,lab,on){box.innerHTML='';vals.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=lab(v);b.setAttribute('aria-pressed',v===cur);b.onclick=()=>on(v);box.appendChild(b)})}
 function comps(){
   const all=S().filter(s=>s.ph===st.phase&&s.b===st.beds);
@@ -470,7 +470,7 @@ function render(){
   chips($('hBeds'),bs,st.beds,b=>b+' bed',b=>{st.beds=b;st.size=null;$('hSize').value='';render()});
   const sz=sizesFor(st.phase,st.beds);
   chips($('hSizes'),sz,st.size,v=>f(v),v=>{st.size=v;$('hSize').value=v;render()});
-  if(!st.size&&sz.length){st.size=sz[0];}
+  if(!st.size&&sz.length){st.size=sz.common;}
   if(st.size&&document.activeElement!==$('hSize'))$('hSize').value=st.size;
   const k=comps(), psf=k.use.map(s=>s.p/s.sz);
   const label=`Phase ${st.phase}, ${st.beds}-bed`;
