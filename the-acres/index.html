@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<!-- asktalha.com/the-acres: community page for The Acres (Meraas), linked from owner emails and posts. Built by docs/social/website/the-acres/build.py (HATZOL repo).
+     Figures: Dubai Land Department registered sales, 16 Dec 2025 to 15 Dec 2026. No owner data, no villa numbers, no listings. Refresh monthly. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Acres Dubai: resale prices for all 12 villa layouts | Talha Shah</title>
+<meta name="description" content="The Acres by Meraas in real numbers: 1,199 villas, all 12 layouts, launch prices by phase, registered resale prices, plot sizes and handover dates. By Talha Shah, Dubai property advisor.">
+<link rel="canonical" href="https://asktalha.com/the-acres/">
+<meta property="og:type" content="website"><meta property="og:title" content="The Acres: what villas really resell for, by layout">
+<meta property="og:description" content="1,199 villas, 12 layouts. Launch price, registered resale price and plot size for yours.">
+<meta property="og:url" content="https://asktalha.com/the-acres/"><meta property="og:image" content="https://asktalha.com/img/the-acres-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0b1424;--navy2:#13213a;--gold:#c9a24b;--gold2:#e6c877;--cream:#f4f1ea;--ink:#0b1424;--mute:#9fb0c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--gold)}
+.btn.solid{background:var(--gold);color:var(--navy)}
+.btn:hover{background:var(--gold2);border-color:var(--gold2);color:var(--navy)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,20,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid #1f2f4d}
+nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Manrope,sans-serif;margin-right:auto}
+.logo svg{width:34px;height:34px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
+nav .links a:hover{color:var(--cream)}
+@media(max-width:640px){nav .links{display:none}}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:#d7deea}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.creds{color:var(--mute);font-size:14px}
+.art{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.art{order:-1}}
+
+/* market (cream band) */
+.market{background:var(--cream);color:var(--ink)}
+.market .kicker{color:#7a5d1f;font-weight:600;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#d9d2c2;border-radius:16px;overflow:hidden;margin:28px 0}
+.fig{background:var(--cream);padding:22px}
+.fig b{display:block;font:800 clamp(28px,3.2vw,40px)/1.05 Manrope,sans-serif}
+.fig span{color:#4a5568;font-size:15px}
+.fig.hot b{color:#9a6b12}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.bars{grid-template-columns:1fr}}
+.row{margin:10px 0}
+.row .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.row .track{height:14px;background:#e4ddcd;border-radius:7px;overflow:hidden}
+.row .fill{height:100%;background:var(--navy);border-radius:7px}
+.row .fill.g{background:var(--gold)}
+.src{font-size:13px;color:#5b6473;margin-top:22px}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+.card{background:var(--navy2);border:1px solid #22355a;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.card p{color:#c9d3e3;font-size:15px;flex:1}
+.card a{color:var(--gold2);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.card a:hover{text-decoration:underline}
+.card svg{width:40px;height:40px;margin-bottom:14px}
+
+/* about */
+.about{background:var(--cream);color:var(--ink)}
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:860px){.about .in{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:#fff;border-radius:14px;padding:16px}
+.steps i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font:800 18px Manrope,sans-serif}
+.steps b{display:block;font-family:Manrope,sans-serif}
+.steps span{color:#4a5568;font-size:15px}
+
+/* contact */
+.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.contact .in{grid-template-columns:1fr}}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.socials a{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #2b416a;border-radius:999px;text-decoration:none;color:#d7deea}
+.socials a:hover{border-color:var(--gold);color:var(--cream)}
+.info{background:var(--navy2);border-radius:18px;padding:26px;border:1px solid #22355a}
+.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.info dt{color:var(--mute)}
+.info dd{margin:0}
+footer{border-top:1px solid #1f2f4d;color:var(--mute);font-size:13px}
+footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* community page */
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.tbl th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--gold);padding:10px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.tbl td{padding:12px 8px;border-bottom:1px solid #22355a}
+.market .tbl th{color:#5b6473}.market .tbl td{border-bottom-color:#d9d2c2}
+.scroll{overflow-x:auto}
+.ok{color:#2e9b63;font-weight:600}.market .ok{color:#1f7a4a}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--mute)}.market .note{color:#5b6473}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--gold2)}
+/* interactive charts (added 14 Dec 2026) */
+.seg{display:inline-flex;gap:4px;background:#e4ddcd;border-radius:999px;padding:4px;margin:6px 0 18px;flex-wrap:wrap}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--gold2)}
+.dark .seg{background:#1f2f4d}.dark .seg button{color:#d7deea}.dark .seg button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.chart{position:relative;width:100%}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart .lbl{font:500 12px Inter,sans-serif;fill:#4a5568}
+.dark .chart .lbl{fill:#9fb0c8}
+.chart .val{font:700 12px Inter,sans-serif;fill:var(--ink)}
+.dark .chart .val{fill:var(--cream)}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .grid{stroke:#d9d2c2;stroke-width:1}.dark .chart .grid{stroke:#22355a}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:var(--cream);font:500 13px/1.4 Inter,sans-serif;padding:8px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3}
+.tip b{color:var(--gold2)}
+.dark .tip{background:var(--cream);color:var(--ink)}.dark .tip b{color:#7a5d1f}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:16px;padding:20px}
+.dark .panel{background:var(--navy2);border:1px solid #22355a}
+.panel h3{margin-bottom:4px}.panel .sub{font-size:14px;color:#5b6473;margin:0 0 10px}.dark .panel .sub{color:var(--mute)}
+details.nums{margin-top:10px;font-size:14px}details.nums summary{cursor:pointer;color:#7a5d1f;font-weight:600;min-height:32px}
+.dark details.nums summary{color:var(--gold2)}
+details.nums .tbl{margin-top:8px;font-size:14px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-top:18px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.calc select,.calc input{width:100%;min-height:48px;border-radius:12px;border:1px solid #2b416a;background:var(--navy);color:var(--cream);font:500 16px Inter,sans-serif;padding:0 14px}
+.result{margin-top:18px;background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:22px}
+.result b{font:800 clamp(28px,3.4vw,40px)/1.1 Manrope,sans-serif;color:var(--gold2);display:block}
+.dark{background:var(--navy)}
+/* your-home calculator (live HATZOL feed) */
+.pick{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:20px;align-items:start}
+@media(max-width:860px){.pick{grid-template-columns:1fr}}
+.pick label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.pick select,.pick input{width:100%;min-height:48px;border-radius:12px;border:1px solid #2b416a;background:var(--navy2);color:var(--cream);font:500 16px Inter,sans-serif;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;min-width:48px;padding:0 14px;border-radius:999px;border:1px solid #2b416a;background:transparent;color:#d7deea;font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.chips.small{margin-top:8px}.chips.small button{min-height:36px;font-size:13px;padding:0 10px}
+.hout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:2px;background:#22355a;border-radius:16px;overflow:hidden;margin-top:22px}
+@media(max-width:760px){.hout{grid-template-columns:1fr}}
+.hcard{background:var(--navy2);padding:22px;display:flex;flex-direction:column;gap:4px}
+.hcard .hl{font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
+.hcard b{font:800 clamp(26px,3vw,38px)/1.1 Manrope,sans-serif}
+.hcard.main b{color:var(--gold2);font-size:clamp(30px,3.6vw,46px)}
+.hcard .hs{font-size:14px;color:#c9d3e3}
+#home .tbl td,#home .tbl th{white-space:nowrap}
+.dark .tbl th{color:var(--mute)}.dark .tbl td{color:var(--cream);border-bottom-color:#22355a}
+</style>
+<style>
+.tbl td,.tbl th{white-space:nowrap}
+@media(min-width:861px){.pick.two{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+.split3{display:flex;height:56px;border-radius:14px;overflow:hidden;margin:22px 0 12px;gap:2px}
+.split3 div{display:grid;place-items:center;font:800 20px Manrope,sans-serif;min-width:44px}
+.up{background:#1f7a4a;color:#fff}.eq{background:#c9a24b;color:#0b1424}.dn{background:#13213a;color:#f4f1ea}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-bottom:26px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+.faq details{border-bottom:1px solid #22355a;padding:14px 0}.faq summary{cursor:pointer;font:700 18px Manrope,sans-serif;min-height:32px}.faq p{color:#c9d3e3;margin:10px 0 0}
+</style></head><body>
+<nav><div class="in"><a class="logo" href="/" aria-label="Talha Shah, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13213a" stroke="#c9a24b" stroke-width="2"/><path d="M20 6l1 10h-2zM18.5 16h3v5h-3zM17.5 21h5v5h-5zM16 26h8v6h-8z" fill="#c9a24b"/></svg>
+    Talha Shah
+  </a>
+  <div class="links"><a href="#home">Your villa</a><a href="#resales">Resales</a><a href="#layouts">12 layouts</a><a href="#phases">Phases</a><a href="#view">My view</a></div>
+  <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20The%20Acres.%20Phase%3A%20%20Bedrooms%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">Ask Talha</a></div></nav>
+
+<header class="band"><div class="in"><p class="crumb"><a href="/">asktalha.com</a> / The Acres</p>
+  <h1>The Acres, in real numbers.</h1>
+  <p class="lede" style="font-size:19px;color:#d7deea">1,199 detached villas by Meraas, in 12 layouts. See what yours launched at, what the same layout really resold for, and what comes next before handover. Updated 15 Dec 2026.</p>
+  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px"><a class="btn solid" href="#home">Find my layout</a><a class="btn" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20The%20Acres.%20Phase%3A%20%20Bedrooms%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+  <p class="creds">Talha Shah · Barika Real Estate Broker L.L.C · ORN 21387 · BRN 87646</p></div></header>
+
+<section class="band dark" id="home" style="border-top:1px solid #1f2f4d"><div class="in">
+  <p class="kicker" style="color:var(--gold2);font-weight:600;margin-bottom:8px">Your villa</p><h2>Pick your phase and layout.</h2>
+  <div class="pick two">
+    <div><label id="lp">Phase</label><div class="chips" id="cp" role="group" aria-labelledby="lp"></div></div>
+    <div><label id="ll">Bedrooms and built-up size</label><div class="chips" id="cl" role="group" aria-labelledby="ll"></div></div></div>
+  <div class="hout" aria-live="polite">
+    <div class="hcard main"><span class="hl" id="r0">Resale median, 12 months</span><b id="r1">–</b><span class="hs" id="r2"></span></div>
+    <div class="hcard"><span class="hl" id="a0">Launch median</span><b id="a1">–</b><span class="hs" id="a2"></span></div>
+    <div class="hcard"><span class="hl">35% at handover</span><b id="h1">–</b><span class="hs">on the launch median, if your plan leaves 35%</span></div></div>
+  <div class="panel" style="margin-top:18px"><h3>What to know about this layout</h3><p class="sub" id="k1" style="font-size:15px"></p><div class="scroll"><table class="tbl" id="deals"></table></div></div>
+  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px"><a class="btn solid" id="wa" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20The%20Acres.%20Phase%3A%20%20Bedrooms%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">Send me the closest sales</a></div>
+  <p class="note">A guide, not a valuation. Plot, position, view and payment status move the real price.</p></div></section>
+
+<section class="band market" id="resales"><div class="in"><p class="kicker">16 Dec 2025 to 15 Dec 2026</p><h2>63 villas resold before handover. Did they make money?</h2>
+  <p>We compared every registered resale with the launch price of the same villa.</p>
+  <div class="split3" role="img" aria-label="27 above launch price, 17 at the launch price, 19 below"><div class="up" style="flex:27">27</div><div class="eq" style="flex:17">17</div><div class="dn" style="flex:19">19</div></div>
+  <div class="key"><span><i class="up"></i>27 above launch price</span><span><i class="eq"></i>17 at exactly the launch price</span><span><i class="dn"></i>19 below</span></div>
+  <div class="split"><div><h3>It got harder in the last six months</h3><p>Of the 32 resales since mid-June, 4 were above the launch price, 11 at it and 17 below. Prices are before fees.</p></div>
+  <div><h3>Buyers have a lot of choice</h3><p>On 15 December, Bayut showed 349 ads for The Acres. One villa can have several ads, but that is still a lot next to 63 resales in a year.</p></div></div>
+  <p class="src">Source: Dubai Land Department registered sales. Resales at exactly the launch price can include transfers that were not open-market sales.</p></div></section>
+
+<section class="band" id="layouts"><div class="in"><h2>All 12 layouts</h2>
+  <p style="color:#c9d3e3">Sizes are built-up area and plot in sq ft. Prices are medians in AED. The number in brackets is how many villas were resold in 12 months.</p>
+  <div class="scroll"><table class="tbl"><tr><th>Layout</th><th>Built-up</th><th>Plots</th><th>Villas</th><th>Launch P1</th><th>Launch P2</th><th>Launch P3</th><th>Resale, all phases</th></tr><tr><td><b>3-bed</b>, 2 floors</td><td>3,050</td><td>4,220–6,220</td><td>136</td><td>5.30M</td><td>5.62M</td><td>6.52M</td><td>5.33M <span class="note">(10)</span></td></tr><tr><td><b>4-bed</b>, 3 floors</td><td>3,990</td><td>4,220–7,110</td><td>172</td><td>6.63M</td><td>6.89M</td><td>8.09M</td><td>6.33M <span class="note">(8)</span></td></tr><tr><td><b>4-bed</b>, 2 floors</td><td>4,090</td><td>4,820–8,130</td><td>212</td><td>7.07M</td><td>7.16M</td><td>8.34M</td><td>7.25M <span class="note">(18)</span></td></tr><tr><td><b>5-bed</b>, 3 floors</td><td>4,960</td><td>4,910–9,240</td><td>256</td><td>8.43M</td><td>8.43M</td><td>9.85M</td><td>8.34M <span class="note">(16)</span></td></tr><tr><td><b>5-bed</b>, 3 floors</td><td>5,940</td><td>6,280–13,170</td><td>154</td><td>10.83M</td><td>11.18M</td><td>13.18M</td><td>9.90M <span class="note">(5)</span></td></tr><tr><td><b>5-bed</b>, 3 floors</td><td>6,000</td><td>6,280–11,580</td><td>83</td><td>10.58M</td><td>10.57M</td><td>12.94M</td><td>10.40M <span class="note">(3)</span></td></tr><tr><td><b>5-bed</b>, 2 floors · Estates</td><td>6,910</td><td>10,200–14,100</td><td>29</td><td colspan="3">14.89M</td><td>13.54M <span class="note">(1)</span></td></tr><tr><td><b>5-bed</b>, 2 floors · Estates</td><td>7,400</td><td>7,360–11,090</td><td>38</td><td colspan="3">15.67M</td><td>–</td></tr><tr><td><b>6-bed</b>, 2 floors · Estates</td><td>7,750</td><td>8,910–17,390</td><td>49</td><td colspan="3">16.81M</td><td>16.07M <span class="note">(1)</span></td></tr><tr><td><b>6-bed</b>, 2 floors · Estates</td><td>7,940</td><td>11,600–17,400</td><td>44</td><td colspan="3">17.41M</td><td>18.80M <span class="note">(1)</span></td></tr><tr><td><b>7-bed</b>, 3 floors · Estates</td><td>10,750</td><td>10,080–13,330</td><td>14</td><td colspan="3">22.20M</td><td>–</td></tr><tr><td><b>7-bed</b>, 3 floors · Estates</td><td>11,090</td><td>15,130–19,730</td><td>12</td><td colspan="3">24.50M</td><td>–</td></tr></table></div>
+  <p class="note" style="margin-top:14px">Estates villas show one launch price across all three launch columns. One or two sales are single deals, not a trend.</p></div></section>
+
+<section class="band market" id="phases"><div class="in"><h2>The phases</h2><div class="scroll"><table class="tbl"><tr><th>Phase</th><th>Clusters</th><th>Villas</th><th>Built</th><th>Expected handover</th></tr>
+  <tr><td><b>Phase 1</b></td><td>A, B, C, D, I, J</td><td>642</td><td>38%</td><td>Early 2028</td></tr><tr><td><b>Phase 2</b></td><td>G, H</td><td>207</td><td>15%</td><td>2028</td></tr>
+  <tr><td><b>Phase 3</b></td><td>E, F</td><td>164</td><td>15%</td><td>2028</td></tr><tr><td><b>The Acres Estates</b></td><td>K to X</td><td>186</td><td>15%</td><td>2028</td></tr></table></div>
+  <p class="note" style="margin-top:14px">Handover dates are developer targets and can move. The usual plan leaves 35% to pay at handover, but plans differ, so check your own contract.</p></div></section>
+
+<section class="band about" id="view"><div class="in"><div><h2>My view, by owner</h2><p>The same layout launched at a higher price in Phase 3 than in Phase 1. That makes a well-priced Phase 1 villa easy for a buyer to compare, and easy to choose.</p><p class="note" style="color:#4a5568">My market view, not financial advice. Every case depends on your layout, payments and plans.</p></div>
+  <ol class="steps"><li><i>1</i><div><b>Comfortable with the payments</b><span>You have time. Follow the sales of your own layout, not the ads.</span></div></li>
+  <li><i>2</i><div><b>The 35% will be tight</b><span>Start early. Finding a buyer and getting the developer's approval both take time, and more owners may decide to sell as handover gets closer.</span></div></li>
+  <li><i>3</i><div><b>Large plot, corner, park or lagoon</b><span>Don't price from the median. Compare with the same layout on a similar plot, and wait for the right buyer.</span></div></li></ol></div></section>
+
+<section class="band faq" id="faq"><div class="in"><h2>Owners ask me</h2>
+  <details><summary>Can I sell my villa in The Acres before handover?</summary><p>Usually yes, with the developer's approval. Your contract says how much must be paid first and what the fees are. The buyer normally takes over the remaining payments.</p></details>
+  <details><summary>What does it cost me to sell through you?</summary><p>You pay us no commission. Any developer fee depends on your contract, and I check it with you before you decide.</p></details>
+  <details><summary>Do I have to advertise it publicly?</summary><p>No. I can offer it quietly to buyers and agents first.</p></details></div></section>
+
+<section class="band contact" id="contact"><div class="in"><div><h2>Own in The Acres?</h2><p style="color:#c9d3e3">Tell me your phase, bedrooms and plot size. I'll send you the closest registered sales and a realistic price. Free, no obligation.</p>
+  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0"><a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20The%20Acres.%20Phase%3A%20%20Bedrooms%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">WhatsApp +971 55 612 3307</a><a class="btn" href="/nad-al-sheba-gardens/">Nad Al Sheba Gardens</a></div>
+  <div class="socials"><a href="https://www.instagram.com/talhashah.dxb/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@talhashah.dxb" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@talhashahdxb" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/in/talhashahdxb/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.facebook.com/talhashah.dxb" target="_blank" rel="noopener">Facebook</a></div></div>
+  <div class="info"><dl><dt>WhatsApp</dt><dd>+971 55 612 3307</dd><dt>Email</dt><dd>talha@barikaestate.com</dd><dt>Licences</dt><dd>Barika Real Estate · ORN 21387 · BRN 87646</dd></dl></div></div></section>
+<footer><div class="in"><span>© 2026 Talha Shah · Barika Real Estate Broker L.L.C</span><span>General market information, not financial advice. No property on this page is advertised for sale. The Acres is a Meraas community; this page is independent.</span></div></footer>
+<script>
+const L=[{"b":3,"f":2,"s":3050,"homes":136,"plots":[4220,6220],"cut":4430,"launch":{"P1":5302000.0,"P2":5623000.0,"P3":6516000.0},"plot":{"P1":[5249000.0,5332500.0]},"n":10,"med":5332500.0,"n6":6,"med6":5295000.0,"gain":0.22744503411675776,"same":2,"rph":{"P1":6,"P2":4},"last":[["2026-12-14",5365000.0,4370],["2026-12-11",5075000.0,4370],["2026-11-05",5295000.0,4300]]},{"b":4,"f":3,"s":3990,"homes":172,"plots":[4220,7110],"cut":4510,"launch":{"P1":6625000.0,"P2":6886000.0,"P3":8087000.0},"plot":{"P1":[6559000.0,6677000.0],"P2":[6775000.0,7031000.0],"P3":[8007500.0,8176500.0]},"n":8,"med":6325000.0,"n6":5,"med6":6050000.0,"gain":-3.488266854547195,"same":0,"rph":{"P1":6,"P2":2},"last":[["2026-12-09",5550000.0,4300],["2026-11-24",5300000.0,4370],["2026-09-11",6400000.0,4400]]},{"b":4,"f":2,"s":4090,"homes":212,"plots":[4820,8130],"cut":5230,"launch":{"P1":7069000.0,"P2":7156000.0,"P3":8336000.0},"plot":{"P1":[7024000.0,7138500.0],"P2":[7156000.0,7289000.0]},"n":18,"med":7249500.0,"n6":9,"med6":7200000.0,"gain":1.5621954417443074,"same":6,"rph":{"P1":14,"P2":3,"P3":1},"last":[["2026-12-09",8325000.0,5130],["2026-11-12",7000000.0,5150],["2026-10-16",7200000.0,4990]]},{"b":5,"f":3,"s":4960,"homes":256,"plots":[4910,9240],"cut":6730,"launch":{"P1":8430000.0,"P2":8430000.0,"P3":9853000.0},"plot":{"P1":[8346000.0,8660000.0],"P2":[8430000.0,8439000.0],"P3":[9812000.0,10073500.0]},"n":16,"med":8339000.0,"n6":6,"med6":7991000.0,"gain":0.0,"same":5,"rph":{"P1":14,"P2":2},"last":[["2026-11-16",7450000.0,5500],["2026-10-24",8727000.0,7850],["2026-10-20",8182000.0,5080]]},{"b":5,"f":3,"s":5940,"homes":154,"plots":[6280,13170],"cut":9580,"launch":{"P1":10833000.0,"P2":11182000.0,"P3":13176000.0},"plot":{"P1":[10676000.0,11182000.0],"P2":[11094000.0,11311000.0],"P3":[12897500.0,13212000.0]},"n":5,"med":9900000.0,"n6":3,"med6":9700000.0,"gain":-6.524043557868364,"same":1,"rph":{"P1":5},"last":[["2026-08-11",9700000.0,8960],["2026-06-30",9900000.0,10290],["2026-06-18",9000000.0,6650]]},{"b":5,"f":3,"s":6000,"homes":83,"plots":[6280,11580],"cut":7640,"launch":{"P1":10584000.0,"P2":10571500.0,"P3":12938000.0},"plot":{"P1":[10392000.0,10919000.0]},"n":3,"med":10400000.0,"n6":2,"med6":10475000.0,"gain":-3.650176023716878,"same":0,"rph":{"P1":2,"P2":1},"last":[["2026-08-21",9950000.0,6910],["2026-08-03",11000000.0,6300],["2026-03-25",10400000.0,6340]]},{"b":5,"f":2,"s":6910,"homes":29,"plots":[10200,14100],"cut":12410,"launch":{"E":14888000.0},"plot":{"E":[14832500.0,15339000.0]},"n":1,"med":13540500.0,"n6":0,"med6":null,"gain":2.0000000000000018,"same":0,"rph":{"E":1},"last":[["2026-02-06",13540500.0,10410]]},{"b":5,"f":2,"s":7400,"homes":38,"plots":[7360,11090],"cut":9430,"launch":{"E":15667500.0},"plot":{"E":[15302000.0,16079000.0]},"n":0,"med":null,"n6":0,"med6":null,"gain":null,"same":0,"rph":{},"last":[]},{"b":6,"f":2,"s":7750,"homes":49,"plots":[8910,17390],"cut":12540,"launch":{"E":16813000.0},"plot":{"E":[16344000.0,17130500.0]},"n":1,"med":16073000.0,"n6":1,"med6":16073000.0,"gain":0.0,"same":1,"rph":{"E":1},"last":[["2026-07-23",16073000.0,8910]]},{"b":6,"f":2,"s":7940,"homes":44,"plots":[11600,17400],"cut":14970,"launch":{"E":17412500.0},"plot":{"E":[17260000.0,18205000.0]},"n":1,"med":18800000.0,"n6":0,"med6":null,"gain":10.770681121847758,"same":0,"rph":{"E":1},"last":[["2026-01-09",18800000.0,14830]]},{"b":7,"f":3,"s":10750,"homes":14,"plots":[10080,13330],"cut":12650,"launch":{"E":22202000.0},"plot":{},"n":0,"med":null,"n6":0,"med6":null,"gain":null,"same":0,"rph":{},"last":[]},{"b":7,"f":3,"s":11090,"homes":12,"plots":[15130,19730],"cut":18530,"launch":{"E":24504500.0},"plot":{},"n":0,"med":null,"n6":0,"med6":null,"gain":null,"same":0,"rph":{},"last":[]}],N={P1:'Phase 1',P2:'Phase 2',P3:'Phase 3',E:'Estates'},$=i=>document.getElementById(i),M=v=>'AED '+(v/1e6).toFixed(2)+'M',F=v=>v.toLocaleString('en-US');
+const q=new URLSearchParams(location.search);let ph=N[q.get('phase')]?q.get('phase'):'P1',sz=+q.get('size')||0;
+const of=p=>L.filter(x=>x.launch[p]);
+const chip=(t,on,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=f;return b};
+function draw(){const ls=of(ph);let e=ls.find(x=>Math.abs(x.s-sz)<=30)||ls[0];sz=e.s;
+ $('cp').replaceChildren(...Object.keys(N).map(p=>chip(N[p],p===ph,()=>{ph=p;draw()})));
+ $('cl').replaceChildren(...ls.map(x=>chip(x.b+'-bed · '+F(x.s),x===e,()=>{sz=x.s;draw()})));
+ const lp=e.launch[ph],inPh=e.rph[ph]||0;
+ $('r0').textContent=e.n>=3?'Resale median, 12 months':e.n?'Latest resale':'Resales, 12 months';
+ $('r1').textContent=e.n>=3?M(e.med):e.n?M(e.last[0][1]):'No resale yet';
+ $('r2').textContent=e.n>=3?e.n+' resales, all phases'+(e.n6>=4?'. Last 6 months: '+M(e.med6)+' ('+e.n6+')':''):e.n?(e.n===1?'one sale, not a trend':'latest of two sales'):'nothing registered in 12 months';
+ $('a0').textContent='Launch median, '+N[ph];$('a1').textContent=M(lp);$('a2').textContent=e.homes+' villas with this layout in The Acres';$('h1').textContent=M(lp*.35);
+ let k=e.b+'-bed, '+e.f+' floors, '+F(e.s)+' sq ft built-up, on plots of '+F(e.plots[0])+' to '+F(e.plots[1])+' sq ft. ';
+ if(e.n>=5){const g=Math.round(e.gain*10)/10;k+='Against each villa\'s own launch price, the median change was '+(Math.abs(g)<.5?'about zero':(g>0?'+':'−')+Math.abs(g)+'%')+', before fees. ';}
+ if(e.same>1)k+=e.same+' of the '+e.n+' were registered at exactly the launch price. ';
+ if(e.n&&ph!=='E'&&inPh<e.n/2)k+=(inPh?'Only '+inPh:'None')+' of the '+e.n+' resales '+(inPh===1?'was':'were')+' in '+N[ph]+(lp>1.02*e.launch.P1?', where launch prices were higher than in Phase 1':'')+'. ';
+ const bp=e.plot[ph];if(bp&&bp[1]/bp[0]>=1.015)k+='In '+(ph==='E'?'The Acres Estates':N[ph])+' it launched at a median of '+M(bp[0])+' on plots up to '+F(e.cut)+' sq ft and '+M(bp[1])+' on larger ones.';
+ $('k1').textContent=k;
+ $('deals').innerHTML=e.last.length?'<tr><th>Latest resales</th><th>Price</th><th>Plot</th></tr>'+e.last.map(d=>'<tr><td>'+new Date(d[0]+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</td><td>'+M(d[1])+'</td><td>'+F(d[2])+' sq ft</td></tr>').join(''):'';
+ $('wa').href='https://wa.me/971556123307?text='+encodeURIComponent('Hi Talha, I own a '+e.b+'-bed ('+F(e.s)+' sq ft) in The Acres, '+N[ph]+'. What could it sell for before handover?');
+ history.replaceState(null,'','?phase='+ph+'&size='+e.s+location.hash);}
+draw();
+</script></body></html>
