@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <!-- Talha Shah personal website: one page, also the link-in-bio for every social profile.
      Static HTML, no tracking, no form data stored: every call-to-action opens WhatsApp.
-     Market figures: Dubai Land Department transactions via DXB Interact, 1 Jan - 14 Dec 2026 (same numbers as the 2026 recap posts). -->
+     Numbers: the HATZOL market feed (dubai-market), rebuilt every night from registered sales and leases;
+     /data/dubai-market.json is the saved copy shown first. Page source: repo talhatahirshah/asktalha.com. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ask Talha | Talha Shah, Dubai Property Advisor</title>
+<title>What is your Dubai home worth? Registered prices by area | Talha Shah</title>
 <link rel="icon" href="favicon.png">
 <link rel="canonical" href="https://asktalha.com/">
-<meta property="og:title" content="Ask Talha | Talha Shah, Dubai Property Advisor">
-<meta property="og:description" content="Villas first, apartments too. Real data, so you get the best property deal. WhatsApp +971 55 612 3307.">
+<meta property="og:title" content="What is your Dubai home really worth? | Ask Talha">
+<meta property="og:description" content="What homes in 45 Dubai areas really sold and rented for, updated daily.">
 <meta property="og:url" content="https://asktalha.com/">
-<meta name="description" content="Talha Shah, Dubai property advisor at Barika Real Estate. Villas first, apartments too. Real data, so you get the best property deal.">
+<meta name="description" content="See what homes in 45 Dubai areas really sold and rented for, updated daily. Talha Shah, Dubai property advisor at Barika Real Estate. Villas first, apartments too.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +114,59 @@ nav .links a:hover{color:var(--cream)}
 .info dd{margin:0}
 footer{border-top:1px solid #1f2f4d;color:var(--mute);font-size:13px}
 footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* home page: price tool, guides, live tables (16 Dec 2026) */
+.hero .in{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}}
+.ticks{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px;font-size:17px}
+.ticks li{padding-left:30px;position:relative}
+.ticks li::before{content:"";position:absolute;left:2px;top:7px;width:14px;height:7px;border:solid var(--gold);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.tool{background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+.tool label,.tool .lab{font-weight:600;font-size:14px;margin:16px 0 6px}
+.tool select{width:100%;min-height:50px;border-radius:12px;border:1px solid #b9b2a3;background:#fff;color:var(--ink);font:600 17px Inter,sans-serif;padding:0 12px;color-scheme:light}
+.seg{display:flex;gap:4px;background:#e4ddcd;border-radius:999px;padding:4px}
+.seg button{flex:1;font:600 15px Inter,sans-serif;border:0;background:transparent;color:inherit;padding:8px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--gold2)}
+.seg.dk{background:#1f2f4d}.seg.dk button{color:#d7deea}.seg.dk button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;min-width:52px;padding:0 14px;border-radius:999px;border:1px solid #b9b2a3;background:#fff;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--gold2)}
+button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offset:2px}
+.res{background:var(--navy);color:var(--cream);border-radius:16px;padding:18px 20px;margin:18px 0 14px}
+.res .hl{display:block;font-size:14px;color:var(--mute)}
+.res .hs{display:block;font-size:14px;color:#c9d3e3}
+.res>b{display:block;font:800 clamp(34px,4vw,46px)/1.15 Manrope,sans-serif;color:var(--gold2)}
+.res .two{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid #22355a;margin-top:14px;padding-top:12px}
+.res .two b{font:800 22px/1.3 Manrope,sans-serif}
+.tool .btn{justify-content:center;text-align:center}
+.tool .deep{margin-top:12px;text-align:center;font-weight:600;color:#7a5d1f;min-height:32px}
+.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+@media(max-width:860px){.guides{grid-template-columns:1fr}}
+.guide{display:flex;flex-direction:column;background:var(--navy);color:var(--cream);border-radius:18px;padding:24px;text-decoration:none;border:2px solid var(--navy)}
+.guide:hover{border-color:var(--gold)}
+.guide h3{font-size:24px}.guide p{color:#c9d3e3;flex:1}
+.guide dl{display:flex;gap:28px;margin:0 0 14px}.guide dt{font-size:14px;color:var(--mute)}.guide dd{margin:0;font:800 22px Manrope,sans-serif;color:var(--gold2)}
+.guide .go{font-weight:600;color:var(--gold2)}
+.guide.next{background:transparent;color:var(--ink);border:2px dashed #b9a573}.guide.next p{color:#4a5568}.guide.next .go{color:#7a5d1f}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:22px 0 10px}
+.sort{color:var(--mute);font-size:15px}.sort select{min-height:44px;border-radius:12px;border:1px solid #2b416a;background:var(--navy2);color:var(--cream);font:600 15px Inter,sans-serif;padding:0 10px;margin-left:6px}
+.scroll{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{text-align:right;padding:12px 10px;border-bottom:1px solid #22355a;font-variant-numeric:tabular-nums}
+.tbl th{color:var(--mute);font-weight:500;font-size:14px;vertical-align:bottom}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.areas td button{all:unset;cursor:pointer;font-weight:600;display:block;min-height:24px;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.areas td button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.areas small{display:block;color:var(--mute);font-size:13px}
+.up{color:#7fd6a4}.dn{color:#f0a58f}
+.note{color:var(--mute);font-size:14px;margin-top:14px;max-width:80ch}
+.more{background:transparent;color:var(--cream);cursor:pointer;margin-top:16px}
+@media(max-width:700px){.tbl .w{display:none}.seg button{padding:8px 8px;font-size:14px;line-height:1.2}.bar .seg{width:100%}.tbl th,.tbl td{padding:11px 6px}}
+.figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.figs.three{grid-template-columns:1fr}}
+.chart{margin-top:22px}.chart svg{width:100%;height:auto;overflow:visible}
+.chart .lbl{font:500 13px Inter,sans-serif;fill:#4a5568}.chart .val{font:700 13px Inter,sans-serif;fill:var(--ink)}
+.about .art{margin-top:26px}.about .steps{align-content:start}
+.faq details{border-bottom:1px solid #22355a;padding:14px 0}.faq summary{cursor:pointer;font:700 18px Manrope,sans-serif;min-height:32px}.faq p{color:#c9d3e3;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -122,21 +176,125 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
     <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13213a" stroke="#c9a24b" stroke-width="2"/><path d="M20 6l1 10h-2zM18.5 16h3v5h-3zM17.5 21h5v5h-5zM16 26h8v6h-8z" fill="#c9a24b"/></svg>
     Talha Shah
   </a>
-  <div class="links"><a href="#market">Market</a><a href="/nad-al-sheba-gardens/">Nad Al Sheba</a><a href="/the-acres/">The Acres</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#guides">Communities</a><a href="#areas">Area prices</a><a href="#market">Market</a><a href="#services">How I help</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20found%20you%20through%20your%20website." target="_blank" rel="noopener">Ask Talha</a>
 </div></nav>
 
 <header class="band hero" id="top"><div class="in">
   <div>
-    <h1>Get the best property deal in Dubai.</h1>
-    <p class="lede">I'm Talha Shah, a property advisor at Barika Real Estate. Villas first, apartments too. Before I name a price, I check what really sold nearby, so you get the best property deal.</p>
-    <div class="ctas">
-      <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20what%20is%20my%20villa%20worth%3F%20Community%3A%20" target="_blank" rel="noopener">What is my villa worth?</a>
-      <a class="btn" href="#market">See the 2026 market</a>
-    </div>
-    <p class="creds">Barika Real Estate Broker L.L.C · ORN 21387 · BRN 87646</p>
+    <h1>What is your Dubai home really worth?</h1>
+    <p class="lede">See what homes like yours really sold and rented for, not what the ads ask. Then talk to me, and get the best property deal.</p>
+    <ul class="ticks">
+      <li>Registered prices for <span id="tAreas">45</span> villa and apartment areas</li>
+      <li>Updated every day<span id="tDate"></span></li>
+      <li>Selling or renting out through me: you pay no commission</li>
+    </ul>
+    <p class="creds">Talha Shah · Barika Real Estate Broker L.L.C · ORN 21387 · BRN 87646</p>
   </div>
+  <form class="tool" id="tool" onsubmit="return false" aria-label="Price check">
+    <div class="seg" role="group" aria-label="Home type">
+      <button type="button" data-k="villa" aria-pressed="true">Villa or townhouse</button>
+      <button type="button" data-k="apt" aria-pressed="false">Apartment</button>
+    </div>
+    <label for="tArea">Area</label>
+    <select id="tArea"></select>
+    <span class="lab" id="tBedsL">Bedrooms</span>
+    <div class="chips" id="tBeds" role="group" aria-labelledby="tBedsL"></div>
+    <div class="res" aria-live="polite">
+      <span class="hl">Typical resale price</span>
+      <b id="rPrice">…</b>
+      <span id="rRange" class="hs">Loading registered sales…</span>
+      <div class="two">
+        <div><span class="hl">Yearly rent</span><b id="rRent">…</b><span id="rYield" class="hs"></span></div>
+        <div><span class="hl">Price per sq ft</span><b id="rPsf">…</b><span id="rChange" class="hs"></span></div>
+      </div>
+    </div>
+    <a class="btn solid" id="tWa" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20what%20is%20my%20home%20worth%3F%20Area%3A%20" target="_blank" rel="noopener">Get the price for my exact home</a>
+    <a class="deep" id="tPage" href="/" hidden></a>
+  </form>
+</div></header>
 
+<section class="band market" id="guides"><div class="in">
+  <h2>Community guides</h2>
+  <p>Every layout, phase and registered price in one place. I add new villa communities as I finish checking them.</p>
+  <div class="guides">
+    <a class="guide" href="/nad-al-sheba-gardens/">
+      <h3>Nad Al Sheba Gardens</h3><p>All 12 phases by Meraas: prices, rents, handover dates and what your exact size sold for.</p>
+      <dl data-g="Nad Al Sheba Gardens" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
+      <span class="go">Open the guide →</span>
+    </a>
+    <a class="guide" href="/the-acres/">
+      <h3>The Acres</h3><p>1,199 off-plan villas in 12 layouts: launch price, resale price and plot size for yours.</p>
+      <dl data-g="The Acres" data-b="4"><div><dt>4-bed resale</dt><dd>…</dd></div><div><dt>Handover</dt><dd>2028</dd></div></dl>
+      <span class="go">Open the guide →</span>
+    </a>
+    <a class="guide next" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20please%20make%20a%20guide%20for%20my%20community%3A%20" target="_blank" rel="noopener">
+      <h3>Which one next?</h3><p>Tell me your community and I'll put it on the list. You'll get your own numbers on WhatsApp right away.</p>
+      <span class="go">Ask for my community →</span>
+    </a>
+  </div>
+</div></section>
+
+<section class="band" id="areas"><div class="in">
+  <h2>What homes resell for, area by area</h2>
+  <p style="color:#c9d3e3">Last 12 months of registered resales. Tap an area to see every bedroom size.</p>
+  <div class="bar">
+    <div class="seg dk" id="aTabs" role="group" aria-label="Show">
+      <button type="button" data-t="villa" aria-pressed="true">Villa communities</button>
+      <button type="button" data-t="apt" aria-pressed="false">Apartment areas</button>
+      <button type="button" data-t="jvc" aria-pressed="false">JVC buildings</button>
+    </div>
+    <label class="sort">Sort by <select id="aSort"></select></label>
+  </div>
+  <div class="scroll"><table class="tbl areas" id="aTable"></table></div>
+  <button class="btn more" type="button" id="aMore" hidden>Show all</button>
+  <p class="note" id="aNote"></p>
+</div></section>
+
+<section class="band market" id="market"><div class="in">
+  <h2 id="mH">Dubai sales, month by month</h2>
+  <p id="mP">Registered sales across Dubai, including off-plan homes sold by developers.</p>
+  <div class="chart" id="mChart"></div>
+  <div class="figs three">
+    <div class="fig"><b id="m1">…</b><span id="m1s"></span></div>
+    <div class="fig hot"><b id="m2">…</b><span id="m2s"></span></div>
+    <div class="fig"><b id="m3">…</b><span id="m3s"></span></div>
+  </div>
+  <p class="src" id="mSrc">Source: Dubai Land Department registered transactions. Medians, not valuations. General information, not financial advice.</p>
+</div></section>
+
+<section class="band" id="services"><div class="in">
+  <h2>How I can help</h2>
+  <p style="color:#c9d3e3">Villa communities are my focus. I also cover Jumeirah Village Circle and the apartment areas above.</p>
+  <div class="cards">
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 8l14 12v14H6z" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 34v-9h8v9" fill="none" stroke="#c9a24b" stroke-width="2.5"/></svg>
+      <h3>Sell your villa</h3><p>A price based on the sales next to yours, not on hopeful listings, and a plan to reach serious buyers.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27m%20thinking%20of%20selling%20my%20property%20in%20" target="_blank" rel="noopener">Get a valuation →</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="none" stroke="#c9a24b" stroke-width="2.5"/><path d="M25 25l9 9" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>Buy a home</h3><p>Shortlists checked against what really sold in the building or community, so you know a fair offer before you make it.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27m%20looking%20to%20buy%20in%20Dubai.%20Budget%3A%20" target="_blank" rel="noopener">Tell me what you need →</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="20" r="7" fill="none" stroke="#c9a24b" stroke-width="2.5"/><path d="M21 20h14M30 20v6M35 20v4" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>Rent or let</h3><p>Yearly rentals for owners and tenants, priced against current Ejari rents in the same community.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27d%20like%20help%20with%20a%20rental%20in%20" target="_blank" rel="noopener">Ask about rentals →</a>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32l9-10 7 6 12-14" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14h7v7" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <h3>Invest</h3><p>Ready versus off-plan, rental yield and resale history, laid out with numbers so you can decide for yourself.</p>
+      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27d%20like%20to%20talk%20about%20investing%20in%20Dubai%20property." target="_blank" rel="noopener">Talk it through →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="in">
+  <div>
+    <h2>A property advisor who is also a software engineer</h2>
+    <p>Before real estate I worked as a software engineer and IT consultant, with a Master's in Computer Science. I now use that to build my own tools on Dubai Land Department transactions data, projects and more, so every piece of advice starts from real numbers and you get the best property deal.</p>
+    <p>I post one market insight every day, with the source and the date on every number.</p>
   <!-- Dubai at dusk: Burj Khalifa, towers, villa community in front -->
   <div class="art"><svg viewBox="0 0 800 560" role="img" aria-label="Illustration of the Dubai skyline at dusk with the Burj Khalifa behind a row of villas and palm trees">
     <defs>
@@ -196,66 +354,6 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
     </g>
     <rect y="550" width="800" height="10" fill="#0f1b31"/>
   </svg></div>
-</div></header>
-
-<section class="band market" id="market"><div class="in">
-  <p class="kicker">Dubai market, 1 Jan to 14 Dec 2026</p>
-  <h2>Fewer deals in 2026, but prices held.</h2>
-  <p>Sales value fell after the March shock, yet price per square foot ended the year slightly up. Villa buyers became more selective, which means a well-priced villa still sells and an overpriced one sits.</p>
-  <div class="figs">
-    <div class="fig"><b>150,004</b><span>sales deals, AED 458B in value (down 31% on 2025)</span></div>
-    <div class="fig"><b>AED 6.35M</b><span>median villa price</span></div>
-    <div class="fig hot"><b>−48%</b><span>fewer villa deals than 2025</span></div>
-    <div class="fig"><b>+2% / +3%</b><span>villa / resale apartment price per sq ft</span></div>
-  </div>
-  <div class="bars">
-    <div>
-      <h3>Most deals were off-plan</h3>
-      <div class="row"><div class="lab"><span>Off-plan / developer sales</span><b>70%</b></div><div class="track"><div class="fill g" style="width:70%"></div></div></div>
-      <div class="row"><div class="lab"><span>Ready / resale</span><b>30%</b></div><div class="track"><div class="fill" style="width:30%"></div></div></div>
-    </div>
-    <div>
-      <h3>Launches outpaced handovers</h3>
-      <div class="row"><div class="lab"><span>Units launched</span><b>84,383</b></div><div class="track"><div class="fill g" style="width:100%"></div></div></div>
-      <div class="row"><div class="lab"><span>Units delivered</span><b>44,791</b></div><div class="track"><div class="fill" style="width:53%"></div></div></div>
-    </div>
-  </div>
-  <p style="margin-top:22px"><a href="/nad-al-sheba-gardens/" style="font-weight:600;color:#7a5d1f">Community deep-dive: Nad Al Sheba Gardens, all 12 phases →</a><br><a href="/the-acres/" style="font-weight:600;color:#7a5d1f">Community deep-dive: The Acres, all 12 villa layouts →</a></p>
-  <p class="src">Source: Dubai Land Department registered transactions via DXB Interact, 1 Jan to 14 Dec 2026. Figures are market-wide; not financial advice.</p>
-</div></section>
-
-<section class="band" id="services"><div class="in">
-  <h2>How I can help</h2>
-  <p style="color:#c9d3e3">Villas in Dubai's established communities are my focus. I also handle apartments, rentals and investment questions.</p>
-  <div class="cards">
-    <div class="card">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 20L20 8l14 12v14H6z" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 34v-9h8v9" fill="none" stroke="#c9a24b" stroke-width="2.5"/></svg>
-      <h3>Sell your villa</h3><p>A price based on the sales next to yours, not on hopeful listings, and a plan to reach serious buyers.</p>
-      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27m%20thinking%20of%20selling%20my%20property%20in%20" target="_blank" rel="noopener">Get a valuation →</a>
-    </div>
-    <div class="card">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="none" stroke="#c9a24b" stroke-width="2.5"/><path d="M25 25l9 9" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <h3>Buy a home</h3><p>Shortlists checked against what really sold in the building or community, so you know a fair offer before you make it.</p>
-      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27m%20looking%20to%20buy%20in%20Dubai.%20Budget%3A%20" target="_blank" rel="noopener">Tell me what you need →</a>
-    </div>
-    <div class="card">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="14" cy="20" r="7" fill="none" stroke="#c9a24b" stroke-width="2.5"/><path d="M21 20h14M30 20v6M35 20v4" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <h3>Rent or let</h3><p>Yearly rentals for owners and tenants, priced against current Ejari rents in the same community.</p>
-      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27d%20like%20help%20with%20a%20rental%20in%20" target="_blank" rel="noopener">Ask about rentals →</a>
-    </div>
-    <div class="card">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 32l9-10 7 6 12-14" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 14h7v7" fill="none" stroke="#c9a24b" stroke-width="2.5" stroke-linecap="round"/></svg>
-      <h3>Invest</h3><p>Ready versus off-plan, rental yield and resale history, laid out with numbers so you can decide for yourself.</p>
-      <a href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%27d%20like%20to%20talk%20about%20investing%20in%20Dubai%20property." target="_blank" rel="noopener">Talk it through →</a>
-    </div>
-  </div>
-</div></section>
-
-<section class="band about" id="about"><div class="in">
-  <div>
-    <h2>A property advisor who is also a software engineer</h2>
-    <p>Before real estate I worked as a software engineer and IT consultant, with a Master's in Computer Science. I now use that to build my own tools on Dubai Land Department transactions data, projects and more, so every piece of advice starts from real numbers and you get the best property deal.</p>
-    <p>I post one market insight every day, with the source and the date on every number.</p>
   </div>
   <ol class="steps">
     <li><i>1</i><div><b>Check the data</b><span>Recent sales and rents for your community, building and unit type.</span></div></li>
@@ -264,7 +362,14 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
   </ol>
 </div></section>
 
-<section class="band contact" id="contact"><div class="in">
+<section class="band faq" id="faq"><div class="in"><h2>Questions I get</h2>
+  <details><summary>Where do the prices come from?</summary><p>From sales and leases registered with the Dubai Land Department. I leave out developer sales, repeated records and prices that look like part-shares, then show the middle figure for the last 12 months.</p></details>
+  <details><summary>Is the typical price what my home is worth?</summary><p>It's a starting point. Size, layout, plot, floor, view and upgrades all move the price. Send me your details and I'll compare yours with the closest registered sales.</p></details>
+  <details><summary>What does it cost me to sell or rent out through you?</summary><p>You pay us no commission, for a sale or a yearly lease.</p></details>
+  <details><summary>Can you sell my home without advertising it?</summary><p>Yes. I can offer it quietly to buyers and agents first.</p></details>
+</div></section>
+
+<section class="band contact" id="contact" style="border-top:1px solid #1f2f4d"><div class="in">
   <div>
     <h2>Let's talk about your property</h2>
     <p style="color:#c9d3e3">WhatsApp is the fastest way to reach me. Tell me the community and what you have in mind.</p>
@@ -294,5 +399,92 @@ footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;j
   <span>Market figures are general information, not financial advice. No property on this page is advertised for sale.</span>
 </div></footer>
 
+<script>
+/* Live numbers for the home page. Data: the HATZOL market feed (medians of registered resales and leases by area,
+   rebuilt every night). The copy in /data/ shows first and stays if the live feed can't be reached. */
+(function(){
+const LIVE='https://dxblookup.hatzol.com/api/public/community-feed.php?c=dubai-market',SNAP='/data/dubai-market.json';
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-US');
+const M=v=>v==null?'–':v>=1e6?'AED '+(v/1e6).toFixed(2)+'M':'AED '+f(v/1e3)+'k';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const bed=b=>b===0?'Studio':b+'-bed',dmy=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const mon=m=>new Date(m+'-15T12:00').toLocaleDateString('en-GB',{month:'short'}),key=a=>a.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const u=new URLSearchParams(location.search),st={kind:u.get('type')==='apartment'?'apt':'villa',area:u.get('area'),beds:/^\d$/.test(u.get('beds')||'')?+u.get('beds'):null,tab:'villa',sort:'change',all:false};
+let D=null,touched=!!u.get('area');
+const list=k=>D.areas.filter(a=>a.kind===k),main=a=>a.beds.reduce((x,y)=>y.n>x.n?y:x);
+const chg=c=>c==null?'':Math.abs(c)<.5?'about the same as a year ago':`${c>0?'up':'down'} ${Math.abs(c)}% in a year`;
+const press=(box,attr,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===v));
+
+function tool(){
+  press($('tool').querySelector('.seg'),'k',st.kind);
+  const L=[...list(st.kind)].sort((a,b)=>a.name.localeCompare(b.name));
+  const a=L.find(x=>key(x)===st.area)||L.find(x=>x.name===(st.kind==='villa'?'Nad Al Sheba Gardens':'Jumeirah Village Circle'))||L[0];
+  st.area=key(a);
+  $('tArea').innerHTML=L.map(x=>`<option value="${key(x)}"${x===a?' selected':''}>${esc(x.name)}</option>`).join('');
+  const b=a.beds.find(x=>x.b===st.beds)||main(a);st.beds=b.b;
+  $('tBeds').replaceChildren(...a.beds.map(x=>{const e=document.createElement('button');e.type='button';e.textContent=x.b===0?'Studio':x.b;e.setAttribute('aria-label',bed(x.b));e.setAttribute('aria-pressed',x===b);
+    e.onclick=()=>{st.beds=x.b;go();$('tBeds').querySelector('[aria-pressed=true]').focus()};return e}));
+  $('rPrice').textContent=M(b.med);
+  $('rRange').textContent=`Half of the ${f(b.n)} resales were between ${M(b.lo).replace('AED ','')} and ${M(b.hi).replace('AED ','')}`;
+  $('rRent').textContent=b.rent?M(b.rent):'No data yet';
+  $('rYield').textContent=b.rent?`${(b.rent/b.med*100).toFixed(1)}% of the price, ${f(b.rn)} leases`:'too few leases registered';
+  $('rPsf').textContent='AED '+f(a.psf);$('rChange').textContent='all sizes'+(a.change==null?'':', '+chg(a.change));
+  const home=`${bed(b.b)} ${st.kind==='villa'?'villa':'apartment'} in ${a.name}`;
+  $('tWa').href='https://wa.me/971556123307?text='+encodeURIComponent(`Hi Talha, what is my ${home} worth? Size: `);
+  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=`See every layout in ${a.name} →`}
+  if(touched)history.replaceState(null,'',`?type=${st.kind==='villa'?'villa':'apartment'}&area=${st.area}&beds=${st.beds}`+location.hash);
+}
+function go(){touched=true;tool()}
+$('tool').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(!D)return;st.kind=b.dataset.k;st.beds=null;go()});
+$('tArea').onchange=e=>{st.area=e.target.value;st.beds=null;go()};
+
+const SORT={villa:[['change','Biggest price rise'],['n','Most resales'],['low','Lowest price'],['high','Highest price']],jvc:[['n','Most resales'],['low','Lowest price'],['high','Highest price'],['yield','Highest rent for the price']]};SORT.apt=SORT.villa;
+const nil=(v,w)=>v==null?w:v;
+function table(){
+  press($('aTabs'),'t',st.tab);const S=SORT[st.tab];if(!S.some(s=>s[0]===st.sort))st.sort=S[0][0];
+  $('aSort').innerHTML=S.map(s=>`<option value="${s[0]}"${s[0]===st.sort?' selected':''}>${s[1]}</option>`).join('');
+  const by={change:(a,b)=>nil(b.change,-999)-nil(a.change,-999),n:(a,b)=>b.n-a.n,low:(a,b)=>nil(a.p,1e12)-nil(b.p,1e12),high:(a,b)=>nil(b.p,0)-nil(a.p,0),yield:(a,b)=>nil(b.y,0)-nil(a.y,0)}[st.sort];
+  let rows,head;
+  if(st.tab==='jvc'){
+    rows=D.jvc_buildings.map(b=>({...b,p:b.one,y:b.one&&b.rent?b.rent/b.one*100:null})).sort(by);
+    head='<tr><th>Building</th><th>1-bed resale</th><th>1-bed rent</th><th class="w">Rent / price</th><th class="w">AED / sq ft</th><th class="w">Resales</th></tr>';
+    rows=rows.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${M(b.p).replace('AED ','')}</td><td>${b.rent?f(b.rent/1e3)+'k':'–'}</td><td class="w">${b.y?b.y.toFixed(1)+'%':'–'}</td><td class="w">${f(b.psf)}</td><td class="w">${f(b.n)}</td></tr>`);
+    $('aNote').textContent=`The ${rows.length} JVC buildings with the most resales in 12 months. Rents are the middle of all registered leases, renewals included. Own in another building? Ask me.`;
+  }else{
+    rows=list(st.tab).map(a=>{const m=main(a);return{...a,m,p:m.med}}).sort(by);
+    head='<tr><th>Area</th><th>Typical price</th><th>Price change,<br>1 year</th><th class="w">AED / sq ft</th><th class="w">Yearly rent</th><th class="w">Resales</th></tr>';
+    rows=rows.map(a=>`<tr><td><button type="button" data-a="${key(a)}">${esc(a.name)}</button></td><td><b>${M(a.p).replace('AED ','')}</b><small>${bed(a.m.b)}</small></td><td class="${a.change==null?'':a.change>=.5?'up':a.change<=-.5?'dn':''}">${a.change==null?'–':(a.change>0?'+':a.change<0?'−':'')+Math.abs(a.change)+'%'}</td><td class="w">${f(a.psf)}</td><td class="w">${a.m.rent?f(a.m.rent/1e3)+'k':'–'}</td><td class="w">${f(a.n)}</td></tr>`);
+    $('aNote').textContent='Typical price and rent are the middle figures for the bedroom size that resells most. The yearly change compares price per sq ft in the same buildings or sub-communities and the same bedroom sizes. A dash means too few sales to compare.';
+  }
+  const cut=10,more=rows.length>cut&&!st.all;$('aMore').hidden=!more;$('aMore').textContent=`Show all ${rows.length}`;
+  $('aTable').innerHTML=head+(more?rows.slice(0,cut):rows).join('');
+}
+$('aTabs').onclick=e=>{const b=e.target.closest('button');if(b&&D){st.tab=b.dataset.t;st.all=false;table()}};
+$('aSort').onchange=e=>{st.sort=e.target.value;table()};
+$('aMore').onclick=()=>{st.all=true;table()};
+$('aTable').onclick=e=>{const b=e.target.closest('button');if(b){st.kind=st.tab;st.area=b.dataset.a;st.beds=null;go();$('tool').scrollIntoView({block:'center'});$('tArea').focus({preventScroll:true})}};
+
+function market(){
+  const W=720,H=270,n=D.months.slice(-18),pb=30,pt=26,g=6,bw=(W-g*(n.length-1))/n.length,max=Math.max(...n.map(x=>x[1]));
+  const last3=D.months.slice(-3),was3=D.months.slice(-15,-12),sum=a=>a.reduce((s,x)=>s+x[1],0),c=was3.length===3?Math.round(100*(sum(last3)/sum(was3)-1)):null;
+  $('mChart').innerHTML=`<svg viewBox="0 0 ${W} ${H+14}" role="img" aria-label="Registered sales a month in Dubai, ${mon(n[0][0])} ${n[0][0].slice(0,4)} to ${mon(n[17][0])} ${n[17][0].slice(0,4)}. Latest month ${f(n[17][1])}.">`+n.map((x,i)=>{const h=(H-pb-pt)*x[1]/max,X=i*(bw+g),y=H-pb-h,l=i===n.length-1||x[1]===max;
+    return `<rect x="${X}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${i>=n.length-3?'#c9a24b':'#0b1424'}"><title>What is your Dubai home worth? Registered prices by area | Talha Shah</title></rect>`+(l?`<text class="val" x="${X+bw/2}" y="${y-8}" text-anchor="middle">${f(x[1])}</text>`:'')+`<text class="lbl" x="${X+bw/2}" y="${H-8}" text-anchor="middle">${mon(x[0])[0]}</text>`+(x[0].endsWith('-01')||i===0?`<text class="lbl" x="${X}" y="${H+9}" style="font-weight:700">${x[0].slice(0,4)}</text>`:'')}).join('')+'</svg>';
+  const ch=D.areas.filter(a=>a.change!=null),up=ch.filter(a=>a.change>=.5).length,v=ch.filter(a=>a.kind==='villa'),vu=v.filter(a=>a.change>=.5).length;
+  const sales=c==null?'':c<=-5?'Fewer sales':c>=5?'More sales':'Sales are steady',prices=up>ch.length*.6?'prices are higher in most areas':up<ch.length*.4?'prices are lower in most areas':'prices are mixed';
+  $('mH').textContent=`${sales}${(up>ch.length*.6)===(c>=5)?', and ':', but '}${prices}.`;
+  $('mP').textContent=`Registered sales across Dubai each month, including off-plan homes sold by developers. Gold is the last three finished months: ${last3.map(x=>mon(x[0])).join(', ')}.`;
+  $('m1').textContent=c==null?f(sum(last3)):(c>0?'+':c<0?'−':'')+Math.abs(c)+'%';$('m1s').textContent=c==null?'sales in the last three months':'sales in the last three months, against the same months a year earlier';
+  $('m2').textContent=`${up} of ${ch.length}`;$('m2s').textContent='areas resell for more per sq ft than a year ago, comparing the same kind of homes';
+  $('m3').textContent=`${vu} of ${v.length}`;$('m3s').textContent='villa communities are up';
+  $('mSrc').textContent=`Source: Dubai Land Department registered transactions up to ${dmy(D.data_to)}, updated ${dmy(D.generated_at.slice(0,10))}. Medians, not valuations. General information, not financial advice.`;
+}
+function guides(){document.querySelectorAll('[data-g]').forEach(d=>{const a=D.areas.find(x=>x.kind==='villa'&&x.name===d.dataset.g),b=a&&a.beds.find(x=>x.b===+d.dataset.b);const dd=d.querySelectorAll('dd');if(!b){d.hidden=true;return}d.hidden=false;dd[0].textContent=M(b.med);if(dd[1].textContent!=='2028')dd[1].textContent=b.rent?M(b.rent):'–'})}
+function show(j){D=j;$('tAreas').textContent=j.areas.length;$('tDate').textContent=`, latest sale ${dmy(j.data_to)}`;tool();table();market();guides()}
+const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{if(!j||!Array.isArray(j.areas)||j.areas.length<20||!(j.months||[]).length)throw 'bad';return j});
+let live=false;
+const s=load(SNAP).then(j=>{if(!live)show(j)}).catch(()=>{});
+load(LIVE).then(j=>{live=true;show(j)}).catch(()=>s.then(()=>{if(!D)$('rRange').textContent='Prices could not load right now. WhatsApp me and I will send them to you.'}));
+})();
+</script>
 </body>
 </html>
