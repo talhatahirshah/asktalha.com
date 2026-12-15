@@ -205,7 +205,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
       <b id="rPrice">…</b>
       <span id="rRange" class="hs">Loading registered sales…</span>
       <div class="two">
-        <div><span class="hl">Yearly rent</span><b id="rRent">…</b><span id="rYield" class="hs"></span></div>
+        <div><span class="hl" id="rRentL">Yearly rent</span><b id="rRent">…</b><span id="rYield" class="hs"></span></div>
         <div><span class="hl">Price per sq ft</span><b id="rPsf">…</b><span id="rChange" class="hs"></span></div>
       </div>
     </div>
@@ -242,7 +242,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
 
 <section class="band" id="areas"><div class="in">
   <h2>What homes resell for, area by area</h2>
-  <p style="color:#c9d3e3">Last 12 months of registered resales. Tap an area to see every bedroom size.</p>
+  <p style="color:#c9d3e3"><span id="aWhen">Registered resales.</span> Tap an area to see every bedroom size.</p>
   <div class="bar">
     <div class="seg dk" id="aTabs" role="group" aria-label="Show">
       <button type="button" data-t="villa" aria-pressed="true">Villa communities</button>
@@ -368,7 +368,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
 </div></section>
 
 <section class="band faq" id="faq"><div class="in"><h2>Questions I get</h2>
-  <details><summary>Where do the prices come from?</summary><p>From sales and leases registered with the Dubai Land Department. I leave out developer sales, repeated records and prices that look like part-shares, then show the middle figure for the last 12 months.</p></details>
+  <details><summary>Where do the prices come from?</summary><p>From sales and leases registered with the Dubai Land Department. I leave out developer sales, repeated records and prices that look like part-shares, then show the middle figure since June 2026. Prices moved in March 2026, so I keep the months before and after apart instead of mixing them in one average.</p></details>
   <details><summary>Is the typical price what my home is worth?</summary><p>It's a starting point. Size, layout, plot, floor, view and upgrades all move the price. Send me your details and I'll compare yours with the closest registered sales.</p></details>
   <details><summary>What does it cost me to sell or rent out through you?</summary><p>You pay us no commission, for a sale or a yearly lease.</p></details>
   <details><summary>Can you sell my home without advertising it?</summary><p>Yes. I can offer it quietly to buyers and agents first.</p></details>
@@ -414,10 +414,12 @@ const M=v=>v==null?'–':v>=1e6?'AED '+(v/1e6).toFixed(2)+'M':'AED '+f(v/1e3)+'k
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const bed=b=>b===0?'Studio':b+'-bed',dmy=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 const mon=m=>new Date(m+'-15T12:00').toLocaleDateString('en-GB',{month:'short'}),key=a=>a.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const u=new URLSearchParams(location.search),st={kind:u.get('type')==='apartment'?'apt':'villa',area:u.get('area'),beds:/^\d$/.test(u.get('beds')||'')?+u.get('beds'):null,tab:'villa',sort:'change',all:false};
+const u=new URLSearchParams(location.search),st={kind:u.get('type')==='apartment'?'apt':'villa',area:u.get('area'),beds:/^\d$/.test(u.get('beds')||'')?+u.get('beds'):null,tab:'villa',sort:'n',all:false};
 let D=null,touched=!!u.get('area');
 const list=k=>D.areas.filter(a=>a.kind===k),main=a=>a.beds.reduce((x,y)=>y.n>x.n?y:x);
-const chg=c=>c==null?'':Math.abs(c)<.5?'about the same as a year ago':`${c>0?'up':'down'} ${Math.abs(c)}% in a year`;
+/* feed v2: since June 2026 against Sep 2025 to Feb 2026; v1 compared 12 months with the 12 before */
+const V2=()=>!!D.before,since=()=>V2()?'since '+new Date(D.from+'T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'in 12 months',than=()=>V2()?'before March 2026':'a year ago';
+const chg=c=>c==null?'':Math.abs(c)<.5?'about the same as '+than():`${Math.round(Math.abs(c))}% ${c>0?'higher':'lower'} than ${than()}`;
 const press=(box,attr,v)=>box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]===v));
 
 function tool(){
@@ -430,7 +432,8 @@ function tool(){
   $('tBeds').replaceChildren(...a.beds.map(x=>{const e=document.createElement('button');e.type='button';e.textContent=x.b===0?'Studio':x.b;e.setAttribute('aria-label',bed(x.b));e.setAttribute('aria-pressed',x===b);
     e.onclick=()=>{st.beds=x.b;go();$('tBeds').querySelector('[aria-pressed=true]').focus()};return e}));
   $('rPrice').textContent=M(b.med);
-  $('rRange').textContent=`Half of the ${f(b.n)} resales were between ${M(b.lo).replace('AED ','')} and ${M(b.hi).replace('AED ','')}`;
+  $('rRange').textContent=`Half of the ${f(b.n)} resales ${since()} were between ${M(b.lo).replace('AED ','')} and ${M(b.hi).replace('AED ','')}`;
+  $('rRentL').textContent=V2()?'Yearly rent, new tenants':'Yearly rent';
   $('rRent').textContent=b.rent?M(b.rent):'No data yet';
   $('rYield').textContent=b.rent?`${(b.rent/b.med*100).toFixed(1)}% of the price, ${f(b.rn)} leases`:'too few leases registered';
   $('rPsf').textContent='AED '+f(a.psf);$('rChange').textContent='all sizes'+(a.change==null?'':', '+chg(a.change));
@@ -443,7 +446,7 @@ function go(){touched=true;tool()}
 $('tool').querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{if(!D)return;st.kind=b.dataset.k;st.beds=null;go()});
 $('tArea').onchange=e=>{st.area=e.target.value;st.beds=null;go()};
 
-const SORT={villa:[['change','Biggest price rise'],['n','Most resales'],['low','Lowest price'],['high','Highest price']],jvc:[['n','Most resales'],['low','Lowest price'],['high','Highest price'],['yield','Highest rent for the price']]};SORT.apt=SORT.villa;
+const SORT={villa:[['n','Most resales'],['change','Strongest prices'],['low','Lowest price'],['high','Highest price']],jvc:[['n','Most resales'],['low','Lowest price'],['high','Highest price'],['yield','Highest rent for the price']]};SORT.apt=SORT.villa;
 const nil=(v,w)=>v==null?w:v;
 function table(){
   press($('aTabs'),'t',st.tab);const S=SORT[st.tab];if(!S.some(s=>s[0]===st.sort))st.sort=S[0][0];
@@ -454,12 +457,12 @@ function table(){
     rows=D.jvc_buildings.map(b=>({...b,p:b.one,y:b.one&&b.rent?b.rent/b.one*100:null})).sort(by);
     head='<tr><th>Building</th><th>1-bed resale</th><th>1-bed rent</th><th class="w">Rent / price</th><th class="w">AED / sq ft</th><th class="w">Resales</th></tr>';
     rows=rows.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${M(b.p).replace('AED ','')}</td><td>${b.rent?f(b.rent/1e3)+'k':'–'}</td><td class="w">${b.y?b.y.toFixed(1)+'%':'–'}</td><td class="w">${f(b.psf)}</td><td class="w">${f(b.n)}</td></tr>`);
-    $('aNote').textContent=`The ${rows.length} JVC buildings with the most resales in 12 months. Rents are the middle of all registered leases, renewals included. Pick your own building on the JVC page.`;
+    $('aNote').textContent=`The ${rows.length} JVC buildings with the most resales ${since()}.${V2()?' Rents are what new tenants pay.':''} Pick your own building on the JVC page.`;
   }else{
     rows=list(st.tab).map(a=>{const m=main(a);return{...a,m,p:m.med}}).sort(by);
-    head='<tr><th>Area</th><th>Typical price</th><th>Price change,<br>1 year</th><th class="w">AED / sq ft</th><th class="w">Yearly rent</th><th class="w">Resales</th></tr>';
-    rows=rows.map(a=>`<tr><td><button type="button" data-a="${key(a)}">${esc(a.name)}</button></td><td><b>${M(a.p).replace('AED ','')}</b><small>${bed(a.m.b)}</small></td><td class="${a.change==null?'':a.change>=.5?'up':a.change<=-.5?'dn':''}">${a.change==null?'–':(a.change>0?'+':a.change<0?'−':'')+Math.abs(a.change)+'%'}</td><td class="w">${f(a.psf)}</td><td class="w">${a.m.rent?f(a.m.rent/1e3)+'k':'–'}</td><td class="w">${f(a.n)}</td></tr>`);
-    $('aNote').textContent='Typical price and rent are the middle figures for the bedroom size that resells most. The yearly change compares price per sq ft in the same buildings or sub-communities and the same bedroom sizes. A dash means too few sales to compare.';
+    head=`<tr><th>Area</th><th>Typical price</th><th>Price change,<br>${V2()?'vs before March':'1 year'}</th><th class="w">AED / sq ft</th><th class="w">Yearly rent</th><th class="w">Resales</th></tr>`;
+    rows=rows.map(a=>`<tr><td><button type="button" data-a="${key(a)}">${esc(a.name)}</button></td><td><b>${M(a.p).replace('AED ','')}</b><small>${bed(a.m.b)}</small></td><td class="${a.change==null?'':a.change>=.5?'up':a.change<=-.5?'dn':''}">${a.change==null?'–':Math.abs(a.change)<.5?'0%':(a.change>0?'+':'−')+Math.round(Math.abs(a.change))+'%'}</td><td class="w">${f(a.psf)}</td><td class="w">${a.m.rent?f(a.m.rent/1e3)+'k':'–'}</td><td class="w">${f(a.n)}</td></tr>`);
+    $('aNote').textContent='Typical price and rent are the middle figures for the bedroom size that resells most. The price change compares price per sq ft '+(V2()?'since June 2026 with September 2025 to February 2026, ':'with a year earlier, ')+'in the same buildings or sub-communities and the same bedroom sizes. A dash means too few sales to compare.';
   }
   const cut=10,more=rows.length>cut&&!st.all;$('aMore').hidden=!more;$('aMore').textContent=`Show all ${rows.length}`;
   $('aTable').innerHTML=head+(more?rows.slice(0,cut):rows).join('');
@@ -479,13 +482,13 @@ function market(){
   $('mH').textContent=`${sales}${(up>ch.length*.6)===(c>=5)?', and ':', but '}${prices}.`;
   $('mP').textContent=`Registered sales across Dubai each month, including off-plan homes sold by developers. Gold is the last three finished months: ${last3.map(x=>mon(x[0])).join(', ')}.`;
   $('m1').textContent=c==null?f(sum(last3)):(c>0?'+':c<0?'−':'')+Math.abs(c)+'%';$('m1s').textContent=c==null?'sales in the last three months':'sales in the last three months, against the same months a year earlier';
-  $('m2').textContent=`${up} of ${ch.length}`;$('m2s').textContent='areas resell for more per sq ft than a year ago, comparing the same kind of homes';
-  $('m3').textContent=`${vu} of ${v.length}`;$('m3s').textContent='villa communities are up';
+  $('m2').textContent=`${up} of ${ch.length}`;$('m2s').textContent=`areas resell for more per sq ft than ${than()}, comparing the same kind of homes`;
+  $('m3').textContent=`${vu} of ${v.length}`;$('m3s').textContent=`villa communities are above their level ${V2()?'before March':'a year ago'}`;
   $('mSrc').textContent=`Source: Dubai Land Department registered transactions up to ${dmy(D.data_to)}, updated ${dmy(D.generated_at.slice(0,10))}. Medians, not valuations. General information, not financial advice.`;
 }
 function guides(){document.querySelectorAll('[data-g]').forEach(d=>{const a=D.areas.find(x=>x.kind==='villa'&&x.name===d.dataset.g),b=a&&a.beds.find(x=>x.b===+d.dataset.b);const dd=d.querySelectorAll('dd');if(!b){d.hidden=true;return}d.hidden=false;dd[0].textContent=M(b.med);if(dd[1].textContent!=='2028')dd[1].textContent=b.rent?M(b.rent):'–'})}
-function show(j){D=j;$('tAreas').textContent=j.areas.length;$('tDate').textContent=`, latest sale ${dmy(j.data_to)}`;tool();table();market();guides()}
-const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{if(!j||!Array.isArray(j.areas)||j.areas.length<20||!(j.months||[]).length)throw 'bad';return j});
+function show(j){D=j;$('aWhen').textContent=V2()?`Registered resales ${since()}, not mixed with the months before March.`:'Last 12 months of registered resales.';$('tAreas').textContent=j.areas.length;$('tDate').textContent=`, latest sale ${dmy(j.data_to)}`;tool();table();market();guides()}
+const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{if(!j||!Array.isArray(j.areas)||j.areas.length<20||!(j.months||[]).length||!j.before)throw 'bad';return j});
 let live=false;
 const s=load(SNAP).then(j=>{if(!live)show(j)}).catch(()=>{});
 load(LIVE).then(j=>{live=true;show(j)}).catch(()=>s.then(()=>{if(!D)$('rRange').textContent='Prices could not load right now. WhatsApp me and I will send them to you.'}));

@@ -254,7 +254,7 @@ details.nums .tbl{margin-top:8px;font-size:14px}
   <p style="color:#c9d3e3" id="iP">In March 2026 Dubai's sales dropped sharply. Renting did not drop: many families chose to rent and wait.</p>
   <div class="figs" style="background:#22355a">
     <div class="fig" style="background:var(--navy2)"><b id="i1">…</b><span id="i1s" style="color:#c9d3e3">Dubai sales a month</span></div>
-    <div class="fig" style="background:var(--navy2)"><b id="i2">…</b><span id="i2s" style="color:#c9d3e3">villa communities with higher resale prices than a year ago</span></div>
+    <div class="fig" style="background:var(--navy2)"><b id="i2">…</b><span id="i2s" style="color:#c9d3e3">villa communities with higher resale prices than before March</span></div>
     <div class="fig" style="background:var(--navy2)"><b id="i3">…</b><span id="i3s" style="color:#c9d3e3">resales here</span></div>
     <div class="fig hot" style="background:var(--navy2)"><b id="i4" style="color:var(--gold2)">…</b><span id="i4s" style="color:#c9d3e3">leases here</span></div>
   </div>
@@ -272,10 +272,10 @@ details.nums .tbl{margin-top:8px;font-size:14px}
 <section class="band market" id="nearby"><div class="in">
   <p class="kicker">Villa communities compared</p>
   <h2>How it compares.</h2>
-  <p id="nP">Resale price per sq ft of built-up area, last 12 months.</p>
+  <p id="nP">Resale price per sq ft of built-up area.</p>
   <div class="chart" id="nearChart"></div>
   <details class="nums"><summary>See the numbers</summary><div class="scroll"><table class="tbl" id="nearTable"></table></div></details>
-  <p class="src">Villas and townhouses, registered resales in the last 12 months, per sq ft of built-up area. Communities differ in plot size, age and finish, so this is a comparison of price levels, not of value.</p>
+  <p class="src">Villas and townhouses, registered resales since June 2026, per sq ft of built-up area. Communities differ in plot size, age and finish, so this is a comparison of price levels, not of value.</p>
 </div></section>
 
 <section class="band" id="phases"><div class="in">
@@ -427,7 +427,7 @@ function drawNear(){const box=document.getElementById('nearChart');box.innerHTML
   el('path',{d:`M${lw},${y+4}H${lw+w-4}Q${lw+w},${y+4} ${lw+w},${y+8}V${y+24}Q${lw+w},${y+28} ${lw+w-4},${y+28}H${lw}Z`,fill:me?GOLD:NAVY},s);
   const v=el('text',{x:lw+w+8,y:y+21,class:'val'},s);v.textContent=f(d[1]);
   const hit=el('rect',{x:0,y:y,width:W,height:rh,class:'hit',tabindex:0,'aria-label':`${d[0]}: AED ${d[1]} per sq ft, ${d[2]} deals`},s);
-  const go=()=>{const b=box.getBoundingClientRect(),sc=b.width/W;show(box,`<b>${d[0]}</b><br>AED ${f(d[1])} per sq ft<br>${d[2]} deals in 12 months`,(lw+w/2)*sc,y*sc)};
+  const go=()=>{const b=box.getBoundingClientRect(),sc=b.width/W;show(box,`<b>${d[0]}</b><br>AED ${f(d[1])} per sq ft<br>${d[2]} resales in this period`,(lw+w/2)*sc,y*sc)};
   hit.addEventListener('mouseenter',go);hit.addEventListener('focus',go);hit.addEventListener('click',go);hit.addEventListener('mouseleave',()=>hide(box));hit.addEventListener('blur',()=>hide(box))})}
 /* 4. live figures: D = community feed, K = all-Dubai market feed (or null while it loads) */
 window.NASLive=function(D,K){
@@ -438,13 +438,14 @@ window.NASLive=function(D,K){
  const y1=back(12),y2=back(24),S=D.sales.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],p:r[5],re:r[7]})),R=D.rents.map(r=>({d:r[0],ph:r[1],b:r[2],r:r[4]}));
  const now=S.filter(s=>s.d>=y1),was=S.filter(s=>s.d>=y2&&s.d<y1),rn=now.filter(s=>s.re),rw=was.filter(s=>s.re),psf=a=>med(a.filter(s=>s.sz).map(s=>s.p/s.sz));
  const words=(p,up,dn,same)=>p==null?'':p>=3?up:p<=-3?dn:same;
- /* snapshot; the yearly price change is the like-for-like one from the market feed */
+ /* snapshot; the price change is the like-for-like one from the market feed (v2: since June against before March 2026) */
+ const than=K&&K.before?'before March 2026':'a year ago',mw=K&&K.before?'since '+new Date(K.from+'T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'last 12 months';
  const A=K&&K.areas.find(a=>a.kind==='villa'&&a.name==='Nad Al Sheba Gardens'),n=rn.length,np=rw.length,c=np>=20?pct(n,np):null,ch=A?A.change:null;
  const h=[words(c,'More resales','Fewer resales','About as many resales as last year'),words(ch,'higher prices','lower prices','steady prices')].filter(Boolean).join(', ');
  if(h)T('sH',h[0].toUpperCase()+h.slice(1)+'.');
  T('sP',`${f(n)} homes were resold in the last 12 months, against ${f(np)} in the year before. With the developer's own sales it is ${f(now.length)} deals, against ${f(was.length)}.`);
  T('s1',f(n));T('s1s','resales'+(c==null?'':`, ${sg(c)} on the year before`));
- const p=psf(rn);T('s2','AED '+f(Math.round(p/10)*10));T('s2s','per sq ft built-up, resales'+(ch==null?'':Math.abs(ch)<.5?', about the same as a year ago':`, ${ch>0?'up':'down'} ${Math.abs(ch)}% like for like`));
+ const p=psf(rn);T('s2','AED '+f(Math.round(p/10)*10));T('s2s','per sq ft built-up, resales'+(ch==null?'':Math.abs(ch)<.5?', about the same as '+than:`, ${Math.abs(ch)}% ${ch>0?'higher':'lower'} than ${than}, like for like`));
  [[3,'s3'],[4,'s4']].forEach(([b,i])=>{const a=rn.filter(s=>s.b===b);T(i,a.length?M(med(a.map(s=>s.p))):'–');T(i+'s',`${b}-bed resale median (${a.length} deals)`)});
  T('sSrc',`Source: Dubai Land Department registered deals, ${dmy(y1)} to ${dmy(D.data_to)}. General market information, not financial advice.`);
  T('liveDate',`Prices updated daily, latest registered deal ${dmy(D.data_to)}.`);
@@ -467,12 +468,12 @@ window.NASLive=function(D,K){
   if(pre.length===6){const a=avg(pre),b=avg(K.months.slice(-6)),q=pct(b,a);T('i1',sg(q));T('i1s',`Dubai sales a month: about ${f(Math.round(a/100)*100)} before March 2026, ${f(Math.round(b/100)*100)} in the last six months`);
    T('iP',`In March 2026 Dubai's sales dropped sharply${q<=-8?' and have not fully come back':q<3?', and have since recovered most of it':', and have since recovered'}. Renting did not drop: many families chose to rent and wait.`)}
   else{T('i1',f(DXS[DXS.length-1]));T('i1s','Dubai sales in the last finished month')}
-  const v=K.areas.filter(a=>a.kind==='villa'&&a.change!=null);T('i2',`${v.filter(a=>a.change>=.5).length} of ${v.length}`);T('i2s','Dubai villa communities resell for more per sq ft than a year ago');
+  const v=K.areas.filter(a=>a.kind==='villa'&&a.change!=null);T('i2',`${v.filter(a=>a.change>=.5).length} of ${v.length}`);T('i2s','Dubai villa communities resell for more per sq ft than '+than);
   const want=['Nad Al Sheba Gardens','The Acres','Dubai Hills Estate','Tilal Al Ghaf','Arabian Ranches','Arabian Ranches 3','Jumeirah Golf Estates','Jumeirah Park','The Meadows','DAMAC Hills'];
   NB=K.areas.filter(a=>a.kind==='villa'&&want.includes(a.name)).sort((a,b)=>b.psf-a.psf).map(a=>[a.name,a.psf,a.n]);
   const me=NB.findIndex(x=>x[0]==='Nad Al Sheba Gardens');
-  if(me>=0){const up=NB[me-1],dn=NB[me+1];T('nP',`Homes here resell at about AED ${f(NB[me][1])} per sq ft of built-up area${up?`, below ${up[0]} (${f(up[1])})`:''}${dn?`${up?' and':','} above ${dn[0]} (${f(dn[1])})`:''}.`)}
-  $('nearTable').innerHTML='<tr><th>Community</th><th>AED / sq ft</th><th>Resales (12 m)</th></tr>'+NB.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${f(d[2])}</td></tr>`).join('');drawNear()}
+  if(me>=0){const up=NB[me-1],dn=NB[me+1];T('nP',`Homes here resell at about AED ${f(NB[me][1])} per sq ft of built-up area ${mw}${up?`, below ${up[0]} (${f(up[1])})`:''}${dn?`${up?' and':','} above ${dn[0]} (${f(dn[1])})`:''}.`)}
+  $('nearTable').innerHTML='<tr><th>Community</th><th>AED / sq ft</th><th>Resales, '+mw+'</th></tr>'+NB.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${f(d[2])}</td></tr>`).join('');drawNear()}
  /* rents */
  const L=R.filter(r=>r.d>=y1),L2=L.filter(r=>r.ph==='2'),L3=L.filter(r=>r.ph==='3'),ph=L3.length>=10?['2','3']:['2'],Lx=L.filter(r=>ph.includes(r.ph));
  T('rH',`${f(L2.length)} Phase 2 leases in 12 months.`);

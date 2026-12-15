@@ -288,7 +288,7 @@ function draw(url=true){const e=cur.beds.find(x=>x.b===beds),all=D.all.beds.find
  for(const [i,v,n] of [['n',e.new,e.new_n],['o',e.old,e.old_n]]){T(i+'1',v?A(v):'–');T(i+'2',v?pl(n,'lease','leases')+' '+since:cur.handed?(n?'only '+pl(n,'lease','leases')+' '+since:'none '+since):'no leases registered in this building yet')}
  const k=[];
  if(e.med&&e.was){const g=(e.med/e.was-1)*100;k.push('Before March the typical price was '+A(e.was)+' ('+pl(e.was_n,'resale','resales')+', September to February)'+(Math.abs(g)<1?', about the same as now.':'.'))}
- if(e.new&&e.new_was&&Math.min(e.new_n,e.new_was_n)>=10)k.push('New tenants paid '+A(e.new_was)+' a year before March.');
+ if(e.new&&e.new_was&&Math.min(e.new_n,e.new_was_n)>=10)k.push('Before March, new tenants paid '+A(e.new_was)+' a year.');
  if(e.psf&&all&&all.psf){const g=(e.psf/all.psf-1)*100;k.push('That is AED '+F(e.psf)+' per sq ft, '+(Math.abs(g)<3?'close to':Math.round(Math.abs(g))+'% '+(g>0?'above':'below'))+' the JVC middle for this size.')}
  if(e.med&&e.new)k.push('A new lease brings about '+(e.new/e.med*100).toFixed(1)+'% of the price a year, before service charges and other costs.');
  if(cur.burst)k.push(cur.burst[2]+' resales here were registered '+(cur.burst[0]===cur.burst[1]?'on one day ('+dt(cur.burst[0])+')':'between '+dt(cur.burst[0])+' and '+dt(cur.burst[1]))+'. They can pull the typical price, so compare single deals too.');
