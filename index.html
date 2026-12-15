@@ -139,7 +139,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
 .res .two b{font:800 22px/1.3 Manrope,sans-serif}
 .tool .btn{justify-content:center;text-align:center}
 .tool .deep{margin-top:12px;text-align:center;font-weight:600;color:#7a5d1f;min-height:32px}
-.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
 @media(max-width:860px){.guides{grid-template-columns:1fr}}
 .guide{display:flex;flex-direction:column;background:var(--navy);color:var(--cream);border-radius:18px;padding:24px;text-decoration:none;border:2px solid var(--navy)}
 .guide:hover{border-color:var(--gold)}
@@ -216,7 +216,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
 
 <section class="band market" id="guides"><div class="in">
   <h2>Community guides</h2>
-  <p>Every layout, phase and registered price in one place. I add new villa communities as I finish checking them.</p>
+  <p>Every layout, phase and registered price in one place. I add new communities as I finish checking them.</p>
   <div class="guides">
     <a class="guide" href="/nad-al-sheba-gardens/">
       <h3>Nad Al Sheba Gardens</h3><p>All 12 phases by Meraas: prices, rents, handover dates and what your exact size sold for.</p>
@@ -227,6 +227,11 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
       <h3>The Acres</h3><p>1,199 off-plan villas in 12 layouts: launch price, resale price and plot size for yours.</p>
       <dl data-g="The Acres" data-b="4"><div><dt>4-bed resale</dt><dd>…</dd></div><div><dt>Handover</dt><dd>2028</dd></div></dl>
       <span class="go">Open the guide →</span>
+    </a>
+    <a class="guide" href="/jvc/">
+      <h3>Jumeirah Village Circle</h3><p>Pick your building: what apartments there sell and rent for since June, next to the months before March.</p>
+      <dl><div><dt>Buildings</dt><dd>350+</dd></div><div><dt>Sizes</dt><dd>Studio to 3-bed</dd></div></dl>
+      <span class="go">Find my building →</span>
     </a>
     <a class="guide next" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20please%20make%20a%20guide%20for%20my%20community%3A%20" target="_blank" rel="noopener">
       <h3>Which one next?</h3><p>Tell me your community and I'll put it on the list. You'll get your own numbers on WhatsApp right away.</p>
@@ -431,7 +436,7 @@ function tool(){
   $('rPsf').textContent='AED '+f(a.psf);$('rChange').textContent='all sizes'+(a.change==null?'':', '+chg(a.change));
   const home=`${bed(b.b)} ${st.kind==='villa'?'villa':'apartment'} in ${a.name}`;
   $('tWa').href='https://wa.me/971556123307?text='+encodeURIComponent(`Hi Talha, what is my ${home} worth? Size: `);
-  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=`See every layout in ${a.name} →`}
+  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:`See every layout in ${a.name} →`}
   if(touched)history.replaceState(null,'',`?type=${st.kind==='villa'?'villa':'apartment'}&area=${st.area}&beds=${st.beds}`+location.hash);
 }
 function go(){touched=true;tool()}
@@ -449,7 +454,7 @@ function table(){
     rows=D.jvc_buildings.map(b=>({...b,p:b.one,y:b.one&&b.rent?b.rent/b.one*100:null})).sort(by);
     head='<tr><th>Building</th><th>1-bed resale</th><th>1-bed rent</th><th class="w">Rent / price</th><th class="w">AED / sq ft</th><th class="w">Resales</th></tr>';
     rows=rows.map(b=>`<tr><td><b>${esc(b.name)}</b></td><td>${M(b.p).replace('AED ','')}</td><td>${b.rent?f(b.rent/1e3)+'k':'–'}</td><td class="w">${b.y?b.y.toFixed(1)+'%':'–'}</td><td class="w">${f(b.psf)}</td><td class="w">${f(b.n)}</td></tr>`);
-    $('aNote').textContent=`The ${rows.length} JVC buildings with the most resales in 12 months. Rents are the middle of all registered leases, renewals included. Own in another building? Ask me.`;
+    $('aNote').textContent=`The ${rows.length} JVC buildings with the most resales in 12 months. Rents are the middle of all registered leases, renewals included. Pick your own building on the JVC page.`;
   }else{
     rows=list(st.tab).map(a=>{const m=main(a);return{...a,m,p:m.med}}).sort(by);
     head='<tr><th>Area</th><th>Typical price</th><th>Price change,<br>1 year</th><th class="w">AED / sq ft</th><th class="w">Yearly rent</th><th class="w">Resales</th></tr>';
@@ -468,7 +473,7 @@ function market(){
   const W=720,H=270,n=D.months.slice(-18),pb=30,pt=26,g=6,bw=(W-g*(n.length-1))/n.length,max=Math.max(...n.map(x=>x[1]));
   const last3=D.months.slice(-3),was3=D.months.slice(-15,-12),sum=a=>a.reduce((s,x)=>s+x[1],0),c=was3.length===3?Math.round(100*(sum(last3)/sum(was3)-1)):null;
   $('mChart').innerHTML=`<svg viewBox="0 0 ${W} ${H+14}" role="img" aria-label="Registered sales a month in Dubai, ${mon(n[0][0])} ${n[0][0].slice(0,4)} to ${mon(n[17][0])} ${n[17][0].slice(0,4)}. Latest month ${f(n[17][1])}.">`+n.map((x,i)=>{const h=(H-pb-pt)*x[1]/max,X=i*(bw+g),y=H-pb-h,l=i===n.length-1||x[1]===max;
-    return `<rect x="${X}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${i>=n.length-3?'#c9a24b':'#0b1424'}"><title>What is your Dubai home worth? Registered prices by area | Talha Shah</title></rect>`+(l?`<text class="val" x="${X+bw/2}" y="${y-8}" text-anchor="middle">${f(x[1])}</text>`:'')+`<text class="lbl" x="${X+bw/2}" y="${H-8}" text-anchor="middle">${mon(x[0])[0]}</text>`+(x[0].endsWith('-01')||i===0?`<text class="lbl" x="${X}" y="${H+9}" style="font-weight:700">${x[0].slice(0,4)}</text>`:'')}).join('')+'</svg>';
+    return `<rect x="${X}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${i>=n.length-3?'#c9a24b':'#0b1424'}"><title>${mon(x[0])} ${x[0].slice(0,4)}: ${f(x[1])} sales</title></rect>`+(l?`<text class="val" x="${X+bw/2}" y="${y-8}" text-anchor="middle">${f(x[1])}</text>`:'')+`<text class="lbl" x="${X+bw/2}" y="${H-8}" text-anchor="middle">${mon(x[0])[0]}</text>`+(x[0].endsWith('-01')||i===0?`<text class="lbl" x="${X}" y="${H+9}" style="font-weight:700">${x[0].slice(0,4)}</text>`:'')}).join('')+'</svg>';
   const ch=D.areas.filter(a=>a.change!=null),up=ch.filter(a=>a.change>=.5).length,v=ch.filter(a=>a.kind==='villa'),vu=v.filter(a=>a.change>=.5).length;
   const sales=c==null?'':c<=-5?'Fewer sales':c>=5?'More sales':'Sales are steady',prices=up>ch.length*.6?'prices are higher in most areas':up<ch.length*.4?'prices are lower in most areas':'prices are mixed';
   $('mH').textContent=`${sales}${(up>ch.length*.6)===(c>=5)?', and ':', but '}${prices}.`;
