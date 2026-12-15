@@ -562,7 +562,7 @@ $('hSize').oninput=e=>{const v=+e.target.value;st.size=v>=1500&&v<=15000?v:null;
 $('hCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$('hCopy').textContent='Link copied'})};
 function load(url){return fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{if(!j||!Array.isArray(j.sales)||j.sales.length<50)throw 'bad';return j})}
 /* links from emails end in #home: go there once the villa is filled in (the address update above can cancel the browser's own jump) */
-let jumped=false;function jump(){if(jumped)return;jumped=true;if(location.hash==='#home'&&scrollY<200)document.getElementById('home').scrollIntoView({behavior:'instant'})}
+const toHome=location.hash==='#home';let jumped=false;function jump(){if(jumped)return;jumped=true;if(toHome&&scrollY<200)document.getElementById('home').scrollIntoView({behavior:'instant'})}
 let MK=null,isLive=false,mkLive=false;
 function show(j,src){D=j;
   $('hFresh').textContent=`${f(j.sales.length)} sales and ${f(j.rents.length)} leases, registered up to ${dmy(j.data_to)}. ${src==='live'?'Live from HATZOL, refreshed daily':'Saved copy'} (built ${dmy(j.generated_at.slice(0,10))}). ${j.source}`;
