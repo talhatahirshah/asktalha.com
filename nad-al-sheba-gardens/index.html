@@ -94,9 +94,19 @@ nav .links a:hover{color:var(--cream)}
 /* contact */
 .contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 @media(max-width:860px){.contact .in{grid-template-columns:1fr}}
-.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
-.socials a{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;border:1px solid #2b416a;border-radius:999px;text-decoration:none;color:#d7deea}
-.socials a:hover{border-color:var(--gold);color:var(--cream)}
+.contact .follow{grid-column:1/-1;border-top:1px solid #22355a;padding-top:clamp(20px,3vw,30px)}
+.follow h3{margin:0 0 14px}
+.socials{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.socials a{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;background:var(--navy2);border:1px solid #2b416a;border-radius:16px;text-decoration:none;color:var(--cream);transition:border-color .15s,transform .15s}
+.socials img{width:40px;height:40px;flex:none;border-radius:10px}
+.socials span{min-width:0;line-height:1.3}
+.socials b{display:block;font-size:16px}
+.socials small{display:block;font-size:13px;color:#c9d3e3;overflow-wrap:anywhere}
+.socials a:hover{border-color:var(--gold);transform:translateY(-2px)}
+@media(max-width:1100px){.socials{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+@media(max-width:560px){.socials{grid-template-columns:1fr;gap:10px}.socials a::after{content:"\203A";margin-left:auto;font-size:24px;line-height:1;color:var(--gold2)}}
+@media(prefers-reduced-motion:reduce){.socials a{transition:none}.socials a:hover{transform:none}}
+.info dd a{color:var(--cream);text-underline-offset:3px;text-decoration-color:var(--gold)}
 .info{background:var(--navy2);border-radius:18px;padding:26px;border:1px solid #22355a}
 .info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
 .info dt{color:var(--mute)}
@@ -356,21 +366,21 @@ details.nums .tbl{margin-top:8px;font-size:14px}
       <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20Nad%20Al%20Sheba%20Gardens.%20Phase%3A%20%20Layout%3A%20" target="_blank" rel="noopener">WhatsApp +971 55 612 3307</a>
       <a class="btn" href="/">More from Talha</a>
     </div>
-    <div class="socials">
-      <a href="https://www.instagram.com/talhashah.dxb/" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@talhashah.dxb" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.youtube.com/@talhashahdxb" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://www.linkedin.com/in/talhashahdxb/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://www.facebook.com/talhashah.dxb" target="_blank" rel="noopener">Facebook</a>
-    </div>
   </div>
   <div class="info">
     <dl>
-      <dt>WhatsApp</dt><dd>+971 55 612 3307</dd>
-      <dt>Email</dt><dd>talha@barikaestate.com</dd>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/971556123307">+971 55 612 3307</a></dd>
+      <dt>Email</dt><dd><a href="mailto:talha@barikaestate.com">talha@barikaestate.com</a></dd>
       <dt>Licences</dt><dd>Barika Real Estate · ORN 21387 · BRN 87646</dd>
     </dl>
   </div>
+  <div class="follow"><h3>Follow me for Dubai property prices</h3><div class="socials">
+    <a href="https://www.instagram.com/talhashah.dxb/" target="_blank" rel="noopener"><img src="/img/email/instagram.png" width="40" height="40" alt="" loading="lazy"><span><b>Instagram</b><small>@talhashah.dxb</small></span></a>
+    <a href="https://www.tiktok.com/@talhashah.dxb" target="_blank" rel="noopener"><img src="/img/email/tiktok.png" width="40" height="40" alt="" loading="lazy"><span><b>TikTok</b><small>@talhashah.dxb</small></span></a>
+    <a href="https://www.youtube.com/@talhashahdxb" target="_blank" rel="noopener"><img src="/img/email/youtube.png" width="40" height="40" alt="" loading="lazy"><span><b>YouTube</b><small>@talhashahdxb</small></span></a>
+    <a href="https://www.facebook.com/talhashah.dxb" target="_blank" rel="noopener"><img src="/img/email/facebook.png" width="40" height="40" alt="" loading="lazy"><span><b>Facebook</b><small>talhashah.dxb</small></span></a>
+    <a href="https://www.linkedin.com/in/talhashahdxb/" target="_blank" rel="noopener"><img src="/img/email/linkedin.png" width="40" height="40" alt="" loading="lazy"><span><b>LinkedIn</b><small>talhashahdxb</small></span></a>
+  </div></div>
 </div></section>
 
 <footer><div class="in">
