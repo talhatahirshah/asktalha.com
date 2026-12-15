@@ -570,7 +570,7 @@ function show(j,src){D=j;
   const c={};j.rents.forEach(r=>c[r[1]]=(c[r[1]]||0)+1);PHASES.forEach(p=>{if(c[p]>=3)HANDED[p]=1});render();window.NASLive(j,MK);jump()}
 const snap=load(SNAP).then(j=>{if(!isLive)show(j,'snapshot')}).catch(()=>{});
 load(LIVE).then(j=>{isLive=true;show(j,'live')}).catch(()=>snap.then(()=>{if(!D)$('hFresh').textContent='The deal data could not be loaded right now. Please try again in a minute, or WhatsApp me for your numbers.'}));
-const mkt=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(m=>{if(!m||!(m.areas||[]).length||!(m.months||[]).length)throw 'bad';return m});
+const mkt=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(m=>{if(!m||!(m.areas||[]).length||!(m.months||[]).length||!m.before)throw 'bad';return m});
 const useMk=m=>{MK=m;if(D)window.NASLive(D,MK)};
 mkt(MSNAP).then(m=>{if(!mkLive)useMk(m)}).catch(()=>{});
 mkt(MARKET).then(m=>{mkLive=true;useMk(m)}).catch(()=>{});
