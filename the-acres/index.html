@@ -286,8 +286,10 @@ function page(D){
  const m2=v=>(v/1e6).toFixed(2)+'M',c=v=>v==null?'–':m2(v);
  $('lt').innerHTML='<tr><th>Layout</th><th>Built-up</th><th>Plots</th><th>Villas</th><th>Launch P1</th><th>Launch P2</th><th>Launch P3</th><th>Resale, all phases</th></tr>'+D.layouts.map(x=>'<tr><td><b>'+x.b+'-bed</b>, '+x.f+' floors'+(x.launch.E?' · Estates':'')+'</td><td>'+F(x.s)+'</td><td>'+F(x.plots[0])+'–'+F(x.plots[1])+'</td><td>'+x.homes+'</td>'+(x.launch.E?'<td colspan="3">'+m2(x.launch.E)+'</td>':['P1','P2','P3'].map(p=>'<td>'+c(x.launch[p])+'</td>').join(''))+'<td>'+(x.n>=3?m2(x.med):x.n?x.last.map(y=>m2(y[1])).join(' / '):'–')+(x.n?' <span class="note">('+x.n+')</span>':'')+'</td></tr>').join('');
 }
+/* links from emails end in #home: go there once the villa is filled in (the address update above can cancel the browser's own jump) */
+let jumped=false;function jump(){if(jumped)return;jumped=true;if(location.hash==='#home'&&scrollY<200)document.getElementById('home').scrollIntoView({behavior:'instant'})}
 const load=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{if(!j||!Array.isArray(j.layouts)||j.layouts.length!==12||!j.resales||j.layouts.some(x=>!Object.keys(x.launch).length))throw 'bad';return j});
-function show(j){L=j.layouts;draw();page(j)}
+function show(j){L=j.layouts;draw();page(j);jump()}
 const snap=load(SNAP).then(j=>{if(!ready)show(j)}).catch(()=>{});
 load(LIVE).then(j=>{ready=true;show(j)}).catch(()=>snap.then(()=>{if(!L.length)$('k1').textContent='The prices could not load right now. Please try again in a minute, or WhatsApp me for your numbers.'}));
 </script></body></html>
