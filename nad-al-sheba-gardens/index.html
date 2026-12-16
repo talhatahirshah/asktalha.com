@@ -215,14 +215,14 @@ details.nums .tbl{margin-top:8px;font-size:14px}
     <a class="btn solid" id="hWa" href="https://wa.me/971556123307" target="_blank" rel="noopener">Get my exact valuation on WhatsApp</a>
     <button class="btn" type="button" id="hCopy" style="background:transparent;color:var(--cream);cursor:pointer">Copy link to my numbers</button>
   </div>
-  <div class="panel" style="margin-top:22px"><h3 id="hTrendT">Price per sq ft, quarter by quarter</h3><p class="sub" id="hTrendS"></p><div class="chart" id="hTrend"></div></div>
+  <div class="panel" style="margin-top:22px"><h3 id="hTrendT">Price per sq ft, three months at a time</h3><p class="sub" id="hTrendS"></p><div class="chart" id="hTrend"></div></div>
   <div class="panel" style="margin-top:18px"><h3>The latest deals like yours</h3><p class="sub" id="hDealsS"></p><div class="scroll"><table class="tbl" id="hDeals"></table></div></div>
   <p class="note" id="hFresh" style="margin-top:14px">Loading registered deals…</p>
-  <p class="note">How it works: the value guide is your size × the median price per sq ft of the same phase and bedrooms over the last 12 months (resales first; sizes within 12% of yours when there are enough). The range is the middle half of those deals. Plot, position (middle, end, corner), upgrades and view move the real price. A guide, not a valuation. Rent is shown only for handed-over phases.</p>
+  <p class="note">How it works: the value guide is your size × the median price per sq ft of the same phase and bedrooms since June 2026 and sizes within 12% of yours (resales first). The months before March 2026 are shown next to it when the same kind of sale is available, and never mixed in. With fewer than 3 sales of your size you see the latest single sale instead. The range is the middle half of the deals. Plot, position (middle, end, corner), upgrades and view move the real price. A guide, not a valuation. Rent is shown only for handed-over phases.</p>
 </div></section>
 
 <section class="band market" id="snapshot"><div class="in">
-  <p class="kicker">The last 12 months, all phases</p>
+  <p class="kicker">Since June 2026, all phases</p>
   <h2 id="sH">What sold, and for how much</h2>
   <p id="sP">Registered resales across all phases.</p>
   <div class="figs">
@@ -241,7 +241,7 @@ details.nums .tbl{margin-top:8px;font-size:14px}
   <div class="seg" role="group" aria-label="Measure">
     <button type="button" aria-pressed="true" data-m="psf">Price per sq ft</button>
     <button type="button" aria-pressed="false" data-m="price">Median price</button>
-    <button type="button" aria-pressed="false" data-m="deals">Deals in 12 months</button>
+    <button type="button" aria-pressed="false" data-m="deals">Number of deals</button>
   </div>
   <div class="chart" id="phaseChart"></div>
   <details class="nums"><summary>See the numbers</summary><div class="scroll"><table class="tbl" id="phaseTable"></table></div></details>
@@ -251,7 +251,7 @@ details.nums .tbl{margin-top:8px;font-size:14px}
 <section class="band dark" id="impact"><div class="in">
   <p class="kicker" style="color:var(--gold2);font-weight:600;margin-bottom:8px">Since March 2026</p>
   <h2>The market shock, and what it did here.</h2>
-  <p style="color:#c9d3e3" id="iP">In March 2026 Dubai's sales dropped sharply. Renting did not drop: many families chose to rent and wait.</p>
+  <p style="color:#c9d3e3" id="iP">In March 2026 Dubai's sales dropped sharply. Leases dipped too, but by June they were back above February's level.</p>
   <div class="figs" style="background:#22355a">
     <div class="fig" style="background:var(--navy2)"><b id="i1">…</b><span id="i1s" style="color:#c9d3e3">Dubai sales a month</span></div>
     <div class="fig" style="background:var(--navy2)"><b id="i2">…</b><span id="i2s" style="color:#c9d3e3">villa communities with higher resale prices than before March</span></div>
@@ -265,7 +265,7 @@ details.nums .tbl{margin-top:8px;font-size:14px}
     <div class="panel"><h3>Nad Al Sheba Gardens: leases a month</h3><p class="sub">Phase 1 to 3. Phase 2 handed over in Dec 2025, Phase 3 in Nov 2026.</p><div class="chart" id="nasLeases"></div></div>
   </div>
   <details class="nums"><summary>See the numbers</summary><div class="scroll"><table class="tbl" id="impactTable"></table></div></details>
-  <div class="panel" style="margin-top:24px"><h3>Nine years of price per sq ft</h3><p class="sub">Median of all Nad Al Sheba Gardens deals each year, measured by DXB Interact. 2026 is up to 14 December.</p><div class="chart" id="nasYears"></div></div>
+  <div class="panel" style="margin-top:24px"><h3>Price per sq ft, 2018 to 2025</h3><p class="sub">Median of all Nad Al Sheba Gardens deals each year, developer launches included, measured by DXB Interact. 2026 is left out because the market changed in March.</p><div class="chart" id="nasYears"></div></div>
   <p class="note" style="margin-top:18px">Sales here, leases here and Dubai sales come from registered records and update daily. The newest month can still rise a little as late registrations arrive. Dubai leases and the yearly chart are from DXB Interact, checked 14 Dec 2026.</p>
 </div></section>
 
@@ -282,20 +282,20 @@ details.nums .tbl{margin-top:8px;font-size:14px}
   <h2>Every phase at a glance</h2>
   <p style="color:#c9d3e3">Phases 7, 8 and 10 share one design. Phase 9 is villas only. Phases 8, 9 and 10 sit next to the Central Park; Phase 7 has the swimmable lagoon.</p>
   <div class="scroll"><table class="tbl">
-    <tr><th>Phase</th><th>Homes</th><th>Status</th><th>Handover</th><th>Launched from</th><th>3-bed median deal</th></tr>
-    <tr><td>Phase 1</td><td>592</td><td class="ok">Ready</td><td>Delivered</td><td>1.60M</td><td data-3b="1">–</td></tr>
-    <tr><td>Phase 2</td><td>215</td><td class="ok">Ready</td><td>Dec 2025</td><td>3.20M</td><td data-3b="2">–</td></tr>
-    <tr><td>Phase 3</td><td>235</td><td class="ok">Ready</td><td>Nov 2026</td><td>3.43M</td><td data-3b="3">–</td></tr>
-    <tr><td>Phase 4</td><td>188</td><td>76% built</td><td>TBA</td><td>3.95M</td><td data-3b="4">–</td></tr>
-    <tr><td>Phase 5</td><td>159</td><td>53% built</td><td>TBA</td><td>4.27M</td><td data-3b="5">–</td></tr>
-    <tr><td>Phase 6</td><td>100</td><td>36% built</td><td>Sep 2027</td><td>4.27M</td><td data-3b="6">–</td></tr>
-    <tr><td>Phase 7</td><td>277</td><td>8% built</td><td>Feb 2028</td><td>4.43M</td><td data-3b="7">–</td></tr>
-    <tr><td>Phase 8 &amp; 9</td><td>201</td><td>3% built</td><td>Oct 2028</td><td>5.01M</td><td data-3b="8 &amp; 9">–</td></tr>
-    <tr><td>Phase 10</td><td>201</td><td>2% built</td><td>Oct 2028</td><td>5.13M</td><td data-3b="10">–</td></tr>
-    <tr><td>Phase 11</td><td>210</td><td>Just launched</td><td>Jul 2029</td><td>6.15M</td><td data-3b="11">–</td></tr>
-    <tr><td>Phase 12</td><td>–</td><td>New</td><td>Aug 2029</td><td>–</td><td data-3b="12">–</td></tr>
+    <tr><th>Phase</th><th>Homes</th><th>Status</th><th>Handover</th><th>Launched from</th><th>3-bed since June 2026</th><th>3-bed before March</th></tr>
+    <tr><td>Phase 1</td><td>592</td><td class="ok">Ready</td><td>Delivered</td><td>1.60M</td><td data-3b="1">–</td><td data-3w="1">–</td></tr>
+    <tr><td>Phase 2</td><td>215</td><td class="ok">Ready</td><td>Dec 2025</td><td>3.20M</td><td data-3b="2">–</td><td data-3w="2">–</td></tr>
+    <tr><td>Phase 3</td><td>235</td><td class="ok">Ready</td><td>Nov 2026</td><td>3.43M</td><td data-3b="3">–</td><td data-3w="3">–</td></tr>
+    <tr><td>Phase 4</td><td>188</td><td>76% built</td><td>TBA</td><td>3.95M</td><td data-3b="4">–</td><td data-3w="4">–</td></tr>
+    <tr><td>Phase 5</td><td>159</td><td>53% built</td><td>TBA</td><td>4.27M</td><td data-3b="5">–</td><td data-3w="5">–</td></tr>
+    <tr><td>Phase 6</td><td>100</td><td>36% built</td><td>Sep 2027</td><td>4.27M</td><td data-3b="6">–</td><td data-3w="6">–</td></tr>
+    <tr><td>Phase 7</td><td>277</td><td>8% built</td><td>Feb 2028</td><td>4.43M</td><td data-3b="7">–</td><td data-3w="7">–</td></tr>
+    <tr><td>Phase 8 &amp; 9</td><td>201</td><td>3% built</td><td>Oct 2028</td><td>5.01M</td><td data-3b="8 &amp; 9">–</td><td data-3w="8 &amp; 9">–</td></tr>
+    <tr><td>Phase 10</td><td>201</td><td>2% built</td><td>Oct 2028</td><td>5.13M</td><td data-3b="10">–</td><td data-3w="10">–</td></tr>
+    <tr><td>Phase 11</td><td>210</td><td>Just launched</td><td>Jul 2029</td><td>6.15M</td><td data-3b="11">–</td><td data-3w="11">–</td></tr>
+    <tr><td>Phase 12</td><td>–</td><td>New</td><td>Aug 2029</td><td>–</td><td data-3b="12">–</td><td data-3w="12">–</td></tr>
   </table></div>
-  <p class="note" style="margin-top:14px">"Launched from" is the cheapest home at launch, not the same unit as today's median. Construction and handover were checked on 14 Dec 2026; handover dates are developer targets. The 3-bed median covers all registered 3-bed deals in the phase over the last 12 months and updates daily. A dash means fewer than 3 deals.</p>
+  <p class="note" style="margin-top:14px">"Launched from" is the cheapest home at launch, not the same unit as today's median. Construction and handover were checked on 14 Dec 2026; handover dates are developer targets. The 3-bed columns are medians of registered 3-bed resales and update daily; the number of resales is in brackets. With one or two resales you see each price. Before March means September 2025 to February 2026. * No resales in that period, so this is the developer's own sales: don't compare it with a resale price.</p>
 </div></section>
 
 <section class="band market" id="rent"><div class="in">
@@ -303,12 +303,12 @@ details.nums .tbl{margin-top:8px;font-size:14px}
   <h2 id="rH">What homes here rent for.</h2>
   <div class="split">
     <div>
-      <p id="rP">Registered leases from the last 12 months.</p>
+      <p id="rP">New registered leases since June 2026.</p>
       <p id="rP3"></p>
     </div>
     <div class="scroll"><table class="tbl" id="rT"><tr><th>Type</th><th>Rent / year</th><th>Resale median</th><th>Rent / price</th></tr></table></div>
   </div>
-  <p class="src">Medians of registered (Ejari) leases and resales, last 12 months. Rent / price is before service charges.</p>
+  <p class="src">Medians of new registered (Ejari) leases, without renewals, and of resales, since June 2026. Rent / price is before service charges.</p>
 </div></section>
 
 <section class="band" id="layouts"><div class="in">
@@ -330,15 +330,9 @@ details.nums .tbl{margin-top:8px;font-size:14px}
       <p>Two 3-bed townhouses in the same phase can resell more than AED 1M apart. The difference is the position in the row, and with it the plot: about 1,960 sq ft for a middle unit, about 2,840 for an end unit and 3,100 to 4,500 for a corner. Most ad titles don't say which one it is.</p>
       <p><b>Plot vs built-up.</b> Land Department records show the plot; the floor plan shows the house. A Phase 2 G+2 middle townhouse sits on about 1,884 sq ft of land but has 3,778 sq ft of home. G+1 townhouses (2 floors) are about 2,700–2,820 sq ft built-up; in Phases 4–10, G+2 (3 floors) about 3,250–3,380 (Phase 2: 3,778). Compare like with like: same phase, same G+1 or G+2, same position, then the plot.</p>
     </div>
-    <div class="scroll"><table class="tbl">
-      <tr><th>Phase 4, 3-bed TH</th><th>Launch</th><th>Resold</th><th>Gain</th></tr>
-      <tr><td>Middle</td><td>4.31M</td><td>5.08M</td><td>+17%</td></tr>
-      <tr><td>End</td><td>4.75M</td><td>5.70M</td><td>+20%</td></tr>
-      <tr><td>Corner</td><td>4.83M</td><td>6.10M</td><td><b>+26%</b></td></tr>
-      <tr><td>Large corner</td><td>5.08M</td><td>6.20M</td><td>+22%</td></tr>
-    </table></div>
+    <div class="scroll"><table class="tbl" id="posT"><tr><th>3-bed, G+2</th><th>First sold, 2024</th><th>Resold since June 2026</th></tr></table></div>
   </div>
-  <p class="src">Medians in AED. Registered resales 16 Dec 2025–15 Dec 2026 (8 middle, 4 end, 4 corner, 3 large corner). Launch = what those same homes first sold for. Gain = the median of each home against its own launch price, before fees. Position is read from the plot size. Dubai Land Department data via DXB Interact. Small samples, not a valuation. Phase 5: end +14% (4 resales), middle +2% (7 resales).</p>
+  <p class="src">Medians in AED, number of sales in brackets; with one or two sales you see each price. Same type of home in every row: 3-bed G+2, about 3,250 to 3,400 sq ft built-up. First sold = developer sales in 2024. Position is read from the plot size: middle under 2,400 sq ft, end up to 3,050, corner above. Dubai Land Department registered deals, updated daily. Small samples, not a valuation.</p>
 </div></section>
 
 <section class="band about" id="view"><div class="in">
@@ -386,10 +380,13 @@ details.nums .tbl{margin-top:8px;font-size:14px}
 <script>
 /* Interactive charts for the Nad Al Sheba Gardens page. All figures come from the two HATZOL feeds (rebuilt nightly), except DXL and YR: DXB Interact, 14 Dec 2026. */
 (function(){
-let PH=[],DXS=[],DXM=[],NM=[],NS=[],NL=[],NB=[],MARK=-1,DMARK=-1;
+/* prices are never mixed across the March 2026 fall: "now" starts in June 2026 (at most 12 months back), "before" is Sep 2025 to Feb 2026 */
+window.NASPeriod=D=>{const d=new Date(D.data_to+'T12:00');d.setMonth(d.getMonth()-12);const y=d.toISOString().slice(0,10),from=y>'2026-06-01'?y:'2026-06-01';
+ return {from,b0:'2025-09-01',b1:'2026-03-01',since:'since '+new Date(from+'T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'})}};
+let PH=[],SINCE='',DXS=[],DXM=[],NM=[],NS=[],NL=[],NB=[],MARK=-1,DMARK=-1;
 const MON=['Sep 25','Oct','Nov','Dec','Jan 26','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'];
 const DXL=[88248,95322,83035,85414,102740,87203,67813,89045,67259,92138,88397,87507,98423,100255,94306];
-const YR=[[2018,355],[2019,320],[2020,320],[2021,342],[2022,1266],[2023,1625],[2024,2048],[2025,2196],[2026,2245]];
+const YR=[[2018,355],[2019,320],[2020,320],[2021,342],[2022,1266],[2023,1625],[2024,2048],[2025,2196]];
 const NAVY='#0b1424',GOLD='#c9a24b',MUTE='#b9b2a3',LIGHT='#e6c877',GREY='#5a6b88';
 const f=n=>n.toLocaleString('en-US');
 const ns='http://www.w3.org/2000/svg';
@@ -412,14 +409,14 @@ window.NASBars=vbars;
 /* 1. phases */
 const pc=document.getElementById('phaseChart');let mode='psf';
 function drawPh(){const k={psf:1,price:2,deals:3}[mode];const d=PH.filter(p=>p[k]);if(!d.length)return;const top=Math.max(...d.map(p=>p[k]));
- vbars(pc,d.map(p=>({l:p[0].replace('Phase ','P'),v:p[k],c:p[k]===top?GOLD:NAVY,lab:mode==='psf'?f(p[1]):mode==='price'?p[2].toFixed(2)+'M':String(p[3]),tip:`${p[1]?'AED '+f(p[1])+' per sq ft<br>':''}Median price AED ${p[2].toFixed(2)}M<br>${p[3]} deals in 12 months`})),{aria:'Nad Al Sheba Gardens phases, '+mode,h:280});
- document.getElementById('phaseTable').innerHTML='<tr><th>Phase</th><th>AED / sq ft</th><th>Median price</th><th>Deals (12 m)</th></tr>'+PH.map(p=>`<tr><td>${p[0]}</td><td>${p[1]?f(p[1]):'–'}</td><td>${p[2].toFixed(2)}M</td><td>${p[3]}</td></tr>`).join('')}
+ vbars(pc,d.map(p=>({l:p[0].replace('Phase ','P'),v:p[k],c:p[k]===top?GOLD:NAVY,lab:mode==='psf'?f(p[1]):mode==='price'?p[2].toFixed(2)+'M':String(p[3]),tip:`${p[1]?'AED '+f(p[1])+' per sq ft<br>':''}${p[2]?'Median price AED '+p[2].toFixed(2)+'M<br>':''}${p[3]} deal${p[3]>1?'s':''} ${SINCE}`})),{aria:'Nad Al Sheba Gardens phases, '+mode,h:280});
+ document.getElementById('phaseTable').innerHTML='<tr><th>Phase</th><th>AED / sq ft</th><th>Median price</th><th>Deals</th></tr>'+PH.map(p=>`<tr><td>${p[0]}</td><td>${p[1]?f(p[1]):'–'}</td><td>${p[2]?p[2].toFixed(2)+'M':'–'}</td><td>${p[3]}</td></tr>`).join('')}
 document.querySelectorAll('#psf .seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('#psf .seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPh()}));
 /* 2. impact */
 const $=i=>document.getElementById(i);
 const mk=(id,arr,lab,unit,mark)=>arr.length&&vbars($(id),arr.map((v,i)=>({l:lab[i],v,c:mark<0||i>=mark?LIGHT:GREY,tip:`${f(v)} ${unit}`})),{aria:id,h:220,gap:4,every:2,mark});
 function drawImpact(){mk('dxbSales',DXS,DXM,'sales',DMARK);mk('dxbLeases',DXL,MON,'leases',6);mk('nasSales',NS,NM,'sales',MARK);mk('nasLeases',NL,NM,'leases',MARK);
- vbars($('nasYears'),YR.map(y=>({l:String(y[0]),v:y[1],c:y[0]===2026?GOLD:LIGHT,lab:f(y[1]),tip:`AED ${f(y[1])} per sq ft`})),{aria:'Price per sq ft by year',h:220});
+ vbars($('nasYears'),YR.map(y=>({l:String(y[0]),v:y[1],c:y[0]===2025?GOLD:LIGHT,lab:f(y[1]),tip:`AED ${f(y[1])} per sq ft`})),{aria:'Price per sq ft by year',h:220});
  $('impactTable').innerHTML=(DXS.length?'<tr><th>Dubai</th><th>Sales</th></tr>'+DXM.map((m,i)=>`<tr><td>${m}</td><td>${f(DXS[i])}</td></tr>`).join(''):'')+'<tr><th>Nad Al Sheba Gardens</th><th>Sales</th><th>Leases</th></tr>'+NM.map((m,i)=>`<tr><td>${m}</td><td>${NS[i]}</td><td>${NL[i]}</td></tr>`).join('')}
 /* 3. neighbours: horizontal bars */
 function drawNear(){const box=document.getElementById('nearChart');box.innerHTML='';if(!NB.length)return;const W=720,rh=40,lw=190,H=NB.length*rh+8,max=Math.max(...NB.map(d=>d[1]))*1.02;const s=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Price per sq ft, nearby communities'},box);
@@ -434,39 +431,45 @@ window.NASLive=function(D,K){
  const med=a=>{if(!a.length)return null;const s=[...a].sort((x,y)=>x-y),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
  const M=v=>(v/1e6).toFixed(2)+'M',T=(i,t)=>{$(i).textContent=t},pct=(a,b)=>Math.round(100*(a/b-1)),sg=p=>(p>0?'+':p<0?'−':'')+Math.abs(p)+'%';
  const dmy=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
- const back=m=>{const d=new Date(D.data_to+'T12:00');d.setMonth(d.getMonth()-m);return d.toISOString().slice(0,10)};
- const y1=back(12),y2=back(24),S=D.sales.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],p:r[5],re:r[7]})),R=D.rents.map(r=>({d:r[0],ph:r[1],b:r[2],r:r[4]}));
- const now=S.filter(s=>s.d>=y1),was=S.filter(s=>s.d>=y2&&s.d<y1),rn=now.filter(s=>s.re),rw=was.filter(s=>s.re),psf=a=>med(a.filter(s=>s.sz).map(s=>s.p/s.sz));
+ const W=window.NASPeriod(D);SINCE=W.since;
+ const S=D.sales.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],pl:r[4],p:r[5],re:r[7]})),R=D.rents.map(r=>({d:r[0],ph:r[1],b:r[2],r:r[4],nw:r[5]}));
+ const now=S.filter(s=>s.d>=W.from),was=S.filter(s=>s.d>=W.b0&&s.d<W.b1),rn=now.filter(s=>s.re),rw=was.filter(s=>s.re),psf=a=>med(a.filter(s=>s.sz).map(s=>s.p/s.sz));
+ /* median from 3 sales; one or two are shown one by one */
+ const few=a=>!a.length?'–':(a.length>=3?M(med(a.map(s=>s.p))):a.map(s=>M(s.p)).join(' / '))+` (${a.length})`;
+ const f3=a=>{const x=a.filter(s=>s.re);return x.length||!a.length?few(x):few(a)+' *'};
  const words=(p,up,dn,same)=>p==null?'':p>=3?up:p<=-3?dn:same;
  /* snapshot; the price change is the like-for-like one from the market feed (v2: since June against before March 2026) */
  const than=K&&K.before?'before March 2026':'a year ago',mw=K&&K.before?'since '+new Date(K.from+'T12:00').toLocaleDateString('en-GB',{month:'long',year:'numeric'}):'last 12 months';
- const A=K&&K.areas.find(a=>a.kind==='villa'&&a.name==='Nad Al Sheba Gardens'),n=rn.length,np=rw.length,c=np>=20?pct(n,np):null,ch=A?A.change:null;
- const h=[words(c,'More resales','Fewer resales','About as many resales as last year'),words(ch,'higher prices','lower prices','steady prices')].filter(Boolean).join(', ');
+ const A=K&&K.areas.find(a=>a.kind==='villa'&&a.name==='Nad Al Sheba Gardens'),n=rn.length,np=rw.length,m0=D.data_to.slice(0,7),mn=(+m0.slice(0,4)-W.from.slice(0,4))*12+(+m0.slice(5)-W.from.slice(5,7)),an=mn>0?rn.filter(s=>s.d.slice(0,7)<m0).length/mn:n,ap=np/6,c=np>=20&&mn>=3?pct(an,ap):null,ch=A?A.change:null;
+ const h=[c==null?'':c>=10?'More resales than before March':c<=-10?'Fewer resales than before March':'About as many resales a month as before March',words(ch,'higher prices','lower prices','steady prices')].filter(Boolean).join(', ');
  if(h)T('sH',h[0].toUpperCase()+h.slice(1)+'.');
- T('sP',`${f(n)} homes were resold in the last 12 months, against ${f(np)} in the year before. With the developer's own sales it is ${f(now.length)} deals, against ${f(was.length)}.`);
- T('s1',f(n));T('s1s','resales'+(c==null?'':`, ${sg(c)} on the year before`));
- const p=psf(rn);T('s2','AED '+f(Math.round(p/10)*10));T('s2s','per sq ft built-up, resales'+(ch==null?'':Math.abs(ch)<.5?', about the same as '+than:`, ${Math.abs(ch)}% ${ch>0?'higher':'lower'} than ${than}, like for like`));
- [[3,'s3'],[4,'s4']].forEach(([b,i])=>{const a=rn.filter(s=>s.b===b);T(i,a.length?M(med(a.map(s=>s.p))):'–');T(i+'s',`${b}-bed resale median (${a.length} deals)`)});
- T('sSrc',`Source: Dubai Land Department registered deals, ${dmy(y1)} to ${dmy(D.data_to)}. General market information, not financial advice.`);
+ T('sP',`${f(n)} homes were resold ${SINCE}, about ${f(Math.round(an))} a month. From September 2025 to February 2026, before the market fell, it was ${f(np)}, about ${f(Math.round(ap))} a month. With the developer's own sales it is ${f(now.length)} deals ${SINCE}.`);
+ T('s1',f(n));T('s1s','resales '+SINCE);
+ const p=psf(rn);T('s2',p==null?'–':'AED '+f(Math.round(p/10)*10));T('s2s','per sq ft built-up, resales'+(ch==null?'':Math.abs(ch)<.5?', about the same as '+than:`, ${Math.abs(ch)}% ${ch>0?'higher':'lower'} than ${than}, like for like`));
+ [[3,'s3'],[4,'s4']].forEach(([b,i])=>{const a=rn.filter(s=>s.b===b);const o=rw.filter(s=>s.b===b);T(i,a.length>=3?M(med(a.map(s=>s.p))):'–');T(i+'s',`${b}-bed resale median (${a.length} deals)`+(o.length>=3?`, ${M(med(o.map(s=>s.p)))} before March (${o.length})`:''))});
+ T('sSrc',`Source: Dubai Land Department registered deals, ${dmy(W.from)} to ${dmy(D.data_to)}. Before March means September 2025 to February 2026. Different homes sold in each period, so the two medians are not the change in value of one home. General market information, not financial advice.`);
  T('liveDate',`Prices updated daily, latest registered deal ${dmy(D.data_to)}.`);
  /* phases */
- PH=['1','2','3','4','5','6','7','8 & 9','10','11','12'].map(x=>{const a=now.filter(s=>s.ph===x),z=a.filter(s=>s.sz);return a.length?['Phase '+x,z.length>=3?Math.round(psf(z)/10)*10:null,med(a.map(s=>s.p))/1e6,a.length]:null}).filter(Boolean);
+ PH=['1','2','3','4','5','6','7','8 & 9','10','11','12'].map(x=>{const a=now.filter(s=>s.ph===x),g=v=>v.filter(s=>s.sz).length>=3?Math.round(psf(v)/10)*10:null;return a.length?['Phase '+x,g(a),a.length>=3?med(a.map(s=>s.p))/1e6:null,a.length]:null}).filter(Boolean);
  const big=PH.filter(x=>x[1]&&x[3]>=8).sort((a,b)=>a[1]-b[1]);
- if(big.length>1){const lo=big[0],hi=big[big.length-1];T('pH',`Same community, AED ${f(Math.round((hi[1]-lo[1])/50)*50)} per sq ft between phases.`);T('pP',`${lo[0]} is the lowest at about AED ${f(lo[1])} per sq ft built-up, ${hi[0]} the highest at about AED ${f(hi[1])}. Tap a measure, then hover or tap a bar.`)}
- const small=PH.filter(x=>x[3]<10).map(x=>`${x[0]} (${x[3]} deals)`),open=now.filter(s=>s.ph==='2-4').length;
- T('pSrc',`Dubai Land Department registered deals, 12 months to ${dmy(D.data_to)}, resales and developer sales together, per sq ft of built-up area.${small.length?' Small samples: '+small.join(', ')+'.':''}${open?` ${open} deals in Phase 2, 3 or 4 could not be tied to one phase and are left out here.`:''} Newer phases sell more off-plan and more large villas. A phase average is not a price for one home: price yours by its own layout and position.`);
- document.querySelectorAll('[data-3b]').forEach(t=>{const a=now.filter(s=>s.ph===t.dataset['3b']&&s.b===3);t.textContent=a.length>=3?M(med(a.map(s=>s.p))):'–'});
+ if(big.length>1){const lo=big[0],hi=big[big.length-1],bd=x=>{const b=[...new Set(now.filter(s=>'Phase '+s.ph===x[0]&&s.b).map(s=>s.b))].sort();return b.length&&b[0]>3?`, where only ${b.map(v=>v+'-beds').join(' and ')} were sold in this period`:''};T('pH',`Same community, AED ${f(Math.round((hi[1]-lo[1])/50)*50)} per sq ft between phases.`);T('pP',`${lo[0]} is the lowest at about AED ${f(lo[1])} per sq ft built-up, ${hi[0]} the highest at about AED ${f(hi[1])}${bd(hi)}. Tap a measure, then hover or tap a bar.`)}
+ const small=PH.filter(x=>x[3]<10).map(x=>`${x[0]} (${x[3]} deal${x[3]===1?'':'s'})`),open=now.filter(s=>s.ph==='2-4').length;
+ T('pSrc',`Dubai Land Department registered deals, ${dmy(W.from)} to ${dmy(D.data_to)}, resales and developer sales together, per sq ft of built-up area.${small.length?' Small samples: '+small.join(', ')+'.':''}${open?` ${open} deals in Phase 2, 3 or 4 could not be tied to one phase and are left out here.`:''} Newer phases sell more off-plan and more large villas. A phase average is not a price for one home: price yours by its own layout and position.`);
+ document.querySelectorAll('[data-3b]').forEach(t=>{const a=now.filter(s=>s.ph===t.dataset['3b']&&s.b===3);t.textContent=f3(a)});
+ document.querySelectorAll('[data-3w]').forEach(t=>{t.textContent=f3(was.filter(s=>s.ph===t.dataset['3w']&&s.b===3))});
+ /* townhouses by position: same type in every row (3-bed G+2) */
+ $('posT').innerHTML='<tr><th>3-bed, G+2</th><th>First sold, 2024</th><th>Resold '+W.since+'</th></tr>'+['4','5'].flatMap(ph=>[['middle',0,2400],['end',2400,3050],['corner',3050,1e6]].map(([l,lo,hi])=>{const g=S.filter(s=>s.ph===ph&&s.b===3&&s.sz>=3200&&s.sz<3400&&s.pl&&s.pl>=lo&&s.pl<hi);return `<tr><td>Phase ${ph}, ${l}</td><td>${few(g.filter(s=>!s.re&&s.d<'2025'))}</td><td><b>${few(g.filter(s=>s.re&&s.d>=W.from))}</b></td></tr>`})).join('');
  /* months: finished months only */
  const cur=D.data_to.slice(0,7),ms=[];for(let i=12;i>0;i--){const d=new Date(cur+'-15T12:00');d.setMonth(d.getMonth()-i);ms.push(d.toISOString().slice(0,7))}
  const nm=(m,i)=>new Date(m+'-15T12:00').toLocaleDateString('en-GB',{month:'short'})+(i===0||m.endsWith('-01')?' '+m.slice(2,4):'');
  NM=ms.map(nm);NS=ms.map(m=>S.filter(s=>s.d.startsWith(m)).length);NL=ms.map(m=>R.filter(s=>s.d.startsWith(m)).length);MARK=ms.indexOf('2026-03');
- const half=(a)=>[a.slice(0,6),a.slice(6)].map(x=>x.reduce((q,v)=>q+v,0)),rs=ms.map(m=>S.filter(s=>s.re&&s.d.startsWith(m)).length),[r0,r1]=half(rs),[l0,l1]=half(NL);
- T('i3',r0?sg(pct(r1,r0)):f(r1));T('i3s',`resales here: ${r1} in the last six finished months, ${r0} in the six before`);
- T('i4',l0?sg(pct(l1,l0)):f(l1));T('i4s',`leases here: ${l1} in the last six finished months, ${l0} in the six before`);
+ const mon=a=>[a.filter(s=>s.d>=W.b0&&s.d<W.b1).length/6,ms.filter(m=>m+'-01'>=W.from)].map((v,i)=>i?(v.length?a.filter(s=>v.includes(s.d.slice(0,7))).length/v.length:null):v),[r0,r1]=mon(S.filter(s=>s.re)),[l0,l1]=mon(R);
+ const per=(i,a,b,w)=>{T(i,a&&b!=null?sg(pct(b,a)):'–');T(i+'s',b==null?w:`${w}: about ${f(Math.round(b))} a month ${W.since}, ${f(Math.round(a))} a month before March`)};
+ per('i3',r0,r1,'resales here');per('i4',l0,l1,'leases here, renewals included');$('i4s').textContent+='. Phase 2 was handed over in December 2025';
  if(K){const mo=K.months.slice(-15);DXS=mo.map(x=>x[1]);DXM=mo.map((x,i)=>nm(x[0],i));DMARK=mo.findIndex(x=>x[0]==='2026-03');
   const avg=a=>a.reduce((q,x)=>q+x[1],0)/a.length,pre=K.months.filter(x=>x[0]>='2025-09'&&x[0]<='2026-02');
-  if(pre.length===6){const a=avg(pre),b=avg(K.months.slice(-6)),q=pct(b,a);T('i1',sg(q));T('i1s',`Dubai sales a month: about ${f(Math.round(a/100)*100)} before March 2026, ${f(Math.round(b/100)*100)} in the last six months`);
-   T('iP',`In March 2026 Dubai's sales dropped sharply${q<=-8?' and have not fully come back':q<3?', and have since recovered most of it':', and have since recovered'}. Renting did not drop: many families chose to rent and wait.`)}
+  if(pre.length===6){const a=avg(pre),b=avg(K.months.filter(x=>x[0]+'-01'>=W.from)),q=pct(b,a);T('i1',sg(q));T('i1s',`Dubai sales a month: about ${f(Math.round(a/100)*100)} before March 2026, ${f(Math.round(b/100)*100)} ${W.since}`);
+   T('iP',`In March 2026 Dubai's sales dropped sharply${q<=-8?' and have not fully come back':q<3?', and have since recovered most of it':', and have since recovered'}. Leases dipped too, but by June they were back above February's level.`)}
   else{T('i1',f(DXS[DXS.length-1]));T('i1s','Dubai sales in the last finished month')}
   const v=K.areas.filter(a=>a.kind==='villa'&&a.change!=null);T('i2',`${v.filter(a=>a.change>=.5).length} of ${v.length}`);T('i2s','Dubai villa communities resell for more per sq ft than '+than);
   const want=['Nad Al Sheba Gardens','The Acres','Dubai Hills Estate','Tilal Al Ghaf','Arabian Ranches','Arabian Ranches 3','Jumeirah Golf Estates','Jumeirah Park','The Meadows','DAMAC Hills'];
@@ -475,12 +478,12 @@ window.NASLive=function(D,K){
   if(me>=0){const up=NB[me-1],dn=NB[me+1];T('nP',`Homes here resell at about AED ${f(NB[me][1])} per sq ft of built-up area ${mw}${up?`, below ${up[0]} (${f(up[1])})`:''}${dn?`${up?' and':','} above ${dn[0]} (${f(dn[1])})`:''}.`)}
   $('nearTable').innerHTML='<tr><th>Community</th><th>AED / sq ft</th><th>Resales, '+mw+'</th></tr>'+NB.map(d=>`<tr><td>${d[0]}</td><td>${f(d[1])}</td><td>${f(d[2])}</td></tr>`).join('');drawNear()}
  /* rents */
- const L=R.filter(r=>r.d>=y1),L2=L.filter(r=>r.ph==='2'),L3=L.filter(r=>r.ph==='3'),ph=L3.length>=10?['2','3']:['2'],Lx=L.filter(r=>ph.includes(r.ph));
- T('rH',`${f(L2.length)} Phase 2 leases in 12 months.`);
- const split=[3,4,5].map(b=>[b,L2.filter(r=>r.b===b).length]).filter(x=>x[1]).map(x=>`${x[1]} ${x[0]}-beds`);T('rP',`Registered leases in Phase 2: ${split.join(', ').replace(/, ([^,]*)$/,' and $1')}. The phase was handed over in December 2025.`);
- T('rP3',L3.length?`Phase 3 was handed over in November 2026 and has ${L3.length} registered lease${L3.length>1?'s':''} so far.`:'Phase 3 was handed over in November 2026. Its first leases are not in the records yet, so Phase 2 is the best guide.');
+ const L=R.filter(r=>r.d>=W.from&&r.nw),L2=L.filter(r=>r.ph==='2'),L3=L.filter(r=>r.ph==='3'),ph=L3.length>=10?['2','3']:['2'],Lx=L.filter(r=>ph.includes(r.ph));
+ T('rH',`${f(L2.length)} new Phase 2 leases ${W.since}.`);
+ const split=[3,4,5].map(b=>[b,L2.filter(r=>r.b===b).length]).filter(x=>x[1]).map(x=>`${x[1]} ${x[0]}-beds`);T('rP',`New registered leases in Phase 2, without renewals: ${split.join(', ').replace(/, ([^,]*)$/,' and $1')}. The phase was handed over in December 2025.`);
+ T('rP3',L3.length?`Phase 3 was handed over in November 2026 and has ${L3.length} new registered lease${L3.length>1?'s':''} so far.`:'Phase 3 was handed over in November 2026. Its first leases are not in the records yet, so Phase 2 is the best guide.');
  const rows=[3,4,5].map(b=>{const a=Lx.filter(r=>r.b===b).map(r=>r.r),s=rn.filter(x=>ph.includes(x.ph)&&x.b===b).map(x=>x.p);return a.length>=3&&s.length>=3?[b,med(a),med(s),a.length]:null}).filter(Boolean);
- $('rT').innerHTML=`<tr><th>Phase ${ph.join(' and ')}</th><th>Rent / year</th><th>Resale median</th><th>Rent / price</th></tr>`+rows.map(r=>`<tr><td>${r[0]}-bed <small>(${r[3]} leases)</small></td><td>AED ${f(r[1]/1e3)}k</td><td>${M(r[2])}</td><td><b>${(r[1]/r[2]*100).toFixed(1)}%</b></td></tr>`).join('');
+ $('rT').innerHTML=`<tr><th>Phase ${ph.join(' and ')}</th><th>Rent / year</th><th>Resale median</th><th>Rent / price</th></tr>`+rows.map(r=>`<tr><td>${r[0]}-bed <small>(${r[3]} leases)</small></td><td>AED ${f(Math.round(r[1]/1e3))}k</td><td>${M(r[2])}</td><td><b>${(r[1]/r[2]*100).toFixed(1)}%</b></td></tr>`).join('');
  const y3=rows.find(r=>r[0]===3);$('vY').textContent=y3?` (about ${(y3[1]/y3[2]*100).toFixed(1)}% of the price a year)`:'';
  drawPh();drawImpact();
 };
@@ -506,18 +509,16 @@ if(/^\d$/.test(u.get('beds')||''))st.beds=+u.get('beds');
 if(/^\d{4,5}$/.test(u.get('size')||''))st.size=+u.get('size');
 const ago=(m)=>{const d=new Date(D.data_to+'T00:00:00');d.setMonth(d.getMonth()-m);return d.toISOString().slice(0,10)};
 const S=()=>D.sales.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],pl:r[4],p:r[5],ready:r[6],resale:r[7]}));
-const R=()=>D.rents.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],rent:r[4]}));
+const R=()=>D.rents.map(r=>({d:r[0],ph:r[1],b:r[2],sz:r[3],rent:r[4],nw:r[5]}));
 function bedsFor(ph){const c={};S().filter(s=>s.ph===ph&&s.b).forEach(s=>c[s.b]=(c[s.b]||0)+1);return Object.keys(c).map(Number).filter(b=>c[b]>=2).sort((a,b)=>a-b)}
 function sizesFor(ph,b){const c={};S().filter(s=>s.ph===ph&&s.b===b&&s.sz).forEach(s=>{const k=Math.round(s.sz/10)*10;c[k]=(c[k]||0)+1});const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>+e[0]);const out=[...top].sort((a,b)=>a-b);out.common=top[0];return out}
 function chips(box,vals,cur,lab,on){box.innerHTML='';vals.forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=lab(v);b.setAttribute('aria-pressed',v===cur);b.onclick=()=>on(v);box.appendChild(b)})}
+/* a typical price needs 3 sales of a similar size (within 12%): resales first, else with the developer's sales */
+const like=s=>s.sz&&st.size&&Math.abs(s.sz-st.size)/st.size<=.12;
+function pick(a){const n=a.filter(like),rs=n.filter(s=>s.resale),ro=rs.length>=3,use=ro?rs:n;return use.length>=3?{n:use.length,ro,psf:use.map(s=>s.p/s.sz)}:null}
 function comps(){
-  const all=S().filter(s=>s.ph===st.phase&&s.b===st.beds);
-  let win=12,c=all.filter(s=>s.d>=ago(12));
-  if(c.length<3){win=24;c=all.filter(s=>s.d>=ago(24))}
-  const rs=c.filter(s=>s.resale); const base=rs.length>=3?rs:c;
-  const sized=base.filter(s=>s.sz); let near=st.size?sized.filter(s=>Math.abs(s.sz-st.size)/st.size<=.12):[];
-  const use=near.length>=3?near:sized;
-  return {all,c,base,use,win,resaleOnly:base===rs&&rs.length>=3,near:near.length>=3};
+  const W=window.NASPeriod(D),all=S().filter(s=>s.ph===st.phase&&s.b===st.beds),near=all.filter(like);
+  return {W,all,c:near.filter(s=>s.d>=W.from),now:pick(near.filter(s=>s.d>=W.from)),was:pick(near.filter(s=>s.d>=W.b0&&s.d<W.b1)),last:near[0]||all[0]||null,like:!!near[0]};
 }
 function render(){
   if(!D)return;
@@ -527,29 +528,35 @@ function render(){
   chips($('hSizes'),sz,st.size,v=>f(v),v=>{st.size=v;$('hSize').value=v;render()});
   if(!st.size&&sz.length){st.size=sz.common;}
   if(st.size&&document.activeElement!==$('hSize'))$('hSize').value=st.size;
-  const k=comps(), psf=k.use.map(s=>s.p/s.sz);
-  const label=`Phase ${st.phase}, ${st.beds}-bed`;
-  if(k.use.length>=3&&st.size){
-    const m=med(psf);$('hVal').textContent='≈ '+M(m*st.size);
-    $('hRange').textContent=`Middle half of deals: ${M(q(psf,.25)*st.size)} to ${M(q(psf,.75)*st.size)}`;
-    $('hBasis').textContent=`${k.use.length} ${k.resaleOnly?'resales':'sales'} of ${label} homes${k.near?' of a similar size':''}, last ${k.win} months`;
+  const k=comps(),W=k.W,label=`Phase ${st.phase}, ${st.beds}-bed`,kind=x=>x.ro?'resales of a similar size':'sales of a similar size (developer sales included)';
+  /* before March only next to the same kind of sale: resales with resales, developer sales with developer sales */
+  const wasT=k.was&&(k.now?k.now.ro===k.was.ro:k.last&&k.like&&!!k.last.resale===k.was.ro)?`Before March 2026: ≈ ${M(med(k.was.psf)*st.size)} (${k.was.n} ${kind(k.was)})`:'';
+  if(k.now){
+    const m=med(k.now.psf);$('hVal').textContent='≈ '+M(m*st.size);
+    $('hRange').textContent=`Middle half of deals: ${M(q(k.now.psf,.25)*st.size)} to ${M(q(k.now.psf,.75)*st.size)}`;
+    $('hBasis').textContent=`${k.now.n} ${label} ${kind(k.now)} ${W.since}.${wasT?' '+wasT+'.':''}`;
     $('hPsf').textContent='AED '+f(m);$('hPsfNote').textContent=`median, ${label}`;
-  }else if(k.base.length){
-    const pr=k.base.map(s=>s.p);$('hVal').textContent='≈ '+M(med(pr));
-    $('hRange').textContent=`Median of ${k.base.length} sale${k.base.length>1?'s':''} (sizes not recorded for all)`;
-    $('hBasis').textContent=`${label}, last ${k.win} months`;$('hPsf').textContent='–';$('hPsfNote').textContent='not enough sizes recorded';
-  }else{$('hVal').textContent='–';$('hRange').textContent=`No registered sale of a ${label} home in the last 2 years`;$('hBasis').textContent='';$('hPsf').textContent='–';$('hPsfNote').textContent=''}
+  }else if(k.last){
+    const x=k.last;$('hVal').textContent=M(x.p);
+    $('hRange').textContent=`Latest ${x.resale?'resale':'developer sale'}${k.like?' of a similar size':''}: ${dmy(x.d)}${x.sz?', '+f(x.sz)+' sq ft':''}. One sale, not a typical price.`;
+    $('hBasis').textContent=`${k.c.length>=3?k.c.length:k.c.length?'Only '+k.c.length:'No'} ${label} sale${k.c.length===1?'':'s'} of this size ${W.since}.${wasT?' '+wasT+'.':''}`;
+    $('hPsf').textContent=x.sz?'AED '+f(x.p/x.sz):'–';$('hPsfNote').textContent=x.sz?'that one sale':'size not recorded';
+  }else{$('hVal').textContent='–';$('hRange').textContent=`No registered sale of a ${label} home yet`;$('hBasis').textContent='';$('hPsf').textContent='–';$('hPsfNote').textContent=''}
   // rent: handed-over phases only
-  if(HANDED[st.phase]){const rr=R().filter(r=>r.ph===st.phase&&r.b===st.beds&&r.d>=ago(12)).map(r=>r.rent);
-    if(rr.length>=2){const mr=med(rr);$('hRent').textContent=M(mr);const v=k.use.length>=3&&st.size?med(psf)*st.size:null;
-      $('hRentNote').textContent=`median of ${rr.length} leases, last 12 months`+(v?` · gross yield about ${(mr/v*100).toFixed(1)}%`:'')}
+  if(HANDED[st.phase]){const la=R().filter(r=>r.ph===st.phase&&r.b===st.beds&&r.nw&&r.rent),lf=la.filter(r=>r.d>=W.from),ls=lf.filter(like),same=ls.length>=3,rr=(same?ls:lf).map(r=>r.rent);
+    if(rr.length>=3){const mr=med(rr),v=k.now&&same?med(k.now.psf)*st.size:null;$('hRent').textContent=M(mr);
+      $('hRentNote').textContent=`median of ${rr.length} new leases ${same?'of a similar size ':''}${W.since}`+(v?` · gross yield about ${(mr/v*100).toFixed(1)}%`:'')}
+    else if(la.length){$('hRent').textContent=M(la[0].rent);$('hRentNote').textContent=`latest new lease, ${dmy(la[0].d)}. One lease, not a typical rent`}
     else{$('hRent').textContent='–';$('hRentNote').textContent=st.phase==='3'?'Handed over Nov 2026: first leases are just being registered':'Too few leases to show'}}
   else{$('hRent').textContent='Not yet';$('hRentNote').textContent='Off-plan: rent applies after handover'}
-  // trend: quarterly median psf, phase + beds, 8 quarters
-  const Q={};S().filter(s=>s.ph===st.phase&&s.b===st.beds&&s.sz&&s.d>=ago(24)).forEach(s=>{const y=s.d.slice(0,4),qq=Math.ceil(+s.d.slice(5,7)/3);(Q[y+' Q'+qq]=Q[y+' Q'+qq]||[]).push(s.p/s.sz)});
-  const keys=Object.keys(Q).sort();$('hTrendT').textContent=`Price per sq ft, quarter by quarter: ${label}`;
-  $('hTrendS').textContent=keys.length?'Median of each quarter\'s sales. Hover or tap a bar.':'Not enough sales with sizes to chart.';
-  if(window.NASBars)window.NASBars($('hTrend'),keys.map((kq,i)=>({l:kq.replace(/^20/,"'"),v:med(Q[kq]),c:i===keys.length-1?'#c9a24b':'#e6c877',lab:f(med(Q[kq])),tip:`AED ${f(med(Q[kq]))} per sq ft<br>${Q[kq].length} sale${Q[kq].length>1?'s':''}`})),{aria:'Quarterly price per sq ft',h:220});
+  // trend: 3-month blocks (Dec-Feb, Mar-May, Jun-Aug, Sep-Nov), so no bar mixes both sides of March 2026; 3 sales or more
+  const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],Q={};
+  S().filter(s=>s.ph===st.phase&&s.b===st.beds&&s.sz&&s.d>=ago(30)).forEach(s=>{const y=+s.d.slice(0,4),m=+s.d.slice(5,7),b=Math.floor((y*12+m)/3);(Q[b]=Q[b]||[]).push(s.p/s.sz)});
+  Object.keys(Q).forEach(b=>{if(Q[b].length<3)delete Q[b]});const nmQ=b=>{const a=b*3,y=Math.floor((a-1)/12),i=(a-1)%12;return MO[i]+'–'+MO[(i+2)%12]+" '"+String(i===11?y+1:y).slice(2)};
+  const keys=Object.keys(Q).map(Number).sort((a,b)=>a-b);$('hTrendT').textContent=`Price per sq ft, three months at a time: ${label}`;
+  $('hTrendS').textContent=keys.length?'Median of all sales in each three months, developer sales included. Periods with fewer than 3 sales are left out. Hover or tap a bar.':'Not enough sales to chart: no three months had 3 sales.';
+  $('hTrend').hidden=!keys.length;
+  if(window.NASBars&&keys.length)window.NASBars($('hTrend'),keys.map((kq,i)=>({l:nmQ(kq),v:med(Q[kq]),c:i===keys.length-1?'#c9a24b':'#e6c877',lab:f(med(Q[kq])),tip:`AED ${f(med(Q[kq]))} per sq ft<br>${Q[kq].length} sale${Q[kq].length>1?'s':''}`})),{aria:'Price per sq ft, three months at a time',h:220});
   // latest deals
   const last=k.all.slice(0,12);$('hDealsS').textContent=last.length?`${label}: newest first. Unit numbers are never shown.`:'';
   $('hDeals').innerHTML='<tr><th>Date</th><th>Size (sq ft)</th><th>Plot (sq ft)</th><th>Price</th><th>Per sq ft</th><th>Type</th></tr>'+last.map(s=>`<tr><td>${dmy(s.d)}</td><td>${s.sz?f(s.sz):'–'}</td><td>${s.pl?f(s.pl):'–'}</td><td>${M(s.p)}</td><td>${s.sz?f(s.p/s.sz):'–'}</td><td>${s.resale?'Resale':'First sale'}${s.ready?'':' · off-plan'}</td></tr>`).join('');
