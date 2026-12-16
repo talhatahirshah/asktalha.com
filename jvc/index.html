@@ -179,6 +179,7 @@ details.nums .tbl{margin-top:8px;font-size:14px}
 .faq details{border-bottom:1px solid #22355a;padding:14px 0}.faq summary{cursor:pointer;font:700 18px Manrope,sans-serif;min-height:32px}.faq p{color:#c9d3e3;margin:10px 0 0}
 
 /* JVC: building search, price tables, monthly columns */
+[hidden]{display:none!important}
 .find{position:relative}
 .find input{width:100%;min-height:52px;border-radius:12px;border:1px solid #2b416a;background:var(--navy2);color:var(--cream);font:500 17px Inter,sans-serif;padding:0 16px}
 .find input:focus{outline:3px solid var(--gold2);outline-offset:2px}
@@ -321,12 +322,12 @@ $('bt').onclick=e=>{const b=e.target.closest('[data-s]');if(b){pick(D.buildings.
 function cols(c,x,s,i,say){const m=D.months.filter(r=>r[i]!=null),top=Math.max(...m.map(r=>r[i])),tell=r=>{$(s).textContent=dt(r[0]+'-01',MY)+': '+say(r[i])};
  $(c).replaceChildren(...m.map(r=>{const d=document.createElement('div');d.style.height=100*r[i]/top+'%';d.className=r[0]>='2026-06'?'now':r[0]>='2026-03'?'mid':'';d.title=dt(r[0]+'-01',MY)+': '+say(r[i]);d.onmouseenter=d.onclick=()=>tell(r);return d}));
  const S={month:'short',year:'numeric'};$(x).innerHTML='<span>'+dt(m[0][0]+'-01',S)+'</span><span>'+dt(m[m.length-1][0]+'-01',S)+'</span>';tell(m[m.length-1])}
-function page(){const a=D.all,b1=a.beds.find(x=>x.b===1),T=(i,t)=>{$(i).textContent=t},pc=v=>Math.abs(v).toFixed(1).replace('.0','')+'%',chg=v=>v==null?'–':Math.abs(v)<.05?'0%':(v<0?'−':'+')+pc(v),dir=v=>Math.abs(v)<1?'about the same':pc(v)+(v<0?' lower':' higher');
+function page(){const a=D.all,b1=a.beds.find(x=>x.b===1),T=(i,t)=>{$(i).textContent=t},pc=v=>Math.abs(v).toFixed(1).replace('.0','')+'%',chg=v=>v==null?'–':Math.abs(v)<.05?'0%':(v<0?'−':'+')+pc(v),dir=v=>Math.abs(v)<1?'about the same as':pc(v)+(v<0?' lower than':' higher than');
  T('upd','Updated every day. Latest registered sale: '+dt(D.data_to,LONG)+'.');
  T('mk',dt(D.from,LONG)+' to '+dt(D.generated_at.slice(0,10),LONG)+', next to September 2025 to February 2026');
  const up=v=>v>=1?'up':v<=-1?'down':'steady';
  if(a.change!=null&&a.rent_change!=null){const p=up(a.change),r=up(a.rent_change);T('mh',p===r?(p==='steady'?'Prices and new rents are steady.':'Prices and new rents are '+p+' since March.'):'Prices are '+p+', new rents are '+r+'.');
-  T('mp','In the same buildings, with the same number of bedrooms, prices per sq ft are '+dir(a.change)+' than before March. Rents for new tenants are '+dir(a.rent_change)+'. The table uses '+F(a.n)+' resales and '+F(a.leases)+' leases signed since '+dt(D.from,MY)+'. Part of a rent change can be the season.')}
+  T('mp','In the same buildings, with the same number of bedrooms, prices per sq ft are '+dir(a.change)+' before March. Rents for new tenants are '+dir(a.rent_change)+' before March. The table uses '+F(a.n)+' resales and '+F(a.leases)+' leases signed since '+dt(D.from,MY)+'. Part of a rent change can be the season.')}
  $('mt').innerHTML='<tr><th>Size</th><th class="n">Price now</th><th class="n">Change</th><th class="n">New rent</th><th class="n">Change</th><th class="n">Renewal rent</th><th class="n">Resales</th></tr>'+a.beds.filter(x=>x.n>=10).map(x=>'<tr><td><b>'+bn(x.b)+'</b></td><td class="n"><b>'+K(x.med)+'</b></td><td class="n">'+chg(x.change)+'</td><td class="n"><b>'+K(x.new)+'</b></td><td class="n">'+chg(x.rent_change)+'</td><td class="n">'+K(x.old)+'</td><td class="n">'+F(x.n)+'</td></tr>').join('');
  cols('c1','x1','s1',1,v=>F(v)+' resales');cols('c2','x2','s2',3,v=>A(v)+' a year')}
 /* links from emails end in #home: go there once the building is filled in */

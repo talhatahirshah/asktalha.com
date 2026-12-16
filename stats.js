@@ -12,7 +12,7 @@
   }catch(e){if(off==='1')return}
   if(!/(^|\.)asktalha\.com$/.test(location.hostname)||navigator.webdriver||navigator.doNotTrack==='1'||navigator.globalPrivacyControl||!navigator.sendBeacon)return;
   var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:''}catch(e){}
-  var home=['phase','beds','size','building'].some(function(k){return q.has(k)})?1:0,used=false;
+  var home=['phase','beds','size','building','community'].some(function(k){return q.has(k)})?1:0,used=false;
   function hit(e){navigator.sendBeacon('https://dxblookup.hatzol.com/api/public/site-hit.php',JSON.stringify({e:e,p:location.pathname,r:ref,u:q.get('utm_source')||'',l:home}))}
   function use(){if(!used){used=true;hit('use')}}
   hit('view');
