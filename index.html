@@ -244,6 +244,11 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
       <dl data-g="Tilal Al Ghaf" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
       <span class="go">Find my community →</span>
     </a>
+    <a class="guide" href="/the-valley/">
+      <h3>The Valley</h3><p>Pick your community, from Eden, Nara and Talia to Elora, Rivana and Farm Gardens: resale prices and rents since June.</p>
+      <dl data-g="The Valley" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
+      <span class="go">Find my community →</span>
+    </a>
     <a class="guide" href="/arabian-ranches/">
       <h3>Arabian Ranches</h3><p>Pick your community, from Al Reem and Palmera to Saheel and Savannah: what villas there sell and rent for since June.</p>
       <dl data-g="Arabian Ranches" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
@@ -471,7 +476,7 @@ function tool(){
   $('rPsf').textContent='AED '+f(a.psf);$('rChange').textContent='all sizes'+(a.change==null?'':', '+chg(a.change));
   const home=`${bed(b.b)} ${st.kind==='villa'?'villa':'apartment'} in ${a.name}`;
   $('tWa').href='https://wa.me/971556123307?text='+encodeURIComponent(`Hi Talha, what is my ${home} worth? Size: `);
-  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:/^.(arabian-ranches|tilal)/.test(a.page)?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
+  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:/^.(arabian-ranches|tilal|the-valley)/.test(a.page)?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
   if(touched)history.replaceState(null,'',`?type=${st.kind==='villa'?'villa':'apartment'}&area=${st.area}&beds=${st.beds}`+location.hash);
 }
 function go(){touched=true;tool()}
