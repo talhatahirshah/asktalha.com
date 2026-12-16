@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!-- asktalha.com/opal-gardens: community page for Opal Gardens (Meraas, MBR City District 11). Built by docs/social/website/source/build_opal_gardens.py (HATZOL repo).
+     Figures: the HATZOL feed (c=opal-gardens), rebuilt every night; /data/opal-gardens.json is the saved copy shown first. Links: /opal-gardens/?size=5150#home.
+     No owner data, no home numbers, no listings. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opal Gardens Dubai: launch, resale and rent prices by layout | Talha Shah</title>
+<meta name="description" content="Opal Gardens by Meraas in real numbers: 435 homes, all 6 layouts, launch prices, registered resale prices since June 2026 and the first leases. By Talha Shah, Dubai property advisor.">
+<link rel="canonical" href="https://asktalha.com/opal-gardens/">
+<meta property="og:type" content="website"><meta property="og:title" content="Opal Gardens: what homes really resell for, by layout">
+<meta property="og:description" content="435 homes, 6 layouts. Launch price, registered resale price and the first leases for yours.">
+<meta property="og:url" content="https://asktalha.com/opal-gardens/"><meta property="og:image" content="https://asktalha.com/img/opal-gardens-og.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@talhashah_dxb">
+<link rel="icon" href="/favicon.png"><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--navy:#0b1424;--navy2:#13213a;--gold:#c9a24b;--gold2:#e6c877;--cream:#f4f1ea;--ink:#0b1424;--mute:#9fb0c8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(36px,5.2vw,56px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--gold)}
+.btn.solid{background:var(--gold);color:var(--navy)}
+.btn:hover{background:var(--gold2);border-color:var(--gold2);color:var(--navy)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:rgba(11,20,36,.94);backdrop-filter:blur(6px);border-bottom:1px solid #1f2f4d}
+nav .in{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Manrope,sans-serif;margin-right:auto}
+.logo svg{width:34px;height:34px}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500}
+nav .links a:hover{color:var(--cream)}
+@media(max-width:640px){nav .links{display:none}}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);color:#d7deea}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.creds{color:var(--mute);font-size:14px}
+.art{border-radius:20px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4)}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr}.art{order:-1}}
+
+/* market (cream band) */
+.market{background:var(--cream);color:var(--ink)}
+.market .kicker{color:#7a5d1f;font-weight:600;margin-bottom:8px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#d9d2c2;border-radius:16px;overflow:hidden;margin:28px 0}
+.fig{background:var(--cream);padding:22px}
+.fig b{display:block;font:800 clamp(28px,3.2vw,40px)/1.05 Manrope,sans-serif}
+.fig span{color:#4a5568;font-size:15px}
+.fig.hot b{color:#9a6b12}
+@media(max-width:760px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bars{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:760px){.bars{grid-template-columns:1fr}}
+.row{margin:10px 0}
+.row .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px;gap:8px}
+.row .track{height:14px;background:#e4ddcd;border-radius:7px;overflow:hidden}
+.row .fill{height:100%;background:var(--navy);border-radius:7px}
+.row .fill.g{background:var(--gold)}
+.src{font-size:13px;color:#5b6473;margin-top:22px}
+
+/* services */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
+@media(max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+.card{background:var(--navy2);border:1px solid #22355a;border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.card p{color:#c9d3e3;font-size:15px;flex:1}
+.card a{color:var(--gold2);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.card a:hover{text-decoration:underline}
+.card svg{width:40px;height:40px;margin-bottom:14px}
+
+/* about */
+.about{background:var(--cream);color:var(--ink)}
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+@media(max-width:860px){.about .in{grid-template-columns:1fr}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:#fff;border-radius:14px;padding:16px}
+.steps i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--gold2);display:grid;place-items:center;font:800 18px Manrope,sans-serif}
+.steps b{display:block;font-family:Manrope,sans-serif}
+.steps span{color:#4a5568;font-size:15px}
+
+/* contact */
+.contact .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+@media(max-width:860px){.contact .in{grid-template-columns:1fr}}
+.contact .follow{grid-column:1/-1;border-top:1px solid #22355a;padding-top:clamp(20px,3vw,30px)}
+.follow h3{margin:0 0 14px}
+.socials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.socials a{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;background:var(--navy2);border:1px solid #2b416a;border-radius:16px;text-decoration:none;color:var(--cream);transition:border-color .15s,transform .15s}
+.socials img{width:40px;height:40px;flex:none;border-radius:10px}
+.socials span{min-width:0;line-height:1.3}
+.socials b{display:block;font-size:16px}
+.socials small{display:block;font-size:13px;color:#c9d3e3;overflow-wrap:anywhere}
+.socials a:hover{border-color:var(--gold);transform:translateY(-2px)}
+@media(max-width:800px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.socials{grid-template-columns:1fr;gap:10px}.socials a::after{content:"\203A";margin-left:auto;font-size:24px;line-height:1;color:var(--gold2)}}
+@media(prefers-reduced-motion:reduce){.socials a{transition:none}.socials a:hover{transform:none}}
+.info dd a{color:var(--cream);text-underline-offset:3px;text-decoration-color:var(--gold)}
+.info{background:var(--navy2);border-radius:18px;padding:26px;border:1px solid #22355a}
+.info dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.info dt{color:var(--mute)}
+.info dd{margin:0}
+footer{border-top:1px solid #1f2f4d;color:var(--mute);font-size:13px}
+footer .in{padding:20px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+/* community page */
+.tbl{width:100%;border-collapse:collapse;margin-top:22px;font-size:15px}
+.tbl th{text-align:left;font-weight:600;color:var(--mute);border-bottom:2px solid var(--gold);padding:10px 8px;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+.tbl td{padding:12px 8px;border-bottom:1px solid #22355a}
+.market .tbl th{color:#5b6473}.market .tbl td{border-bottom-color:#d9d2c2}
+.scroll{overflow-x:auto}
+.ok{color:#2e9b63;font-weight:600}.market .ok{color:#1f7a4a}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.note{font-size:13px;color:var(--mute)}.market .note{color:#5b6473}
+.crumb{font-size:14px;color:var(--mute);margin-bottom:14px}.crumb a{color:var(--gold2)}
+/* interactive charts (added 14 Dec 2026) */
+.seg{display:inline-flex;gap:4px;background:#e4ddcd;border-radius:999px;padding:4px;margin:6px 0 18px;flex-wrap:wrap}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--gold2)}
+.dark .seg{background:#1f2f4d}.dark .seg button{color:#d7deea}.dark .seg button[aria-pressed=true]{background:var(--gold);color:var(--navy)}
+.chart{position:relative;width:100%}
+.chart svg{width:100%;height:auto;overflow:visible}
+.chart .lbl{font:500 12px Inter,sans-serif;fill:#4a5568}
+.dark .chart .lbl{fill:#9fb0c8}
+.chart .val{font:700 12px Inter,sans-serif;fill:var(--ink)}
+.dark .chart .val{fill:var(--cream)}
+.chart .hit{fill:transparent;cursor:pointer}
+.chart .grid{stroke:#d9d2c2;stroke-width:1}.dark .chart .grid{stroke:#22355a}
+.tip{position:absolute;pointer-events:none;background:var(--navy);color:var(--cream);font:500 13px/1.4 Inter,sans-serif;padding:8px 12px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;white-space:nowrap;z-index:3}
+.tip b{color:var(--gold2)}
+.dark .tip{background:var(--cream);color:var(--ink)}.dark .tip b{color:#7a5d1f}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:18px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.panel{background:#fff;border-radius:16px;padding:20px}
+.dark .panel{background:var(--navy2);border:1px solid #22355a}
+.panel h3{margin-bottom:4px}.panel .sub{font-size:14px;color:#5b6473;margin:0 0 10px}.dark .panel .sub{color:var(--mute)}
+details.nums{margin-top:10px;font-size:14px}details.nums summary{cursor:pointer;color:#7a5d1f;font-weight:600;min-height:32px}
+.dark details.nums summary{color:var(--gold2)}
+details.nums .tbl{margin-top:8px;font-size:14px}
+.calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end;margin-top:18px}
+@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.calc label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.calc select,.calc input{width:100%;min-height:48px;border-radius:12px;border:1px solid #2b416a;background:var(--navy);color:var(--cream);font:500 16px Inter,sans-serif;padding:0 14px}
+.result{margin-top:18px;background:var(--navy2);border:1px solid var(--gold);border-radius:16px;padding:22px}
+.result b{font:800 clamp(28px,3.4vw,40px)/1.1 Manrope,sans-serif;color:var(--gold2);display:block}
+.dark{background:var(--navy)}
+/* your-home calculator (live HATZOL feed) */
+.pick{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.2fr);gap:16px;margin-top:20px;align-items:start}
+@media(max-width:860px){.pick{grid-template-columns:1fr}}
+.pick label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.pick select,.pick input{width:100%;min-height:48px;border-radius:12px;border:1px solid #2b416a;background:var(--navy2);color:var(--cream);font:500 16px Inter,sans-serif;padding:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;min-width:48px;padding:0 14px;border-radius:999px;border:1px solid #2b416a;background:transparent;color:#d7deea;font:600 15px Inter,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.chips.small{margin-top:8px}.chips.small button{min-height:36px;font-size:13px;padding:0 10px}
+.hout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:2px;background:#22355a;border-radius:16px;overflow:hidden;margin-top:22px}
+@media(max-width:760px){.hout{grid-template-columns:1fr}}
+.hcard{background:var(--navy2);padding:22px;display:flex;flex-direction:column;gap:4px}
+.hcard .hl{font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--mute)}
+.hcard b{font:800 clamp(26px,3vw,38px)/1.1 Manrope,sans-serif}
+.hcard.main b{color:var(--gold2);font-size:clamp(30px,3.6vw,46px)}
+.hcard .hs{font-size:14px;color:#c9d3e3}
+#home .tbl td,#home .tbl th{white-space:nowrap}
+.dark .tbl th{color:var(--mute)}.dark .tbl td{color:var(--cream);border-bottom-color:#22355a}
+</style>
+<style>
+.tbl td,.tbl th{white-space:nowrap}
+[hidden]{display:none!important}
+.pick.one{grid-template-columns:minmax(0,1fr)}
+.split3{display:flex;height:56px;border-radius:14px;overflow:hidden;margin:22px 0 12px;gap:2px}
+.split3 div{display:grid;place-items:center;font:800 20px Manrope,sans-serif;min-width:44px}
+.up{background:#1f7a4a;color:#fff}.eq{background:#c9a24b;color:#0b1424}.dn{background:#13213a;color:#f4f1ea}
+.key{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;margin-bottom:26px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px}
+.faq details{border-bottom:1px solid #22355a;padding:14px 0}.faq summary{cursor:pointer;font:700 18px Manrope,sans-serif;min-height:32px}.faq p{color:#c9d3e3;margin:10px 0 0}
+</style><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ask Talha","item":"https://asktalha.com/"},{"@type":"ListItem","position":2,"name":"Opal Gardens","item":"https://asktalha.com/opal-gardens/"}]}</script>
+<script src="/stats.js" defer></script>
+</head><body>
+<nav><div class="in"><a class="logo" href="/" aria-label="Talha Shah, home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#13213a" stroke="#c9a24b" stroke-width="2"/><path d="M20 6l1 10h-2zM18.5 16h3v5h-3zM17.5 21h5v5h-5zM16 26h8v6h-8z" fill="#c9a24b"/></svg>
+    Talha Shah
+  </a>
+  <div class="links"><a href="#home">Your home</a><a href="#resales">Resales</a><a href="#layouts">6 layouts</a><a href="#view">My view</a></div>
+  <a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20Opal%20Gardens.%20Layout%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">Ask Talha</a></div></nav>
+
+<header class="band"><div class="in"><p class="crumb"><a href="/">asktalha.com</a> / Opal Gardens</p>
+  <h1>Opal Gardens, in real numbers.</h1>
+  <p class="lede" style="font-size:19px;color:#d7deea">435 townhouses and villas by Meraas in MBR City, in 6 layouts. See what yours launched at, what the same layout really resold for, and the first leases since handover. <span id="upd">Prices update every day.</span></p>
+  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px"><a class="btn solid" href="#home">Find my layout</a><a class="btn" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20Opal%20Gardens.%20Layout%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
+  <p class="creds">Talha Shah · Barika Real Estate Broker L.L.C · ORN 21387 · BRN 87646</p></div></header>
+
+<section class="band dark" id="home" style="border-top:1px solid #1f2f4d"><div class="in">
+  <p class="kicker" style="color:var(--gold2);font-weight:600;margin-bottom:8px">Your home</p><h2>Pick your layout.</h2>
+  <div class="pick one">
+    <div><label id="ll">Layout and built-up size in sq ft</label><div class="chips" id="cl" role="group" aria-labelledby="ll"></div></div></div>
+  <div class="hout" aria-live="polite">
+    <div class="hcard main"><span class="hl" id="r0">Resale median since June 2026</span><b id="r1">–</b><span class="hs" id="r2"></span></div>
+    <div class="hcard"><span class="hl" id="a0">Launch median</span><b id="a1">–</b><span class="hs" id="a2"></span></div>
+    <div class="hcard"><span class="hl" id="h0">New leases</span><b id="h1">–</b><span class="hs" id="h2"></span></div></div>
+  <div class="panel" style="margin-top:18px"><h3>What to know about this layout</h3><p class="sub" id="k1" style="font-size:15px"></p><div class="scroll"><table class="tbl" id="deals"></table></div></div>
+  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0 8px"><a class="btn solid" id="wa" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20Opal%20Gardens.%20Layout%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">Send me the closest sales</a></div>
+  <p class="note">A guide, not a valuation. Plot, position, upgrades and condition move the real price.</p></div></section>
+
+<section class="band market" id="resales"><div class="in"><p class="kicker" id="rk">Since June 2026</p><h2 id="rh">Did resales make money?</h2>
+  <p id="rp">We compared every registered resale with the launch price of the same home.</p>
+  <div class="split3" id="split" role="img" aria-label="Resales above, at and below the launch price"><div class="up"></div><div class="eq"></div><div class="dn"></div></div>
+  <div class="key"><span><i class="up"></i><span id="ku">above launch price</span></span><span><i class="eq"></i><span id="ke">at the launch price</span></span><span><i class="dn"></i><span id="kd">below</span></span></div>
+  <div class="split"><div><h3 id="hh">Before and after March 2026</h3><p id="hp"></p></div>
+  <div><h3>The first leases</h3><p id="bc"></p></div></div>
+  <p class="src">Source: Dubai Land Department, registered sales and leases. Resales at the launch price can include transfers that were not open-market sales.</p></div></section>
+
+<section class="band" id="layouts"><div class="in"><h2>All 6 layouts</h2>
+  <p style="color:#c9d3e3">Sizes are built-up area and plot in sq ft. Prices are medians in AED. The number in brackets is how many resales or leases that is. Before March means September 2025 to February 2026. With one or two sales you see each sale price, not a median. Rents are per year, for new tenants, and each lease is listed until there are five.</p>
+  <div class="scroll"><table class="tbl" id="lt"></table></div>
+  <p class="note" style="margin-top:14px">Single sales and leases are not a trend. The sales before and after March are different homes, so part of the gap between the two columns can come from the plots.</p></div></section>
+
+<section class="band about" id="view"><div class="in"><div><h2>My view, by owner</h2><p>Four of the six layouts here are 4-beds, and they sell at very different prices. Compare your home with its own layout first, then with a similar plot.</p><p class="note" style="color:#4a5568">My market view, not financial advice. Every case depends on your layout, plot and plans.</p></div>
+  <ol class="steps"><li><i>1</i><div><b>Thinking of selling</b><span>Price from resales of your own layout since June, not from ads. The gain over your launch price is before fees, so work out what you would really keep.</span></div></li>
+  <li><i>2</i><div><b>Thinking of renting</b><span>The first leases were only signed in late 2026, so rents are still finding their level. Look at each signed lease for your layout, and count the weeks an empty home costs you.</span></div></li>
+  <li><i>3</i><div><b>Large plot or special position</b><span>Don't price from the median. Compare with the same layout on a similar plot, and wait for the right buyer.</span></div></li></ol></div></section>
+
+<section class="band faq" id="faq"><div class="in"><h2>Owners ask me</h2>
+  <details><summary>Where do these numbers come from?</summary><p>From sales and leases registered with the Dubai Land Department. Every one of the 435 homes has its first sale from the developer on record, so each resale is compared with the launch price of the same home.</p></details>
+  <details><summary>Why do you split before and after March 2026?</summary><p>The market changed in March. One average over the whole year would mix two different markets, so I show the resales since June on their own, next to September 2025 to February 2026.</p></details>
+  <details><summary>What rent can I ask?</summary><p>Homes here were only handed over in 2026, so the lease record is still short. Send me your layout and whether it is furnished, and I'll check the signed leases and what is on the market today.</p></details>
+  <details><summary>What does it cost me to sell through you?</summary><p>You pay us no commission.</p></details>
+  <details><summary>Do I have to advertise it publicly?</summary><p>No. I can offer it quietly to buyers and agents first.</p></details></div></section>
+
+<section class="band contact" id="contact"><div class="in"><div><h2>Own in Opal Gardens?</h2><p style="color:#c9d3e3">Tell me your layout and plot size. I'll send you the closest registered sales and a realistic price. Free, no obligation.</p>
+  <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:20px 0"><a class="btn solid" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20in%20Opal%20Gardens.%20Layout%3A%20%20Plot%20size%3A%20" target="_blank" rel="noopener">WhatsApp +971 55 612 3307</a><a class="btn" href="/#guides">Other communities</a></div></div>
+  <div class="info"><dl><dt>WhatsApp</dt><dd><a href="https://wa.me/971556123307">+971 55 612 3307</a></dd><dt>Email</dt><dd><a href="mailto:talha@barikaestate.com">talha@barikaestate.com</a></dd><dt>Licences</dt><dd>Barika Real Estate · ORN 21387 · BRN 87646</dd></dl></div>
+  <div class="follow"><h3>Follow me for Dubai property prices</h3><div class="socials">
+    <a href="https://www.instagram.com/talhashah.dxb/" target="_blank" rel="noopener"><img src="/img/email/instagram.png" width="40" height="40" alt="" loading="lazy"><span><b>Instagram</b><small>@talhashah.dxb</small></span></a>
+    <a href="https://www.tiktok.com/@talhashah.dxb" target="_blank" rel="noopener"><img src="/img/email/tiktok.png" width="40" height="40" alt="" loading="lazy"><span><b>TikTok</b><small>@talhashah.dxb</small></span></a>
+    <a href="https://www.youtube.com/@talhashahdxb" target="_blank" rel="noopener"><img src="/img/email/youtube.png" width="40" height="40" alt="" loading="lazy"><span><b>YouTube</b><small>@talhashahdxb</small></span></a>
+    <a href="https://www.facebook.com/talhashah.dxb" target="_blank" rel="noopener"><img src="/img/email/facebook.png" width="40" height="40" alt="" loading="lazy"><span><b>Facebook</b><small>talhashah.dxb</small></span></a>
+    <a href="https://www.linkedin.com/in/talhashahdxb/" target="_blank" rel="noopener"><img src="/img/email/linkedin.png" width="40" height="40" alt="" loading="lazy"><span><b>LinkedIn</b><small>talhashahdxb</small></span></a>
+    <a href="https://x.com/talhashah_dxb" target="_blank" rel="noopener"><img src="/img/email/x.png" width="40" height="40" alt="" loading="lazy"><span><b>X</b><small>@talhashah_dxb</small></span></a>
+  </div></div>
+</div></section>
+<footer><div class="in"><span>© 2026 Talha Shah · Barika Real Estate Broker L.L.C</span><span>General market information, not financial advice. No property on this page is advertised for sale or rent. Opal Gardens is a Meraas community; this page is independent. Visits are counted without cookies.</span></div></footer>
+<script>
+const LIVE='https://dxblookup.hatzol.com/api/public/community-feed.php?c=opal-gardens',SNAP='/data/opal-gardens.json';
+const $=i=>document.getElementById(i),M=v=>'AED '+(Math.round(v/1e4)/100).toFixed(2)+'M',F=v=>v.toLocaleString('en-US');
+const dt=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-GB',o||{day:'numeric',month:'short',year:'numeric'}),LONG={day:'numeric',month:'long',year:'numeric'};
+let L=[],SINCE='',ready=false;const my=d=>dt(d,{month:'long',year:'numeric'}),was=(n,w)=>n===1?w[0]:w[1];
+const q=new URLSearchParams(location.search);let sz=+q.get('size')||0;
+const R=v=>'AED '+F(v),and=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1],low=t=>t[0].toLowerCase()+t.slice(1);
+const chip=(t,on,f)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',on);b.onclick=f;return b};
+function draw(){if(!L.length)return;let e=L.find(x=>Math.abs(x.s-sz)<=30)||L[0];sz=e.s;
+ $('cl').replaceChildren(...L.map(x=>chip(x.t+' · '+F(x.s),x===e,()=>{sz=x.s;draw()})));
+ const lp=e.launch.P1;
+ $('r0').textContent=e.n>=3?'Resale median '+SINCE:e.last.length?'Latest resale':'Resales';
+ $('r1').textContent=e.n>=3?M(e.med):e.last.length?M(e.last[0][1]):'No resale yet';
+ const wasT=e.n_was>=3?'Before March 2026: '+M(e.med_was)+' ('+e.n_was+')':'';
+ $('r2').textContent=e.n>=3?e.n+' resales'+(wasT?'. '+wasT:''):e.last.length?'one sale on '+dt(e.last[0][0])+', not a trend. '+(e.n?'Only '+e.n+' '+was(e.n,['resale','resales']):'No resale')+' '+SINCE+(wasT?'. '+wasT:''):'nothing registered yet';
+ $('a1').textContent=M(lp);$('a2').textContent=e.homes+' homes with this layout';
+ $('h0').textContent=e.rent?'Yearly rent, new tenants':'New leases '+SINCE;$('h1').textContent=e.rent?R(e.rent):e.rent_n?e.rent_n+' '+was(e.rent_n,['lease','leases']):'None yet';
+ $('h2').textContent=e.rent?e.rent_n+' leases '+SINCE:e.rent_n?and(e.leases.map(x=>R(x[1])+' a year ('+dt(x[0])+')')):'no new lease registered for this layout';
+ let k=e.t+(/-bed/.test(e.t)?'':', '+e.b+'-bed')+', '+e.f+' floors, '+F(e.s)+' sq ft built-up, on plots of '+F(e.plots[0])+' to '+F(e.plots[1])+' sq ft. ';
+ if(e.n>=5&&e.gain!=null){const g=Math.round(e.gain*10)/10;k+=SINCE[0].toUpperCase()+SINCE.slice(1)+', the median change against each home\'s own launch price was '+(Math.abs(g)<.5?'about zero':(g>0?'+':'−')+Math.abs(g)+'%')+', before fees. ';}
+ if(e.same>1)k+=e.same+' of the '+e.gn+' were registered at the launch price. ';
+ const bp=e.plot.P1;if(bp&&bp[1]/bp[0]>=1.015)k+='It launched at a median of '+M(bp[0])+' on plots up to '+F(e.cut)+' sq ft and '+M(bp[1])+' on larger ones.';
+ $('k1').textContent=k;
+ $('deals').innerHTML=e.last.length?'<tr><th>Latest resales</th><th>Price</th><th>Plot</th></tr>'+e.last.slice(0,3).map(d=>'<tr><td>'+new Date(d[0]+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</td><td>'+M(d[1])+'</td><td>'+F(d[2])+' sq ft</td></tr>').join(''):'';
+ $('wa').href='https://wa.me/971556123307?text='+encodeURIComponent('Hi Talha, I own '+(/^[aeiou]/i.test(e.t)?'an ':'a ')+low(e.t)+' ('+F(e.s)+' sq ft) in Opal Gardens. What could it sell or rent for today? Plot size: ');
+ history.replaceState(null,'','?size='+e.s+location.hash);}
+/* everything below the picker: rewritten from the feed, so the words always match the numbers */
+function page(D){
+ const r=D.resales,[u,e,d]=r.split,[u0,e0,d0]=r.split_was,m=u+e+d,m0=u0+e0+d0,T=(i,t)=>{$(i).textContent=t};
+ T('upd','Prices updated daily, latest registered sale '+dt(D.data_to,LONG)+'.');
+ T('rk',dt(D.from,LONG)+' to '+dt(D.generated_at.slice(0,10),LONG));
+ T('rh',r.n+' '+was(r.n,['resale','resales'])+' '+SINCE+'. Did they make money?');
+ T('rp',m===r.n?'We compared every registered resale with the launch price of the same home.':'We compared '+m+' of the '+r.n+' registered resales with the launch price of the same home. The others have no launch sale on record.');
+ [['up',u],['eq',e],['dn',d]].forEach(([c,n])=>{const x=$('split').querySelector('.'+c);x.style.flex=n;x.hidden=!n;x.textContent=n});
+ $('split').setAttribute('aria-label',u+' above launch price, '+e+' at the launch price, '+d+' below');
+ T('ku',u+' above launch price');T('ke',e+' at the launch price');T('kd',d+' below');
+ const s0=m0?u0/m0:null,s1=m?u/m:null;
+ T('hh',m<8||m0<8||Math.abs(s1-s0)<.1?'Before and after March 2026':s1<s0?'Before March it was easier':'It is easier now than before March');
+ T('hp',(m0?'Between '+my(D.before[0])+' and '+my(D.before[1])+', '+u0+' of '+m0+' resales were above the launch price. ':'')+SINCE[0].toUpperCase()+SINCE.slice(1)+', '+u+' of '+m+' were'+(e||d?', '+e+' at it and '+d+' below':'')+'. Prices are before fees. Sales from March to May 2026, when the market fell, are not counted in either period.');
+ T('bc',(D.leases?D.leases+' new '+was(D.leases,['lease is','leases are'])+' registered '+SINCE+'. ':'No new lease is registered '+SINCE+'. ')+(!D.leases?'':D.layouts.some(x=>x.rent)?'A middle rent needs five leases of the same layout.':'That is too few for a typical rent, and two leases for the same layout can be far apart. Read each one as a single deal, not as the market rent.'));
+ /* median from 3 sales; below that every single price, or nothing when the list of latest sales is too short */
+ const cell=(n,md,l)=>'<td>'+(!n?'–':(n>=3?m2(md):l.length===n?l.map(y=>m2(y[1])).join(' / '):'')+' <span class="note">('+n+')</span>')+'</td>';
+ const m2=v=>(Math.round(v/1e4)/100).toFixed(2)+'M',c=v=>v==null?'–':m2(v);
+ const rents=x=>'<td>'+(!x.rent_n?'–':(x.rent?K(x.rent):x.leases.map(y=>K(y[1])).join(' / '))+' <span class="note">('+x.rent_n+')</span>')+'</td>',K=v=>Math.round(v/1000)+'k';
+ $('lt').innerHTML='<tr><th>Layout</th><th>Built-up</th><th>Plots</th><th>Homes</th><th>Launch</th><th>Resale '+SINCE+'</th><th>Resale before March</th><th>New leases</th></tr>'+D.layouts.map(x=>'<tr><td><b>'+x.t+'</b>'+(/-bed/.test(x.t)?'':', '+x.b+'-bed')+'</td><td>'+F(x.s)+'</td><td>'+F(x.plots[0])+'–'+F(x.plots[1])+'</td><td>'+x.homes+'</td><td>'+c(x.launch.P1)+'</td>'+cell(x.n,x.med,x.last.filter(y=>y[0]>=D.from))+cell(x.n_was,x.med_was,x.was_last)+rents(x)+'</tr>').join('');
+}
+/* links from emails end in #home: go there once the home is filled in (the address update above can cancel the browser's own jump) */
+const toHome=location.hash==='#home';let jumped=false;function jump(){if(jumped)return;jumped=true;if(toHome&&scrollY<200)document.getElementById('home').scrollIntoView({behavior:'instant'})}
+const load=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{if(!j||!Array.isArray(j.layouts)||j.layouts.length!==6||!('leases' in j)||!j.resales||!j.before||j.layouts.some(x=>!x.launch.P1||!x.t))throw 'bad';return j});
+function show(j){L=j.layouts;SINCE=j.from==='2026-06-01'?'since June 2026':'since '+dt(j.from,LONG);draw();page(j);jump()}
+const snap=load(SNAP).then(j=>{if(!ready)show(j)}).catch(()=>{});
+load(LIVE).then(j=>{ready=true;show(j)}).catch(()=>snap.then(()=>{if(!L.length)$('k1').textContent='The prices could not load right now. Please try again in a minute, or WhatsApp me for your numbers.'}));
+</script></body></html>
