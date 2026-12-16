@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Talha Shah personal website: one page, also the link-in-bio for every social profile.
-     Static HTML, no tracking, no form data stored: every call-to-action opens WhatsApp.
+     Static HTML, no cookies, no form data stored (stats.js counts visits): every call-to-action opens WhatsApp.
      Numbers: the HATZOL market feed (dubai-market), rebuilt every night from registered sales and leases;
      /data/dubai-market.json is the saved copy shown first. Page source: repo talhatahirshah/asktalha.com. -->
 <html lang="en">
@@ -13,6 +13,9 @@
 <meta property="og:title" content="What is your Dubai home really worth? | Ask Talha">
 <meta property="og:description" content="What homes in 45 Dubai areas really sold and rented for, updated daily.">
 <meta property="og:url" content="https://asktalha.com/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://asktalha.com/img/home-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="See what homes in 45 Dubai areas really sold and rented for, updated daily. Talha Shah, Dubai property advisor at Barika Real Estate. Villas first, apartments too.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -168,6 +171,8 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
 .about .art{margin-top:26px}.about .steps{align-content:start}
 .faq details{border-bottom:1px solid #22355a;padding:14px 0}.faq summary{cursor:pointer;font:700 18px Manrope,sans-serif;min-height:32px}.faq p{color:#c9d3e3;margin:10px 0 0}
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://asktalha.com/#site","url":"https://asktalha.com/","name":"Ask Talha","alternateName":"asktalha.com","publisher":{"@id":"https://asktalha.com/#talha"}},{"@type":"Person","@id":"https://asktalha.com/#talha","name":"Talha Shah","url":"https://asktalha.com/","jobTitle":"Dubai property advisor","telephone":"+971556123307","email":"talha@barikaestate.com","worksFor":{"@type":"RealEstateAgent","name":"Barika Real Estate Broker L.L.C","address":{"@type":"PostalAddress","streetAddress":"Emirates Gardens 1, Jumeirah Village Circle","addressLocality":"Dubai","addressCountry":"AE"}},"sameAs":["https://www.instagram.com/talhashah.dxb/","https://www.tiktok.com/@talhashah.dxb","https://www.youtube.com/@talhashahdxb","https://www.facebook.com/talhashah.dxb","https://www.linkedin.com/in/talhashahdxb/"]}]}</script>
+<script src="/stats.js" defer></script>
 </head>
 <body>
 
@@ -401,7 +406,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
 
 <footer><div class="in">
   <span>© 2026 Talha Shah · Barika Real Estate Broker L.L.C</span>
-  <span>Market figures are general information, not financial advice. No property on this page is advertised for sale.</span>
+  <span>Market figures are general information, not financial advice. No property on this page is advertised for sale. Visits are counted without cookies.</span>
 </div></footer>
 
 <script>
