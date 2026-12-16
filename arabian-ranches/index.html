@@ -217,7 +217,8 @@ details.nums .tbl{margin-top:8px;font-size:14px}
   <h1>What is your Arabian Ranches villa worth?</h1>
   <p class="lede" style="font-size:19px;color:#d7deea">Pick your community. You see what villas and townhouses there really sold and rented for, from registered deals, not ads. <span id="upd">Updated every day.</span></p>
   <div class="ctas" style="display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 10px"><a class="btn solid" href="#home">Find my community</a><a class="btn" href="https://wa.me/971556123307?text=Hi%20Talha%2C%20I%20own%20a%20villa%20in%20Arabian%20Ranches.%20Community%3A%20%20Bedrooms%3A%20" target="_blank" rel="noopener">Ask on WhatsApp</a></div>
-  <p class="creds">Talha Shah · Barika Real Estate Broker L.L.C · ORN 21387 · BRN 87646</p></div></header>
+  <p class="creds">Talha Shah · Barika Real Estate Broker L.L.C · ORN 21387 · BRN 87646</p>
+  <p class="creds">Other pages: <a href="/arabian-ranches-2/" style="color:inherit">Arabian Ranches 2</a> · <a href="/arabian-ranches-3/" style="color:inherit">Arabian Ranches 3</a></p></div></header>
 
 <section class="band dark" id="home" style="border-top:1px solid #1f2f4d"><div class="in">
   <p class="kicker" style="color:var(--gold2);font-weight:600;margin-bottom:8px">Your community</p><h2>Choose your community and bedrooms.</h2>
@@ -260,7 +261,7 @@ details.nums .tbl{margin-top:8px;font-size:14px}
   <details><summary>Why do you split before and after March 2026?</summary><p>The market changed in March. One average over the whole year would mix two different markets, so I show the figures since June on their own, next to September 2025 to February 2026.</p></details>
   <details><summary>My community is missing. Why?</summary><p>It has had too few registered deals for a fair figure. Some of the smallest communities sell only once or twice a year. Send me the community and bedrooms, and I'll look for the closest match by hand.</p></details>
   <details><summary>Why is Saheel one line and not Saheel 1, 2, 3 and 4?</summary><p>One cluster alone has too few sales for a fair figure, so I group the numbered clusters. Tell me yours on WhatsApp and I'll send you its own deals.</p></details>
-  <details><summary>Does this cover Arabian Ranches 2 and 3?</summary><p>No, they are different markets. Their prices are in the <a href="/#areas" style="color:inherit">area table</a> on the home page.</p></details>
+  <details><summary>Does this cover Arabian Ranches 2 and Arabian Ranches 3?</summary><p>No, they are different markets with their own pages: <a href="/arabian-ranches-2/" style="color:inherit">Arabian Ranches 2</a> and <a href="/arabian-ranches-3/" style="color:inherit">Arabian Ranches 3</a>.</p></details>
   <details><summary>What does it cost me to sell through you?</summary><p>You pay us no commission.</p></details></div></section>
 
 <section class="band contact" id="contact"><div class="in"><div><h2>Own in Arabian Ranches?</h2><p style="color:#c9d3e3">Tell me your community, bedrooms and plot size. I'll send you the closest registered deals and a realistic price. Free, no obligation.</p>
@@ -306,7 +307,7 @@ function draw(url=true){const e=cur.beds.find(x=>x.b===beds),all=D.all.beds.find
  if(url)history.replaceState(null,'','?community='+cur.slug+'&beds='+beds+location.hash)}
 $('qb').onchange=()=>pick(D.buildings.find(x=>x.slug===$('qb').value),beds);
 function table(){const at=b=>b.beds.find(x=>x.b===tb)||{},s=$('so').value;
- $('tb').replaceChildren(...[2,3,4,5,6].map(b=>btn(bn(b),b===tb,()=>{tb=b;shown=20;table()})));
+ $('tb').replaceChildren(...[...new Set(D.buildings.flatMap(b=>b.beds.filter(x=>x.med||x.new||x.old).map(x=>x.b)))].sort().map(b=>btn(bn(b),b===tb,()=>{tb=b;shown=20;table()})));
  let L=D.buildings.map(b=>({b,e:at(b)})).filter(x=>x.e.med||x.e.new||x.e.old);
  const num=(f,d)=>(x,y)=>(f(x)==null)-(f(y)==null)||d*(f(x)-f(y));
  L.sort({n:(x,y)=>y.e.n-x.e.n||y.b.leases-x.b.leases,low:num(x=>x.e.med,1),high:num(x=>x.e.med,-1),rent:num(x=>x.e.new,-1),az:(x,y)=>x.b.name.localeCompare(y.b.name)}[s]);
@@ -324,6 +325,8 @@ function page(){const a=D.all,b1=a.beds.find(x=>x.b===1),T=(i,t)=>{$(i).textCont
  const up=v=>v>=1?'up':v<=-1?'down':'steady';
  if(a.change!=null&&a.rent_change!=null){const p=up(a.change),r=up(a.rent_change),small=Math.max(Math.abs(a.change),Math.abs(a.rent_change))<3;T('mh',p===r?(p==='steady'?'Prices and new rents are steady.':'Prices and new rents are '+(small?'a little '+(p==='up'?'higher':'lower')+' than before March.':p+' since March.')):'Prices are '+p+', new rents are '+r+'.');
   T('mp','In the same clusters, with the same number of bedrooms, prices per sq ft are '+dir(a.change)+' before March. This compares '+F(a.change_n)+' resales in clusters with enough deals on both sides, mostly 2 and 3-beds. Rents for new tenants are '+dir(a.rent_change)+' before March. The table uses '+F(a.n)+' resales and '+F(a.leases)+' leases signed since '+dt(D.from,MY)+'. Part of a rent change can be the season.')}
+ else if(a.rent_change!=null){const r=up(a.rent_change);T('mh',r==='steady'?'New rents are steady.':'New rents are '+r+' since March.');
+  T('mp','In the same clusters, with the same number of bedrooms, rents for new tenants are '+dir(a.rent_change)+' before March. Part of that can be the season. For prices, too few matching homes have resold on both sides of March for a fair change, so I don\'t show one. The table uses '+F(a.n)+' resales and '+F(a.leases)+' leases signed since '+dt(D.from,MY)+'.')}
  $('mt').innerHTML='<tr><th>Size</th><th class="n">Price now</th><th class="n">Change</th><th class="n">New rent</th><th class="n">Change</th><th class="n">Renewal rent</th><th class="n">Resales</th></tr>'+a.beds.filter(x=>x.med&&x.n>=5).map(x=>'<tr><td><b>'+bn(x.b)+'</b></td><td class="n"><b>'+K(x.med)+'</b></td><td class="n">'+chg(x.change)+'</td><td class="n"><b>'+K(x.new)+'</b></td><td class="n">'+chg(x.rent_change)+'</td><td class="n">'+K(x.old)+'</td><td class="n">'+F(x.n)+'</td></tr>').join('');
  cols('c1','x1','s1',1,v=>F(v)+' resales');cols('c2','x2','s2',2,v=>F(v)+' new leases')}
 /* links from emails end in #home: go there once the building is filled in */

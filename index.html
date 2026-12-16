@@ -239,6 +239,16 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
       <dl data-g="Arabian Ranches" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
       <span class="go">Find my community →</span>
     </a>
+    <a class="guide" href="/arabian-ranches-2/">
+      <h3>Arabian Ranches 2</h3><p>Pick your community, from Camelia and Reem to Lila and Rasha: resale prices and what new tenants pay.</p>
+      <dl data-g="Arabian Ranches 2" data-b="4"><div><dt>4-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
+      <span class="go">Find my community →</span>
+    </a>
+    <a class="guide" href="/arabian-ranches-3/">
+      <h3>Arabian Ranches 3</h3><p>From Joy, Sun and Bliss to Raya, June and Elie Saab: what homes resell and rent for since June.</p>
+      <dl data-g="Arabian Ranches 3" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
+      <span class="go">Find my community →</span>
+    </a>
     <a class="guide" href="/jvc/">
       <h3>Jumeirah Village Circle</h3><p>Pick your building: what apartments there sell and rent for since June, next to the months before March.</p>
       <dl><div><dt>Buildings</dt><dd>350+</dd></div><div><dt>Sizes</dt><dd>Studio to 3-bed</dd></div></dl>
@@ -451,7 +461,7 @@ function tool(){
   $('rPsf').textContent='AED '+f(a.psf);$('rChange').textContent='all sizes'+(a.change==null?'':', '+chg(a.change));
   const home=`${bed(b.b)} ${st.kind==='villa'?'villa':'apartment'} in ${a.name}`;
   $('tWa').href='https://wa.me/971556123307?text='+encodeURIComponent(`Hi Talha, what is my ${home} worth? Size: `);
-  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:a.page==='/arabian-ranches/'?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
+  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:a.page.startsWith('/arabian-ranches')?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
   if(touched)history.replaceState(null,'',`?type=${st.kind==='villa'?'villa':'apartment'}&area=${st.area}&beds=${st.beds}`+location.hash);
 }
 function go(){touched=true;tool()}
