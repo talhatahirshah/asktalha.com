@@ -249,6 +249,16 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
       <dl data-g="The Valley" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
       <span class="go">Find my community →</span>
     </a>
+    <a class="guide" href="/dubai-hills/">
+      <h3>Dubai Hills apartments</h3><p>Type your building, from Park Heights and Collective to Golf Grand and Elvira: resale prices and what new tenants pay.</p>
+      <dl data-g="Dubai Hills Estate" data-k="apt" data-b="1"><div><dt>1-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
+      <span class="go">Find my building →</span>
+    </a>
+    <a class="guide" href="/dubai-hills-villas/">
+      <h3>Dubai Hills villas</h3><p>Pick your community, from Maple and Sidra to Golf Place and Palm Hills: villa and townhouse prices since June.</p>
+      <dl data-g="Dubai Hills Estate" data-b="4"><div><dt>4-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
+      <span class="go">Find my community →</span>
+    </a>
     <a class="guide" href="/arabian-ranches/">
       <h3>Arabian Ranches</h3><p>Pick your community, from Al Reem and Palmera to Saheel and Savannah: what villas there sell and rent for since June.</p>
       <dl data-g="Arabian Ranches" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
@@ -476,7 +486,7 @@ function tool(){
   $('rPsf').textContent='AED '+f(a.psf);$('rChange').textContent='all sizes'+(a.change==null?'':', '+chg(a.change));
   const home=`${bed(b.b)} ${st.kind==='villa'?'villa':'apartment'} in ${a.name}`;
   $('tWa').href='https://wa.me/971556123307?text='+encodeURIComponent(`Hi Talha, what is my ${home} worth? Size: `);
-  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:/^.(arabian-ranches|tilal|the-valley)/.test(a.page)?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
+  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:/^.(arabian-ranches|tilal|the-valley|dubai-hills)/.test(a.page)?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
   if(touched)history.replaceState(null,'',`?type=${st.kind==='villa'?'villa':'apartment'}&area=${st.area}&beds=${st.beds}`+location.hash);
 }
 function go(){touched=true;tool()}
@@ -523,7 +533,7 @@ function market(){
   $('m3').textContent=`${vu} of ${v.length}`;$('m3s').textContent=`villa communities are above their level ${V2()?'before March':'a year ago'}`;
   $('mSrc').textContent=`Source: Dubai Land Department registered transactions up to ${dmy(D.data_to)}, updated ${dmy(D.generated_at.slice(0,10))}. Medians, not valuations. General information, not financial advice.`;
 }
-function guides(){document.querySelectorAll('[data-g]').forEach(d=>{const a=D.areas.find(x=>x.kind==='villa'&&x.name===d.dataset.g),b=a&&a.beds.find(x=>x.b===+d.dataset.b);const dd=d.querySelectorAll('dd');if(!b){d.hidden=true;return}d.hidden=false;dd[0].textContent=M(b.med);if(dd[1].textContent!=='2028')dd[1].textContent=b.rent?M(b.rent):'–'})}
+function guides(){document.querySelectorAll('[data-g]').forEach(d=>{const a=D.areas.find(x=>x.kind===(d.dataset.k||'villa')&&x.name===d.dataset.g),b=a&&a.beds.find(x=>x.b===+d.dataset.b);const dd=d.querySelectorAll('dd');if(!b){d.hidden=true;return}d.hidden=false;dd[0].textContent=M(b.med);if(dd[1].textContent!=='2028')dd[1].textContent=b.rent?M(b.rent):'–'})}
 function show(j){D=j;$('aWhen').textContent=V2()?`Registered resales ${since()}, not mixed with the months before March.`:'Last 12 months of registered resales.';$('tAreas').textContent=j.areas.length;$('tDate').textContent=`, latest sale ${dmy(j.data_to)}`;tool();table();market();guides()}
 const load=url=>fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(j=>{if(!j||!Array.isArray(j.areas)||j.areas.length<20||!(j.months||[]).length||!j.before)throw 'bad';return j});
 let live=false;
