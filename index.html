@@ -143,6 +143,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
 .tool .btn{justify-content:center;text-align:center}
 .tool .deep{margin-top:12px;text-align:center;font-weight:600;color:#7a5d1f;min-height:32px}
 .guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.guide.next:nth-child(odd){grid-column:1/-1}
 @media(max-width:860px){.guides{grid-template-columns:1fr}}
 .guide{display:flex;flex-direction:column;background:var(--navy);color:var(--cream);border-radius:18px;padding:24px;text-decoration:none;border:2px solid var(--navy)}
 .guide:hover{border-color:var(--gold)}
@@ -237,6 +238,11 @@ button:focus-visible,select:focus-visible{outline:3px solid #9a6b12;outline-offs
       <h3>Opal Gardens</h3><p>435 homes by Meraas in MBR City: launch price, real resales and the first leases for your layout.</p>
       <dl><div><dt>Layouts</dt><dd>6</dd></div><div><dt>Sizes</dt><dd>4 to 6-bed</dd></div></dl>
       <span class="go">Open the guide →</span>
+    </a>
+    <a class="guide" href="/tilal-al-ghaf/">
+      <h3>Tilal Al Ghaf</h3><p>Pick your community, from Elan and Aura to Harmony, Alaya and Elysian Mansions: resale prices and rents since June.</p>
+      <dl data-g="Tilal Al Ghaf" data-b="3"><div><dt>3-bed resale</dt><dd>…</dd></div><div><dt>Yearly rent</dt><dd>…</dd></div></dl>
+      <span class="go">Find my community →</span>
     </a>
     <a class="guide" href="/arabian-ranches/">
       <h3>Arabian Ranches</h3><p>Pick your community, from Al Reem and Palmera to Saheel and Savannah: what villas there sell and rent for since June.</p>
@@ -465,7 +471,7 @@ function tool(){
   $('rPsf').textContent='AED '+f(a.psf);$('rChange').textContent='all sizes'+(a.change==null?'':', '+chg(a.change));
   const home=`${bed(b.b)} ${st.kind==='villa'?'villa':'apartment'} in ${a.name}`;
   $('tWa').href='https://wa.me/971556123307?text='+encodeURIComponent(`Hi Talha, what is my ${home} worth? Size: `);
-  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:a.page.startsWith('/arabian-ranches')?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
+  const p=$('tPage');p.hidden=!a.page;if(a.page){p.href=a.page;p.textContent=a.kind==='apt'?`Find your building in ${a.name} →`:/^.(arabian-ranches|tilal)/.test(a.page)?`Find your community in ${a.name} →`:`See every layout in ${a.name} →`}
   if(touched)history.replaceState(null,'',`?type=${st.kind==='villa'?'villa':'apartment'}&area=${st.area}&beds=${st.beds}`+location.hash);
 }
 function go(){touched=true;tool()}
