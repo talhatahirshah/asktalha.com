@@ -69,6 +69,7 @@ def main(pages):
             pg.route('**/community-feed.php*', lambda r: (served.append(1), feed_route(r)))
             pg.route('**/site-hit.php*', lambda r: r.abort())          # never count the build as a visit
             pg.route('**/stats.js', lambda r: r.fulfill(status=200, body=''))
+            pg.route('**/lead.js', lambda r: r.fulfill(status=200, body=''))   # the form is built in the visitor's browser, never saved into the page
             pg.goto(base + (page_name + '/' if page_name else ''), wait_until='networkidle')
             pg.wait_for_timeout(1500)
             if errors:
