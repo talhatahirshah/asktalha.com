@@ -1,0 +1,21 @@
+# Every morning after HATZOL rebuilds its feeds (05:35 Dubai), copy them into data/ and refresh sitemap dates.
+name: Daily data sync
+on:
+  schedule:
+    - cron: '30 2 * * *'   # 06:30 Dubai
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/sync_data.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then echo "No change"; exit 0; fi
+          git config user.name "asktalha-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Daily data: $(date -u +%F)"
+          git push
