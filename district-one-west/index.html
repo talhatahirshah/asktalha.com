@@ -323,7 +323,7 @@ function map(id,only){const d=D.dots,W=Math.max(...d.map(x=>x[0])),H=Math.max(..
  const dim=only!=null;
  const c=d.map(x=>{const on=!dim||x[3]===only;return [on,`<circle cx="${x[0]}" cy="${H-x[1]}" r="${on&&dim?r*1.5:r}" fill="${dim&&!on?'#33496d':BC[bed(x)]}"${dim&&!on?'':' opacity=".95"'}/>`]}).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).join('');
  const t=[[1,W*.28,H*.2],[2,W*.78,H+W/14]].map(([p,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" fill="#c9d3e3" font-size="${W/26}" font-weight="700" font-family="Manrope,sans-serif">Phase ${p}</text>`).join('');
- $(id).innerHTML=`<svg viewBox="${-r*3} ${-r*3} ${W+r*6} ${H+W/11+r*3}" role="img" aria-label="${dim?'Map of the villas with this layout':'Map of all 696 villas by number of bedrooms'}">${c}${t}</svg>`}
+ $(id).innerHTML=`<svg viewBox="${-r*3} ${-r*3} ${W+r*6} ${H+W/11+r*3}" role="img" aria-label="${dim?'Map of the villas with this layout':'Map of the villas by number of bedrooms'}">${c}${t}</svg>`}
 /* ---------- floor plans ---------- */
 const COL={bed:'#f3d9a0',live:'#fff6e2',kit:'#f6e3d3',bath:'#cfe3ee',ward:'#e7dcf0',staff:'#e3e7d6',serv:'#dfe1e6',out:'#dccfb8',pool:'#5fb3d4',garden:'#a9c58a',car:'#cfd3da',lift:'#b9c0cc'};
 function kind(n){if(n[0]==='~')return {'~out':'out','~pl':'serv','~gar':'car'}[n];
